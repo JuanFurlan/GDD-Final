@@ -26,6 +26,9 @@ Las marcas sobre las fotos son las que venían en el export. Las correcciones re
 
 | Copia | Archivo original y uso |
 | --- | --- |
+| [Modelo de datos de la cátedra](cursada/modelo-de-datos.pdf) | `Cursada/Modelo de Datos.pdf`. Diagrama completo para la guía de SQL y los parciales |
+| [Guía de ejercicios SQL](cursada/guia-sql.pdf) | `Cursada/Practica/Guia de Ejercicios SQL.pdf`. Enunciados de §13 |
+| [Guía de ejercicios T-SQL](cursada/guia-tsql.pdf) | `Cursada/Practica/Práctica de T-SQL.pdf`. Enunciados de §16 |
 | [Estructuras de datos](cursada/estructuras-de-datos.pdf) | Tema 1, `Capitulo 2 - Estructuras de Datos.pdf`. Definición de árbol completo según la cátedra |
 | [Acceso a datos 1C 2024](cursada/acceso-a-datos-1c-2024.pdf) | Tema 3, `Acceso a datos 1C 2024.pdf`. Diagramas de árbol B, split y fusión |
 | [Índices, árboles B y hashing](cursada/indices-arboles-b-y-hashing.pdf) | Tema 3, `Creación de ïndices - Arboles B y Tablas de Hashing.pdf`. Búsqueda, mantenimiento de índices y variantes B/B+ |

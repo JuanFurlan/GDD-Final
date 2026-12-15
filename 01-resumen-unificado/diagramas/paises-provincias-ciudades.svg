@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="177" viewBox="0 0 1000 177" role="img" aria-label="Modelo de País, Provincia y Ciudad del final de julio de 2022">
+<title>Modelo de País, Provincia y Ciudad del final de julio de 2022</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<path d="M249 116H379" stroke="#3e4545" stroke-width="2"/>
+<text x="260" y="107" font-size="17">0..1</text>
+<text x="369" y="107" font-size="17" text-anchor="end">0..N</text>
+<path d="M614 116H744" stroke="#3e4545" stroke-width="2"/>
+<text x="625" y="107" font-size="17">0..1</text>
+<text x="734" y="107" font-size="17" text-anchor="end">0..N</text>
+<rect x="14" y="28" width="235" height="102" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M16 67V32H247V67Z" fill="#eef1f0"/>
+<path d="M14 67H249" stroke="#3e4545" stroke-width="1.5"/>
+<text x="27" y="54" font-size="23" font-weight="700">Pais</text>
+<text x="27" y="89" font-size="20">IDPAIS : integer</text>
+<text x="27" y="117" font-size="20">DETALLE : varchar(20)</text>
+<rect x="379" y="28" width="235" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M381 67V32H612V67Z" fill="#eef1f0"/>
+<path d="M379 67H614" stroke="#3e4545" stroke-width="1.5"/>
+<text x="392" y="54" font-size="23" font-weight="700">Provincia</text>
+<text x="392" y="89" font-size="20">IDPCIA : integer</text>
+<text x="392" y="117" font-size="20">IDPAIS : integer</text>
+<text x="392" y="145" font-size="20">HABITANTES : integer</text>
+<rect x="744" y="28" width="242" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M746 67V32H984V67Z" fill="#eef1f0"/>
+<path d="M744 67H986" stroke="#3e4545" stroke-width="1.5"/>
+<text x="757" y="54" font-size="23" font-weight="700">Ciudad</text>
+<text x="757" y="89" font-size="20">IDCIUDAD : integer</text>
+<text x="757" y="117" font-size="20">IDPCIA : integer</text>
+<text x="757" y="145" font-size="20">NOMBRE : varchar(20)</text>
+</g></svg>

@@ -22,6 +22,8 @@ Responder exactamente lo solicitado, en no más de 30 renglones por respuesta.
 
 ### Práctica
 
+![Usuarios e Ingresos relacionados por idUsuario](../../01-resumen-unificado/diagramas/usuarios-ingresos.svg)
+
 ```sql
 CREATE TABLE Usuarios (
     idUsuario int PRIMARY KEY,

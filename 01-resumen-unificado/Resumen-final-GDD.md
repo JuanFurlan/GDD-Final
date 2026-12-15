@@ -247,7 +247,9 @@ Compresión **sin pérdida**, muy eficiente con texto. Identifica cada caracter 
 
 ### Ejercicio resuelto
 
-Archivo con frecuencias: E = 3, N = 3, U = 2, espacio (BLK) = 1, Q = 1 (5 caracteres, la tabla tendrá 2 × 5 − 1 = **9 filas**).
+**Consigna.** Dadas las frecuencias E = 3, N = 3, U = 2, espacio (BLK) = 1 y Q = 1, armá el árbol de Huffman, escribí el código de cada símbolo y calculá cuántos bits ocupa el mensaje codificado. Comparalo con los 8 bits por carácter del original. Excluí la cabecera en este cálculo.
+
+**Resolución.** Hay 5 símbolos distintos, así que la tabla tiene 2 × 5 − 1 = **9 filas**.
 
 1. Se ordenan por frecuencia y se unen los de menor frecuencia: **α1 = BLK + Q = 2**.
 2. Se sube por la tabla buscando frecuencia 2: **α2 = U + α1 = 4**.
@@ -659,7 +661,11 @@ Dos (o más) transacciones **se esperan mutuamente**: A tiene un recurso que B n
 
 ## 11. Modelo de la cátedra (guía y parciales)
 
-Los ejercicios de la guía y de los parciales usan siempre este modelo (columnas principales; PK en negrita).
+Los ejercicios de la guía y de los parciales suelen usar este modelo. La tabla debajo del diagrama sirve para buscar nombres de columnas y claves.
+
+![Diagrama de la base de datos de la cátedra](diagramas/modelo-catedra.png)
+
+[Modelo de datos original de la cursada, para ampliar](../06-fuentes-actualizacion/cursada/modelo-de-datos.pdf)
 
 | Tabla | Columnas | Relaciones |
 | --- | --- | --- |
@@ -745,11 +751,15 @@ FROM Empleado e JOIN Empleado j ON e.empl_jefe = j.empl_codigo
 
 ## 13. Consultas resueltas
 
-Motor: **SQL Server** en todas. Las soluciones de la guía y de los parciales están corregidas donde tenían errores; la trampa de cada una está debajo del código.
+Usá **SQL Server** y escribí tu SELECT antes de mirar la resolución. Salvo en 13.1, usá el modelo de la cátedra de §11. [Guía de ejercicios SQL de la cursada](../06-fuentes-actualizacion/cursada/guia-sql.pdf) · [Prácticos de parcial](../05-parciales/Parciales-SQL-resueltos.sql)
 
 ### 13.1 Final julio 2022: los 5 primeros y los 5 últimos países del alfabeto
 
-Modelo: Pais(IDPAIS, DETALLE), Provincia(IDPCIA, IDPAIS, HABITANTES), Ciudad(IDCIUDAD, IDPCIA, NOMBRE). País tiene más de 100 filas.
+![Modelo de País, Provincia y Ciudad del final de julio de 2022](diagramas/paises-provincias-ciudades.svg)
+
+**3.a. Consigna.** País tiene más de 100 filas. Escribí una consulta que devuelva los cinco primeros y los cinco últimos países en orden alfabético por DETALLE. Mostrá las dos columnas de la tabla. Para esta práctica, ordená la salida por detalle y usá el ID para desempatar. [Foto original del final](../03-finales/enunciados/Final-2022-07-Julio.jpg)
+
+**Resolución.**
 
 ```sql
 -- Motor: SQL Server
@@ -763,6 +773,10 @@ ORDER BY DETALLE, IDPAIS;
 **Trampa:** cada TOP necesita su propio orden para elegir las filas. El ORDER BY del SELECT principal solo ordena la salida. Los dos IN cumplen la restricción de la cátedra y el segundo criterio (IDPAIS) resuelve empates de nombre. La variante con claves positivas aparece en 21.4.
 
 ### 13.2 Guía 2: artículos vendidos en 2012, ordenados por cantidad vendida
+
+**Consigna.** Listá los artículos que se vendieron en 2012. Mostrá código y detalle, ordenados de mayor a menor por unidades vendidas.
+
+**Resolución.**
 
 ```sql
 SELECT p.prod_codigo, p.prod_detalle
@@ -778,6 +792,10 @@ ORDER BY SUM(i.item_cantidad) DESC;
 **Trampa:** se puede ordenar por un agregado que no está en el SELECT. Sin GROUP BY, cada producto saldría una vez por ítem.
 
 ### 13.3 Guía 5: egresos de 2012 mayores que los de 2011
+
+**Consigna.** Mostrá código, detalle y unidades vendidas en 2012 de los productos que vendieron más unidades en 2012 que en 2011. Si un producto no se vendió en 2011, tomá ese total como cero.
+
+**Resolución.**
 
 ```sql
 SELECT p.prod_codigo, p.prod_detalle, SUM(i.item_cantidad) AS egresos_2012
@@ -799,6 +817,10 @@ HAVING SUM(i.item_cantidad) > ISNULL((
 
 ### 13.4 Guía 8: artículos con stock en todos los depósitos y el mayor stock
 
+**Consigna.** Mostrá el nombre de cada producto que tiene stock positivo en todos los depósitos y la mayor cantidad que tiene en un solo depósito.
+
+**Resolución.**
+
 ```sql
 SELECT p.prod_detalle, MAX(s.stoc_cantidad) AS mayor_stock
 FROM Producto p
@@ -811,6 +833,10 @@ HAVING COUNT(DISTINCT s.stoc_deposito) = (SELECT COUNT(*) FROM DEPOSITO);
 **Trampa:** "tener stock" es `stoc_cantidad > 0` en el WHERE; sin ese filtro contaría depósitos con stock 0.
 
 ### 13.5 Guía 10: los 10 más vendidos y los 10 menos vendidos, con su mejor cliente
+
+**Consigna.** Mostrá código, detalle y código del cliente que más unidades compró de cada producto. Incluí los 10 productos con más unidades vendidas y los 10 con menos, considerando todo el historial. Para esta variante, partí de los productos con alguna venta.
+
+**Resolución.**
 
 ```sql
 SELECT p.prod_codigo, p.prod_detalle,
@@ -831,6 +857,10 @@ WHERE p.prod_codigo IN (SELECT TOP 10 item_producto FROM Item_Factura
 **Trampa:** los productos que nunca se vendieron no están en Item\_Factura. Si la consigna pide considerarlos como los menos vendidos, la segunda subconsulta debe partir de Producto con LEFT JOIN y ordenar por `ISNULL(SUM(…), 0)` (ver 13.10).
 
 ### 13.6 Guía 14: estadística de todos los clientes en el último año, sin NULL
+
+**Consigna.** Para todos los clientes, mostrá código, cantidad de compras, importe promedio, cantidad de productos distintos e importe de la mayor compra. Usá el año más reciente con facturas en la base. Incluí también a quien no compró ese año, con ceros donde corresponda, y ordená por cantidad de compras de mayor a menor.
+
+**Resolución.**
 
 ```sql
 SELECT c.clie_codigo,
@@ -854,6 +884,10 @@ ORDER BY compras DESC;
 
 ### 13.7 Guía 15: pares de productos vendidos juntos más de 500 veces
 
+**Consigna.** Mostrá los pares de productos distintos que se vendieron juntos en más de 500 facturas. Devolvé código y detalle de cada producto y cuántas veces apareció el par. Contá cada par una vez por factura, evitá repetirlo en orden invertido y ordená por cantidad de apariciones.
+
+**Resolución.**
+
 ```sql
 SELECT i1.item_producto AS prod1, p1.prod_detalle AS detalle1,
        i2.item_producto AS prod2, p2.prod_detalle AS detalle2,
@@ -872,6 +906,10 @@ ORDER BY veces;
 **Trampa:** con `<>` cada par saldría dos veces (A-B y B-A); `>` lo evita y además excluye el par de un producto consigo mismo.
 
 ### 13.8 Guía 17: ventas por período YYYYMM y producto, con el mismo mes del año anterior
+
+**Consigna.** Por cada mes y producto con ventas, devolvé el período en formato YYYYMM, código, detalle, unidades vendidas, unidades del mismo mes del año anterior y cantidad de facturas distintas. Usá cero si falta el dato del año anterior. Ordená por período y luego por código de producto.
+
+**Resolución.**
 
 ```sql
 SELECT CONVERT(char(6), f.fact_fecha, 112) AS periodo,      -- 112 = yyyymmdd
@@ -898,7 +936,9 @@ ORDER BY periodo, p.prod_codigo;
 
 ### 13.9 Parcial 1/7/2023: clientes que compraron en 2 años consecutivos
 
-Mostrar código, nombre, cantidad de rubros comprados y cantidad de productos compuestos comprados en 2012; ordenar por cantidad de facturas en toda la historia, ascendente.
+**Consigna.** Elegí clientes con compras en al menos dos años consecutivos de su historial. Mostrá código, razón social, cantidad de rubros distintos comprados en todo el historial y cantidad de productos compuestos distintos comprados en 2012. Ordená por cantidad histórica de facturas, de menor a mayor.
+
+**Resolución.**
 
 ```sql
 SELECT c.clie_codigo, c.clie_razon_social,
@@ -927,40 +967,40 @@ ORDER BY COUNT(DISTINCT f.fact_tipo + f.fact_sucursal + f.fact_numero) ASC;
 
 ### 13.10 Parcial: los 5 más vendidos y los 5 menos vendidos de 2012, comparados con 2011
 
-Los productos sin ventas en 2012 cuentan como menos vendidos; empate en orden alfabético.
+**Consigna.** Mostrá los cinco productos más vendidos y los cinco menos vendidos de 2012 por unidades. Incluí los que no vendieron como candidatos con cero unidades y desempatá por detalle en orden alfabético. Devolvé código, detalle del envase y la comparación con las unidades vendidas en 2011 («Más ventas» o «Menos ventas»). Para practicar el empate entre años, agregá «Igual» si ambos totales coinciden.
+
+**Resolución.**
 
 ```sql
-SELECT p.prod_codigo, e.enva_detalle,
-       CASE WHEN ISNULL((SELECT SUM(i.item_cantidad) FROM Item_Factura i
-                         JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
-                                       AND f.fact_numero = i.item_numero
-                         WHERE i.item_producto = p.prod_codigo AND YEAR(f.fact_fecha) = 2012), 0)
-               > ISNULL((SELECT SUM(i.item_cantidad) FROM Item_Factura i
-                         JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
-                                       AND f.fact_numero = i.item_numero
-                         WHERE i.item_producto = p.prod_codigo AND YEAR(f.fact_fecha) = 2011), 0)
-            THEN 'Más ventas' ELSE 'Menos ventas' END AS comparacion
-FROM Producto p
-JOIN Envases e ON e.enva_codigo = p.prod_envase
-WHERE p.prod_codigo IN (SELECT TOP 5 i.item_producto FROM Item_Factura i
-                        JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
-                                      AND f.fact_numero = i.item_numero
-                        WHERE YEAR(f.fact_fecha) = 2012
-                        GROUP BY i.item_producto ORDER BY SUM(i.item_cantidad) DESC)
-   OR p.prod_codigo IN (SELECT TOP 5 p2.prod_codigo FROM Producto p2
-                        LEFT JOIN Item_Factura i ON i.item_producto = p2.prod_codigo
-                        LEFT JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
-                                           AND f.fact_numero = i.item_numero AND YEAR(f.fact_fecha) = 2012
-                        GROUP BY p2.prod_codigo, p2.prod_detalle
-                        ORDER BY SUM(CASE WHEN f.fact_numero IS NOT NULL THEN i.item_cantidad ELSE 0 END),
-                                 p2.prod_detalle);
+WITH Ventas AS (
+    SELECT p.prod_codigo, p.prod_detalle, p.prod_envase,
+           SUM(CASE WHEN YEAR(f.fact_fecha) = 2012 THEN i.item_cantidad ELSE 0 END) AS ventas_2012,
+           SUM(CASE WHEN YEAR(f.fact_fecha) = 2011 THEN i.item_cantidad ELSE 0 END) AS ventas_2011
+    FROM Producto p
+    LEFT JOIN Item_Factura i ON i.item_producto = p.prod_codigo
+    LEFT JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
+                      AND f.fact_numero = i.item_numero
+    GROUP BY p.prod_codigo, p.prod_detalle, p.prod_envase
+)
+SELECT v.prod_codigo, e.enva_detalle,
+       CASE WHEN v.ventas_2012 > v.ventas_2011 THEN 'Más ventas'
+            WHEN v.ventas_2012 < v.ventas_2011 THEN 'Menos ventas'
+            ELSE 'Igual' END AS comparacion
+FROM Ventas v
+LEFT JOIN Envases e ON e.enva_codigo = v.prod_envase
+WHERE v.prod_codigo IN (SELECT TOP (5) prod_codigo FROM Ventas
+                        ORDER BY ventas_2012 DESC, prod_detalle, prod_codigo)
+   OR v.prod_codigo IN (SELECT TOP (5) prod_codigo FROM Ventas
+                        ORDER BY ventas_2012 ASC, prod_detalle, prod_codigo);
 ```
 
 **Trampa:** para que un producto sin ventas cuente como 0 hay que partir de Producto con LEFT JOIN y sumar solo los ítems de facturas de 2012.
 
 ### 13.11 Parcial: estadística por rubro y trimestre, sin productos compuestos
 
-Máximo 4 filas por rubro; solo los trimestres con más de 100 facturas; orden por rubro y, dentro de cada uno, el trimestre con más facturas primero.
+**Consigna.** Por cada rubro y número de trimestre, mostrá detalle del rubro, trimestre, cantidad de facturas distintas y productos distintos vendidos. Excluí las ventas de productos compuestos. Agrupá todos los años juntos para tener hasta cuatro filas por rubro. Incluí solo grupos con más de 100 facturas y ordená por rubro y cantidad de facturas descendente.
+
+**Resolución.**
 
 ```sql
 SELECT r.rubr_detalle,
@@ -982,6 +1022,10 @@ ORDER BY r.rubr_detalle, facturas DESC;
 
 ### 13.12 Parcial: los 10 clientes que más compraron en 2012 atendidos por 3 vendedores distintos
 
+**Consigna.** Entre los clientes atendidos en 2012 por tres vendedores distintos, elegí los diez con más compras por cantidad de facturas de ese año. Mostrá razón social, cantidad de productos distintos comprados en 2012 y unidades compradas en el primer semestre. Desempatá por código de cliente.
+
+**Resolución.**
+
 ```sql
 SELECT TOP 10 c.clie_razon_social,
        COUNT(DISTINCT i.item_producto) AS productos_2012,
@@ -992,13 +1036,17 @@ JOIN Item_Factura i ON i.item_tipo = f.fact_tipo AND i.item_sucursal = f.fact_su
                    AND i.item_numero = f.fact_numero
 WHERE YEAR(f.fact_fecha) = 2012
 GROUP BY c.clie_codigo, c.clie_razon_social
-HAVING COUNT(DISTINCT f.fact_vendedor) >= 3
+HAVING COUNT(DISTINCT f.fact_vendedor) = 3
 ORDER BY COUNT(DISTINCT f.fact_tipo + f.fact_sucursal + f.fact_numero) DESC, c.clie_codigo;
 ```
 
 **Trampa (error de la solución original):** usaba `HAVING COUNT(DISTINCT fact_vendedor) >= 1`, que no filtra nada. El semestre se resuelve con un SUM condicional, sin otra subconsulta.
 
 ### 13.13 Parcial 25/6: productos sin stock en un depósito y con stock sobre el punto de reposición en otro
+
+**Consigna.** Por cada registro de STOCK con cantidad cero o NULL, mostrá código y detalle del producto, domicilio de ese depósito y cantidad de depósitos donde el producto supera su punto de reposición. Incluí la fila solo si al menos otro depósito supera dicho punto. Ordená por código de producto.
+
+**Resolución.**
 
 ```sql
 SELECT s1.stoc_producto, p.prod_detalle, d.depo_domicilio,
@@ -1022,7 +1070,11 @@ ORDER BY s1.stoc_producto;
 
 **Cómo practicar:** elegí una opción por ejercicio y justificá qué filas sobreviven al JOIN y al WHERE, qué representa cada grupo y cómo afectan los NULL. Las respuestas están al final de esta sección. El MC 1 está adaptado de un final. Las opciones de los MC 2 a 7 son de práctica.
 
-**Motor: SQL Server.** Todos usan el modelo del final de julio 2022: Pais(IDPAIS, DETALLE), Provincia(IDPCIA, IDPAIS, HABITANTES), Ciudad(IDCIUDAD, IDPCIA, NOMBRE). El país 1 tiene las provincias 1 (100 habitantes, 3 ciudades) y 2 (50 habitantes, sin ciudades). El país 2 tiene la provincia 3 (10 habitantes, 1 ciudad). El país 3 tiene la provincia 4 (HABITANTES NULL). El país 4 no tiene provincias.
+**Motor: SQL Server.** Todos usan el modelo de País, Provincia y Ciudad del final de julio de 2022.
+
+![País se relaciona con Provincia por IDPAIS y Provincia con Ciudad por IDPCIA](diagramas/paises-provincias-ciudades.svg)
+
+El país 1 tiene las provincias 1 (100 habitantes, 3 ciudades) y 2 (50 habitantes, sin ciudades). El país 2 tiene la provincia 3 (10 habitantes, 1 ciudad). El país 3 tiene la provincia 4 (HABITANTES NULL). El país 4 no tiene provincias.
 
 ### MC 1: agrupar por país (final julio 2022)
 
@@ -1146,65 +1198,71 @@ Se quiere mostrar el ID y la población total de los países cuya **suma de habi
 4. Si **las dos esperan a la otra**: **deadlock**. El motor elige una víctima, le hace ROLLBACK (error 1205) y la otra sigue.
 5. Calculá el **valor final** teniendo en cuenta qué se confirmó y qué se deshizo.
 
-### Ejercicio 1: final de marzo 2022 (SERIALIZABLE)
+Los cuatro ejercicios son de respuesta abierta. Usá SQL Server con READ COMMITTED basado en bloqueos. Cada caso parte de una sola fila en STOCK, con id 1, id_producto 1 y cantidad 100. Cuando una sesión espera, sus pasos posteriores también quedan pendientes.
 
-SQL Server, con bloqueos compartidos para las lecturas en cualquier nivel. Tabla STOCK con una sola fila (id 1, id\_producto 1, cantidad 100).
+### Ejercicio 1: final de marzo 2022, adaptación (SERIALIZABLE)
 
-| Tiempo | Transacción A | Transacción B | Bloqueos sobre la fila |
-| --- | --- | --- | --- |
-| 0 | SET TRANSACTION ISOLATION LEVEL SERIALIZABLE | ídem |  |
-| 1 | BEGIN TRANSACTION | BEGIN TRANSACTION |  |
-| 2 | SELECT … WHERE id\_producto = 1 | SELECT … WHERE id\_producto = 1 | **A: S; B: S** (compatibles; ambas leen 100 y, por SERIALIZABLE, mantienen el S hasta el final) |
-| 3 | UPDATE … SET cantidad = cantidad − 1 | UPDATE … SET cantidad = cantidad − 1 | A pide X y **espera el S de B**; B pide X y **espera el S de A** |
-| 4 | COMMIT | ROLLBACK | No se llega a ejecutar: están trabadas |
+**Consigna.** Indicá qué lee cada sesión, en qué paso aparece una espera o un interbloqueo y cuánto queda de stock para cada posible víctima. En cada tiempo, las dos instrucciones se intentan en paralelo.
 
-**Resultado:** se produce un **deadlock** en el tiempo 3. SQL Server lo detecta y elige una **víctima**, a la que le hace ROLLBACK automático con el error 1205.
+La foto disponible muestra la secuencia y se corta antes de las opciones. Por eso la práctica usa una pregunta abierta. [Primera página del final](../03-finales/enunciados/Final-2022-03-Marzo-pag1.jpg)
 
-- **Si la víctima es B:** el UPDATE de A sigue y deja 99; A hace COMMIT, así que **queda 99**. El ROLLBACK de B no hace nada, porque su transacción ya fue deshecha.
-- **Si la víctima es A:** el UPDATE de B sigue (99 sin confirmar) y después B hace ROLLBACK, así que **queda 100**. El COMMIT de A da error, porque no hay transacción abierta.
-
-Opciones correctas típicas: "se produce un deadlock", "el motor aborta una de las transacciones". Son incorrectas: "las dos actualizan y queda 98", "B espera a que A termine y después actualiza" (eso pasaría sin los S mantenidos) y "queda 99 seguro" (depende de la víctima).
+| Tiempo | Transacción A | Transacción B |
+| --- | --- | --- |
+| 0 | SET TRANSACTION ISOLATION LEVEL SERIALIZABLE | SET TRANSACTION ISOLATION LEVEL SERIALIZABLE |
+| 1 | BEGIN TRANSACTION | BEGIN TRANSACTION |
+| 2 | Lee la cantidad del producto 1 | Lee la cantidad del producto 1 |
+| 3 | Intenta restarle una unidad al producto 1 | Intenta restarle una unidad al producto 1 |
+| 4 | COMMIT | ROLLBACK |
 
 ### Ejercicio 2: la misma secuencia con READ COMMITTED
 
-| Tiempo | A | B | Qué pasa |
-| --- | --- | --- | --- |
-| 2 | SELECT | SELECT | Ambas leen 100; cada S se suelta al terminar la lectura |
-| 3 | UPDATE | UPDATE | A toma X y deja 99 (sin confirmar). **B queda esperando** el X de A |
-| 4 | COMMIT | (esperando) | A confirma 99 y libera el X. El UPDATE de B se ejecuta sobre el valor actual: 99 − 1 = 98 |
-| 5 |  | ROLLBACK | B deshace su cambio: **queda 99** |
-
-No hay deadlock porque los S no se mantienen. Hay **bloqueo** (B espera), no abrazo mortal. Si B hiciera COMMIT, quedaría 98: el UPDATE relativo (`cantidad = cantidad − 1`) no pierde actualizaciones. Si B hubiera calculado el valor en el programa (leído 100, `SET cantidad = 99`), se perdería una actualización (**lost update**).
+**Consigna.** Repetí la secuencia del ejercicio 1 con ambas sesiones en READ COMMITTED. A solicita su UPDATE antes que B. Marcá cuándo se libera cada bloqueo de lectura, cuándo actualiza B y cuál es la cantidad final. ¿Cuánto quedaría si B hiciera COMMIT en vez de ROLLBACK?
 
 ### Ejercicio 3: lectura sucia con READ UNCOMMITTED
 
+**Consigna.** Determiná qué lee B, cuándo lo lee y qué cantidad queda confirmada. Volvé a resolverlo con B en READ COMMITTED.
+
 | Tiempo | A (READ COMMITTED) | B (READ UNCOMMITTED) |
 | --- | --- | --- |
-| 1 | BEGIN TRAN; UPDATE STOCK SET cantidad = 50 |  |
-| 2 |  | SELECT cantidad → **lee 50** (sin pedir S, no espera) |
-| 3 | ROLLBACK → vuelve a 100 |  |
-
-B leyó un valor que **nunca existió confirmado**: lectura sucia. Si B estuviera en READ COMMITTED, en el tiempo 2 **esperaría** el X de A y después leería 100.
+| 1 | BEGIN TRANSACTION y actualiza la cantidad de 100 a 50 | |
+| 2 | | Lee la cantidad del producto 1 |
+| 3 | ROLLBACK | |
 
 ### Ejercicio 4: lectura no repetible y fantasma
 
-| Tiempo | A | B |
+**Consigna.** Para cada uno de los niveles READ COMMITTED, REPEATABLE READ y SERIALIZABLE de A, indicá si B puede insertar, qué devuelve la segunda lectura de A y si aparece un fantasma. Suponé que A mantiene abierta la transacción hasta después de la segunda lectura.
+
+| Tiempo | Transacción A | Transacción B |
 | --- | --- | --- |
-| 1 | BEGIN TRAN; SELECT COUNT(\*) FROM STOCK WHERE cantidad > 50 → 1 |  |
-| 2 |  | INSERT INTO STOCK VALUES (2, 2, 80); COMMIT |
-| 3 | SELECT COUNT(\*) FROM STOCK WHERE cantidad > 50 → ? |  |
+| 1 | BEGIN TRANSACTION y cuenta las filas con cantidad > 50 | |
+| 2 | | Abre una transacción, inserta otro producto con cantidad 80 e intenta confirmar |
+| 3 | Repite el mismo COUNT | |
+
+**Variante.** A lee dos veces la cantidad de la fila con id 1. Entre ambas lecturas, B intenta cambiarla a 70 y confirmar, sin insertar filas. ¿Qué niveles permiten que A lea dos cantidades diferentes?
+
+### Resoluciones de concurrencia
+
+**1. SERIALIZABLE.** Ambas leen 100 y conservan sus S. Cada UPDATE espera el S de la otra sesión: hay interbloqueo. SQL Server elige una víctima y revierte su transacción con error 1205. Si la víctima es B, A resta una unidad y confirma: queda **99**. Si la víctima es A, B resta una unidad y después la revierte: queda **100**.
+
+**2. READ COMMITTED.** Ambas leen 100 y liberan sus S al terminar cada lectura. A actualiza primero y mantiene el X hasta confirmar 99. B espera ese X y recién después descuenta una unidad sobre el 99 confirmado. El ROLLBACK de B deja **99**. Si B confirma, queda **98**. Si B hubiese calculado 99 en su programa a partir del 100 inicial y enviado ese valor fijo, se perdería el descuento de A.
+
+**3. READ UNCOMMITTED.** B lee **50** en el tiempo 2 mientras el cambio está sin confirmar. A lo revierte y queda **100**. Es una lectura sucia. Con READ COMMITTED, B espera el X de A y después lee 100.
+
+**4. Fantasma.** El primer COUNT devuelve 1 en los tres casos.
 
 | Nivel de A | INSERT de B en el tiempo 2 | Segunda lectura de A |
 | --- | --- | --- |
-| READ COMMITTED | Se ejecuta | 2: **fantasma** |
-| REPEATABLE READ | Se ejecuta (solo están bloqueadas las filas ya leídas, no el rango) | 2: **fantasma** |
-| SERIALIZABLE | **Espera** (bloqueo de rango) hasta el fin de A | 1: sin fantasma |
+| READ COMMITTED | Inserta y confirma | 2, aparece un fantasma |
+| REPEATABLE READ | Inserta y confirma, los S se mantienen sobre las filas ya leídas | 2, aparece un fantasma |
+| SERIALIZABLE | Espera hasta el fin de A por el bloqueo de rango | 1 |
 
-Si en lugar de insertar, B hiciera un UPDATE de la fila leída: con READ COMMITTED se ejecuta y A ve otro valor (**lectura no repetible**); con REPEATABLE READ o SERIALIZABLE, B espera.
+En la variante, con READ COMMITTED A lee primero 100 y luego 70 (**lectura no repetible**). Con REPEATABLE READ o SERIALIZABLE, B espera el S de A y la segunda lectura también devuelve 100.
 
 ## 16. T-SQL: plantillas y ejercicios
 
 ### Plantillas (SQL Server)
+
+Para los ejercicios 16.1 a 16.8, usá el modelo de §11. [Guía de T-SQL de la cursada](../06-fuentes-actualizacion/cursada/guia-tsql.pdf) · [Prácticos de parcial](../05-parciales/Parciales-TSQL-resueltos.sql)
 
 ```sql
 -- Función escalar: se usa en un SELECT como dbo.fx_nombre(...)
@@ -1283,6 +1341,10 @@ END CATCH
 
 ### 16.1 Guía 1: estado de un depósito para un artículo (función escalar)
 
+**Consigna.** Creá una función escalar que reciba los códigos de un producto y un depósito. A partir del stock actual y el máximo, devolvé «DEPOSITO COMPLETO» si llegó al límite y, en caso contrario, «OCUPACION DEL DEPOSITO X %», con X igual al porcentaje ocupado. En esta solución, un máximo desconocido o igual a cero se trata como depósito completo.
+
+**Resolución.**
+
 ```sql
 CREATE FUNCTION dbo.fx_ocupacion (@producto char(8), @deposito char(2))
 RETURNS varchar(50)
@@ -1301,7 +1363,9 @@ END
 
 ### 16.2 Guía 3: un único gerente general (SP con OUTPUT)
 
-Si hay más de un empleado sin jefe, el gerente es el de mayor salario y, si empatan, el de mayor antigüedad. Devolver cuántos había sin jefe.
+**Consigna.** Creá un procedimiento que deje un solo empleado sin jefe y devuelva por parámetro OUTPUT cuántos empleados estaban inicialmente sin jefe. Si hay varios candidatos, elegí al de mayor salario y desempatá por mayor antigüedad. Asignalo como jefe directo del resto de los candidatos.
+
+**Resolución.**
 
 ```sql
 CREATE PROCEDURE dbo.sp_unico_gerente (@sin_jefe int OUTPUT)
@@ -1325,7 +1389,9 @@ END
 
 ### 16.3 Guía 11: empleados a cargo, directos e indirectos (función recursiva)
 
-Contar solo los empleados más jóvenes que su jefe directo.
+**Consigna.** Creá el objeto que, dado el código de un empleado, cuente cuántos empleados están a su cargo directa o indirectamente. Contá a cada subordinado solo si su código es mayor que el de su propio jefe directo. Suponé que la jerarquía es acíclica.
+
+**Resolución.**
 
 ```sql
 CREATE FUNCTION dbo.fx_a_cargo (@jefe numeric(6,0))
@@ -1333,18 +1399,21 @@ RETURNS int
 AS
 BEGIN
     RETURN ISNULL((
-        SELECT SUM(1 + dbo.fx_a_cargo(e.empl_codigo))   -- él más los suyos
+        SELECT SUM(CASE WHEN e.empl_codigo > @jefe THEN 1 ELSE 0 END
+                   + dbo.fx_a_cargo(e.empl_codigo))
         FROM Empleado e
-        JOIN Empleado j ON j.empl_codigo = e.empl_jefe
         WHERE e.empl_jefe = @jefe
-          AND e.empl_nacimiento > j.empl_nacimiento     -- más joven que su jefe directo
     ), 0);
 END
 ```
 
-**Trampa:** un empleado que no cumple la condición corta la rama, así que tampoco se cuentan sus subordinados (es la interpretación de la solución de la guía; conviene aclararla en el examen).
+**Trampa.** Recorré también los descendientes de un empleado que quedó fuera del conteo. Cualquiera de ellos puede cumplir la condición con respecto a su propio jefe directo.
 
 ### 16.4 Guía 10: borrar un artículo solo si no tiene stock (INSTEAD OF DELETE)
+
+**Consigna.** Interceptá el DELETE en Producto. Por cada artículo solicitado, conservá el que tenga stock positivo en algún depósito y avisá si hubo alguno. Para los demás, borrá primero sus filas de STOCK y después el producto. El DELETE puede afectar varias filas.
+
+**Resolución.**
 
 ```sql
 CREATE TRIGGER tr_borrar_producto ON Producto INSTEAD OF DELETE
@@ -1366,6 +1435,10 @@ END
 **Mejora sobre la solución original:** funciona para un DELETE de muchas filas sin cursor y no necesita deshabilitar la FK.
 
 ### 16.5 Guía 12: un producto nunca puede estar compuesto por sí mismo (niveles desconocidos)
+
+**Consigna.** Impedí que un producto esté compuesto por sí mismo directa o indirectamente. Puede haber cualquier cantidad de niveles y varias aplicaciones pueden escribir en Composicion. Controlá tanto las altas como los cambios y partí de una composición válida.
+
+**Resolución.**
 
 ```sql
 -- ¿@buscado aparece en el árbol de composición de @producto?
@@ -1398,6 +1471,10 @@ END
 
 ### 16.6 Parcial 19/11/2022: precio distinto al de PRODUCTO, con registro de errores
 
+**Consigna.** Al insertar ítems de factura, compará el precio entrante con el del producto. Registrá cada diferencia con los datos del ítem y los dos precios en Error_Precio_Item, suponiendo que la tabla de registro existe. Para esta variante, guardá el ítem con el precio de Producto.
+
+**Resolución.**
+
 ```sql
 CREATE TRIGGER tr_precio_item ON Item_Factura INSTEAD OF INSERT
 AS
@@ -1423,7 +1500,9 @@ Si la consigna pide **rechazar** (en lugar de corregir) los ítems con precio di
 
 ### 16.7 Parcial: integridad referencial de fact\_vendedor sin FK
 
-Hay que controlar **los dos lados**: no grabar facturas con un vendedor inexistente y no borrar ni cambiar un empleado que tiene facturas.
+**Consigna.** Sin definir una FK, garantizá que todo fact_vendedor informado corresponda a un empleado. Controlá tanto los cambios en Factura como el borrado o cambio de código de un empleado referenciado.
+
+**Resolución.**
 
 ```sql
 CREATE TRIGGER tr_factura_vendedor ON Factura AFTER INSERT, UPDATE
@@ -1456,7 +1535,9 @@ END
 
 ### 16.8 Parcial 1/7/2023: tabla PRODUCTOS\_VENDIDOS siempre consistente
 
-Por período (YYYYMM) y producto: precio máximo de venta y unidades vendidas, actualizada ante INSERT, UPDATE y DELETE.
+**Consigna.** Creá y cargá PRODUCTOS_VENDIDOS con una fila por producto y período YYYYMM, con el precio máximo de venta y la suma de unidades. Mantenela actualizada ante INSERT, UPDATE y DELETE en Item_Factura.
+
+**Resolución.**
 
 ```sql
 CREATE TABLE PRODUCTOS_VENDIDOS (
@@ -1493,7 +1574,19 @@ BEGIN
 END
 ```
 
-Con un SP se hace la carga inicial: `INSERT INTO PRODUCTOS_VENDIDOS SELECT CONVERT(char(6), fact_fecha, 112), item_producto, MAX(item_precio), SUM(item_cantidad) FROM ... GROUP BY ...`. **Errores de la solución original:** el período se armaba con CONCAT sin el cero del mes, no contemplaba DELETE y, en un UPDATE, sumaba las unidades nuevas sin restar las viejas.
+**Carga inicial.** Ejecutá una vez sobre la tabla nueva vacía, durante la instalación del trigger y sin cambios simultáneos en las tablas de origen.
+
+```sql
+INSERT INTO PRODUCTOS_VENDIDOS (prodv_periodo, prodv_producto, prodv_precio_max, prodv_unidades)
+SELECT CONVERT(char(6), f.fact_fecha, 112), i.item_producto,
+       MAX(i.item_precio), SUM(i.item_cantidad)
+FROM Item_Factura i
+JOIN Factura f ON f.fact_tipo = i.item_tipo AND f.fact_sucursal = i.item_sucursal
+              AND f.fact_numero = i.item_numero
+GROUP BY CONVERT(char(6), f.fact_fecha, 112), i.item_producto;
+```
+
+**Trampa.** Conservá los ceros del mes, contemplá el DELETE y en un UPDATE recalculá tanto el grupo anterior como el nuevo.
 
 ## 17. Banco de Verdadero o Falso
 
@@ -1642,7 +1735,13 @@ Este anexo cubre lo que sale seguido en los finales recientes y en las secciones
 
 ### 20.1 Autorreferencia: Persona y su padre (abril y 18/10/2024)
 
-Modelo: `Persona(id, nombre, apellido, fecha_nacimiento, su_padre_es → Persona.id)`. La tabla se usa varias veces, con alias distintos.
+![Autorreferencia de Persona: su_padre_es apunta a Persona.id](diagramas/persona.svg)
+
+**3.a. Consigna.** Mostrá a las personas que tienen abuelo paterno registrado. Devolvé nombre y apellido tanto de la persona como del abuelo.
+
+**3.b. Consigna.** Listá los padres que tienen al menos un hijo y devolvé su nombre, apellido y cantidad de hijos. [Foto original del 18/10/2024](../03-finales/recopilatorio/2024/final-18-10-24.jpg)
+
+**Resolución.** La tabla se usa varias veces, con alias distintos.
 
 ```sql
 -- Abuelo paterno de cada persona (el padre del padre)
@@ -1658,9 +1757,22 @@ JOIN Persona h ON h.su_padre_es = pa.id
 GROUP BY pa.id, pa.nombre, pa.apellido;
 ```
 
-**Multiple choice del 10/12/2024:** `FROM persona c LEFT JOIN persona b ON c.su_padre_es = b.id LEFT JOIN persona a ON b.su_padre_es = a.id` devuelve **una fila por persona** con (abuelo, padre, persona), y NULL donde falte algún dato.
+**10/12/2024. Consigna abierta.** Explicá qué devuelve la consulta y qué aparece cuando algún vínculo familiar falta. [Relato del final](<../03-finales/recopilatorio/2024/final 10-12-24.txt>)
+
+```sql
+SELECT a.nombre, b.nombre, c.nombre
+FROM Persona c
+LEFT JOIN Persona b ON c.su_padre_es = b.id
+LEFT JOIN Persona a ON b.su_padre_es = a.id;
+```
+
+**Resolución.** Devuelve **una fila por persona**, con los nombres en orden (abuelo paterno, padre, persona). Si falta el padre, los dos primeros nombres quedan en NULL. Si hay padre pero falta el abuelo, solo queda en NULL el primero.
 
 ### 20.2 Tipos de JOIN (desarrollo de abril 2024)
+
+**Consigna.** Definí el concepto de JOIN, enumerá los tipos que viste en la materia y explicá cada uno con un ejemplo.
+
+**Resolución.** Un JOIN combina filas de dos orígenes. Explicá qué filas se conservan según la condición de unión. [Respuesta con ejemplos](../03-finales/resueltos/Final-2024-04-especial-y-2024-10-18-resuelto.md)
 
 | Tipo | Devuelve |
 | --- | --- |
@@ -1673,28 +1785,102 @@ GROUP BY pa.id, pa.nombre, pa.apellido;
 
 ### 20.3 Multiple choice de 2024 sobre cantidad de filas
 
-- **Numeros, con N filas distintas (05/03/2024):** `SELECT 1 FROM Numeros t1, Numeros t2 WHERE t1.numero < t2.numero GROUP BY t1.numero, t2.numero` devuelve una fila por par, es decir N(N − 1)/2 = **Σ i de 1 a N − 1** filas. `SELECT MIN(t1.numero), MAX(t2.numero) … WHERE t1.numero > t2.numero` devuelve el **segundo más chico** y el **segundo más grande**.
-- **Alojamientos y Feriados, con N feriados de 2012 (20/02/2024, práctico repetido en julio de 2026):**
-  - `Alojamientos RIGHT JOIN Feriados ON FechaCheckOut = Fecha AND anio = 2012 GROUP BY FechaCheckOut`: conserva todos los feriados (aunque sean de otros años, porque el filtro de año está en el ON). Da un grupo por cada fecha de feriado de 2012 con alojamientos, más un grupo NULL para los que no tienen pareja. Resultado: **como máximo N + 1 filas**.
-  - La versión `Alojamientos LEFT JOIN Feriados … GROUP BY Fecha` da un grupo por cada feriado de 2012 con check-out ese día, más el grupo NULL de los alojamientos que no coinciden. Resultado: también **como máximo N + 1**.
-  - **Cómo distinguir «N filas» de «como máximo N + 1»:** si los N feriados de 2012 tienen check-out y existe otro feriado de 2013, el RIGHT JOIN deja N grupos de fechas (si son distintas) y un grupo NULL por el feriado de 2013. Si falta una coincidencia de 2012, puede haber menos grupos. El grupo NULL aparece cuando alguna fila conservada queda sin pareja. [Foto del enunciado de 2024](../03-finales/recopilatorio/2024/20-02-24.jpg)
+#### Numeros (05/03/2024)
+
+El procedimiento de carga deja más de cuatro filas en `Numeros(numero int PRIMARY KEY)`. Para responder, llamá **N** a la cantidad de filas cargadas. [Foto original](../03-finales/recopilatorio/2024/05-03-24.jpg)
+
+**3.a. Consigna.** Elegí cuántas filas devuelve la consulta.
+
+```sql
+SELECT 1
+FROM Numeros t1, Numeros t2
+WHERE t1.numero < t2.numero
+GROUP BY t1.numero, t2.numero;
+```
+
+- **A.** 1 fila.
+- **B.** N filas.
+- **C.** N − 1 filas.
+- **D.** N² filas.
+- **E.** 1 + 2 + … + (N − 1) filas.
+- **F.** Ninguna de las anteriores.
+
+**3.b. Consigna.** Reescribí el siguiente SELECT usando una sola tabla en el FROM principal y conservá el resultado.
+
+```sql
+SELECT MIN(t1.numero) AS Valor1, MAX(t2.numero) AS Valor2
+FROM Numeros t1, Numeros t2
+WHERE t1.numero > t2.numero;
+```
+
+**Resolución.** En 3.a es **E**. Cada par de números distintos cumple la desigualdad en un solo orden. El GROUP BY deja una fila por par, para un total de N(N − 1)/2. En 3.b, Valor1 es el **segundo más chico** y Valor2 el **segundo más grande**. [Consulta reescrita y ejemplo](../03-finales/resueltos/Final-2024-03-05-resuelto.md#3b-reescribir-la-consulta-con-una-sola-tabla-en-el-from-principal)
+
+#### Alojamientos y Feriados (20/02/2024 y 14/07/2026)
+
+![Columnas de Alojamientos y Feriados con la condición de unión por fecha](diagramas/alojamientos-feriados.svg)
+
+**Consigna.** Hay N feriados registrados del año 2012. El campo Anio coincide con el año de Fecha. Elegí una opción para cada consulta y justificá el máximo de filas que puede devolver. Las opciones son las mismas para 3.a y 3.b. [Foto original](../03-finales/recopilatorio/2024/20-02-24.jpg)
+
+```sql
+-- 3.a
+SELECT COUNT(*), FechaCheckOut
+FROM Alojamientos RIGHT JOIN Feriados ON FechaCheckOut = Fecha AND Anio = 2012
+GROUP BY FechaCheckOut
+ORDER BY 2;
+
+-- 3.b
+SELECT COUNT(*), Fecha
+FROM Alojamientos LEFT JOIN Feriados ON FechaCheckOut = Fecha AND Anio = 2012
+GROUP BY Fecha
+ORDER BY 2;
+```
+
+- **I.** N filas.
+- **II.** Como máximo N filas.
+- **III.** Como máximo N − 1 filas.
+- **IV.** N + 1 filas.
+- **V.** Como máximo N + 1 filas.
+- **VI.** La consulta da error.
+
+**Resolución.** En ambas consultas es **V**. El RIGHT JOIN de 3.a conserva todos los feriados, incluidos los de otros años. Agrupa por cada fecha de 2012 con un check-out y agrega un grupo NULL si quedaron feriados sin pareja. El LEFT JOIN de 3.b conserva todos los alojamientos y agrega un grupo NULL si algún alojamiento no coincide con un feriado de 2012. Si los N feriados tienen fechas diferentes y todos coinciden, una fila adicional sin pareja alcanza el máximo N + 1. Si falta alguna coincidencia, pueden salir menos grupos.
 
 ### 20.4 Triggers que se piden en la práctica
 
-| Final | Consigna | Solución |
-| --- | --- | --- |
-| 30/07/2024 | Poder borrar una Provincia con un DELETE | `INSTEAD OF DELETE` en Provincia: `DELETE FROM Ciudad WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)` y después `DELETE FROM Provincia WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)`. Debe soportar el borrado de varias filas |
-| 17/12/2024 | Una materia no puede estar el mismo día en laboratorios distintos (sin cambiar la estructura) | `AFTER INSERT, UPDATE` en Horario: si existe `Horario h JOIN inserted i ON h.materia_id = i.materia_id AND h.dia_id = i.dia_id AND h.labo_id <> i.labo_id`, entonces RAISERROR y ROLLBACK |
-| 10/12/2024 | No puede haber ciclos padre-hijo | `AFTER INSERT, UPDATE` en Persona y una función que sube por `su_padre_es` desde el padre nuevo. Si llega a la persona, hay ciclo: ROLLBACK |
-| 23/07/2024 | Bloquear al usuario tras 3 logins fallidos en el día | Trigger en Login que cuenta los fallidos del día del usuario y actualiza su estado. Hay que considerar accesos concurrentes |
+**Consigna.** Para cada fila, abrí el enunciado para ver el modelo y escribí el trigger completo en SQL Server. Probalo con una sentencia que afecte varias filas y con un caso en el que la operación deba rechazarse.
 
-El código completo está en `03-finales/resueltos`. **Esquema mental:** elegí una restricción declarativa si alcanza para la regla y la consigna lo permite. Si piden interceptar un DELETE común y borrar primero sus dependencias con un trigger, usá INSTEAD OF en la tabla padre. Diseñá el trigger para **varias filas** (JOIN con inserted o deleted).
+| Final y modelo | Qué implementar | Resolución |
+| --- | --- | --- |
+| [30/07/2024](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) | Permitir eliminar una provincia con un DELETE. En el modelo, Ciudad referencia a Provincia | `INSTEAD OF DELETE` en Provincia: `DELETE FROM Ciudad WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)` y después `DELETE FROM Provincia WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)`. Debe soportar el borrado de varias filas |
+| [17/12/2024](<../03-finales/recopilatorio/2024/final 17-12-24.JPG>) | Una materia no puede estar el mismo día en laboratorios distintos (sin cambiar la estructura) | `AFTER INSERT, UPDATE` en Horario: si existe `Horario h JOIN inserted i ON h.materia_id = i.materia_id AND h.dia_id = i.dia_id AND h.labo_id <> i.labo_id`, entonces RAISERROR y ROLLBACK |
+| [10/12/2024](<../03-finales/recopilatorio/2024/final 10-12-24.txt>) · modelo de §20.1 | Impedir ciclos padre-hijo, incluidos los indirectos | `AFTER INSERT, UPDATE` en Persona y una función que sube por `su_padre_es` desde el padre nuevo. Si llega a la persona, hay ciclo: ROLLBACK |
+| [23/07/2024](../03-finales/recopilatorio/2024/final-23-07-24.jpg) | Bloquear al usuario tras 3 logins fallidos en el día | Trigger en Login que cuenta los fallidos del día del usuario y actualiza su estado. Hay que considerar accesos concurrentes |
+
+Hay código de referencia para [30/07](../03-finales/resueltos/Final-2024-07-30-resuelto.md), [17/12](../03-finales/resueltos/Final-2024-12-17-resuelto.md) y [10/12](../03-finales/resueltos/Final-2024-12-10-resuelto.md). **Esquema mental:** elegí una restricción declarativa si alcanza para la regla y la consigna lo permite. Si piden interceptar un DELETE común y borrar primero sus dependencias con un trigger, usá INSTEAD OF en la tabla padre. Diseñá el trigger para **varias filas** (JOIN con inserted o deleted).
 
 ### 20.5 Concurrencia con INSERT y PK duplicada (30/07/2024)
 
-A inserta el país 1000 sin confirmar. B, en READ UNCOMMITTED, intenta insertar también el país 1000. **B espera**, porque READ UNCOMMITTED solo afecta las lecturas y las escrituras siempre respetan los bloqueos exclusivos. Cuando A confirma, **B falla por PK duplicada**. No hay deadlock (respuesta de la cátedra: "ninguna de las anteriores").
+**3.b. Consigna.** Con el modelo País–Provincia de §13.1, elegí qué pasa al ejecutar esta secuencia. Suponé que las sentencias son válidas y que esas claves todavía no existen. [Foto del final](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · [Corrección de la cátedra](<../03-finales/recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>)
+
+| Tiempo | Proceso A | Proceso B |
+| --- | --- | --- |
+| 1 | BEGIN TRANSACTION | BEGIN TRANSACTION |
+| 2 | Inserta el país 1000 | SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED |
+| 3 | Inserta la provincia 1000 del país 1000 | Intenta insertar el país 1000 |
+| 4 | COMMIT | COMMIT |
+
+- **A.** B ingresa el país 1000 porque su transacción está sin confirmar.
+- **B.** A no ingresa el país 1000 porque B lo bloquea.
+- **C.** Se registra la provincia y el país queda sin registrar por un interbloqueo.
+- **D.** Se registra el país, pero la provincia queda sin registrar porque A aborta por un error de PK.
+- **E.** Ninguna de las anteriores.
+
+**Resolución.** La cátedra marcó **E**. **B espera** el bloqueo exclusivo que A tiene por el INSERT del país. Cuando A confirma, quedan registrados tanto el país como la provincia. En ese momento **B falla por PK duplicada**. READ UNCOMMITTED permite lecturas sin esperar ese bloqueo, pero las escrituras siguen sometidas a él.
 
 ### 20.6 Índices y performance (17/12/2024)
+
+**Consigna de repaso.** Explicá por qué una clave corta puede acelerar el acceso por índice y en qué condiciones el índice perjudica el rendimiento. Agregá qué buscarías en el plan de ejecución para verificarlo.
+
+**Resolución.**
 
 - **Una clave numérica corta es más rápida que una compuesta o un string largo:** la comparación es más barata, entran más claves por página (el árbol tiene mayor grado y menos niveles, y hay menos E/S) y el índice ocupa menos y queda en caché.
 - **Un índice perjudica cuando** la tabla tiene muchas escrituras y pocas lecturas por esa columna, cuando hay demasiados índices, cuando la columna tiene baja selectividad (pocos valores distintos), cuando la tabla es chica o cuando las consultas no lo pueden usar (`LIKE '%x'`, funciones sobre la columna).
@@ -1703,10 +1889,16 @@ A inserta el país 1000 sin confirmar. B, en READ UNCOMMITTED, intenta insertar 
 
 ### 20.7 ETL y staging area (2023)
 
+**Consigna.** Explicá las tres etapas de ETL, qué función cumple la staging area y qué tareas se hacen ahí antes de cargar el Data Warehouse.
+
+**Resolución.**
+
 - **ETL (Extract, Transform, Load):** extraer los datos de las fuentes (OLTP, archivos), transformarlos (limpiar, estandarizar, integrar codificaciones, calcular) y cargarlos en el Data Warehouse.
 - **Staging area:** zona intermedia donde quedan los datos extraídos antes de cargarlos. Ahí se hacen la depuración (formatos estándar, valores faltantes) y la conversión a la estructura del DW, sin afectar a los sistemas de origen ni al DW.
 
 ### 20.8 V/F recientes que no estaban en el banco
+
+Marcá verdadero o falso y justificá en una frase. Tapá la columna de respuestas mientras resolvés.
 
 | Afirmación | Respuesta |
 | --- | --- |
@@ -1722,7 +1914,7 @@ A inserta el país 1000 sin confirmar. B, en READ UNCOMMITTED, intenta insertar 
 
 ## 21. Anexo: finales 2025–2026
 
-Resolvé 21.1 y 21.2 como simulacros: tapá las soluciones, escribí los prácticos completos y corregí con el puntaje de la sección 0. Después hacé 21.3 y 21.4 para repasar dos patrones que se repiten.
+Para rendir 21.1 y 21.2 como simulacros, abrí los [enunciados para practicar](../03-finales/enunciados/Simulacros-2026.md) y usá este anexo al corregir. En 21.3 a 21.6 podés leer el enunciado y las opciones antes de pasar a la resolución.
 
 ### 21.1 Usuarios e Ingresos: último acceso y borrado en cascada (diciembre de 2026)
 
@@ -1730,9 +1922,17 @@ Resolvé 21.1 y 21.2 como simulacros: tapá las soluciones, escribí los prácti
 
 **Desarrollo:** 2.a) Explicá árbol B como método de acceso a datos (Desarrollo 14). 2.b) Mencioná dos objetos de seguridad y explicá cómo los usarías (Desarrollo 13). La mesa daba hasta 30 renglones por respuesta.
 
-**Modelo:** `Usuarios(idUsuario PK, nombre, apellido, FechaAlta NOT NULL)` e `Ingresos(idUsuario FK, Fecha NOT NULL)`. El primer acceso se registra como fecha de alta. En Ingresos se registran los siguientes. En marzo de 2018 y septiembre de 2025 se tomó una variante con el mismo modelo (ver 21.6).
+![Usuarios e Ingresos relacionados por idUsuario](diagramas/usuarios-ingresos.svg)
 
-**3.a.** Mostrar el ID y el último ingreso de cada usuario, sin funciones de usuario ni subconsultas en el FROM.
+El primer acceso se registra como fecha de alta. En Ingresos se registran los siguientes. En marzo de 2018 y septiembre de 2025 se tomó una variante con el mismo modelo (ver 21.6).
+
+**3.a. Consigna.** Mostrá el ID y la fecha del último ingreso de cada usuario. Si nunca volvió a ingresar, usá la fecha de alta. No podés usar funciones de usuario ni subconsultas en el FROM.
+
+**3.b. Consigna.** Creá un trigger que borre los ingresos al eliminar un usuario mediante un DELETE.
+
+#### Resolución del simulacro de diciembre
+
+**3.a. Consulta.**
 
 ```sql
 -- Motor: SQL Server
@@ -1744,7 +1944,7 @@ GROUP BY u.idUsuario, u.FechaAlta;
 
 **Trampa:** el LEFT JOIN conserva al usuario sin accesos posteriores. MAX agrupa sus coincidencias en una fila y COALESCE usa FechaAlta cuando MAX devuelve NULL. Agrupá por el ID para que dos usuarios con el mismo nombre queden separados.
 
-**3.b.** Crear un trigger que borre los ingresos al eliminar un usuario mediante un DELETE.
+**3.b. Trigger.**
 
 ```sql
 -- Motor: SQL Server. Ejecutar CREATE TRIGGER en su propio lote.
@@ -1777,7 +1977,7 @@ END;
 
 **Desarrollo:** 2.a) Compará B+ y hashing para acceso a datos (Desarrollo 1). 2.b) Mencioná dos objetos para brindar seguridad y cómo los emplearías (Desarrollo 13).
 
-**3.a.** Identificar las filas y los agregados del siguiente SELECT. Para el análisis, cada fila de Carreras representa una participación y hay como máximo un ganador por carrera.
+**3.a. Consigna.** Elegí qué opción describe las filas y los agregados de la consulta, suponiendo que se ejecuta sin errores. Para el análisis, cada fila de Carreras representa una participación y hay como máximo un ganador por carrera.
 
 ```sql
 SELECT r2.idCarrera, COUNT(*) AS Cantidad,
@@ -1789,9 +1989,21 @@ WHERE r1.posicion = 1
 GROUP BY r2.idCarrera;
 ```
 
-**Resultado:** una fila por carrera con ganador que coincide en Caballos. El ganador se combina con cada participante de su carrera. Cantidad cuenta los participantes, Total1 suma la apuesta del ganador **una vez por participante** y Total2 suma las apuestas de todos. Los totales pueden diferir. Por ejemplo, con apuestas 10, 20 y 30 y ganador con 10, Cantidad = 3, Total1 = 30 y Total2 = 60.
+| Opción | Filas | Cantidad | Columnas de totales |
+| --- | --- | --- | --- |
+| A | Una por carrera donde haya un caballo en posición 1 | Cantidad de caballos de la carrera | Total1 siempre es igual a Total2 |
+| B | Una por carrera | Cantidad de caballos de la carrera | Total1 siempre es igual a Total2 |
+| C | Una por carrera donde haya un caballo en posición 1 | Cantidad de caballos de la carrera | Total1 no siempre es igual a Total2 |
+| D | Una por carrera | Cantidad de caballos de la carrera | Total1 no siempre es igual a Total2 |
+| E | Una por carrera donde haya un caballo en posición 1 | Siempre devuelve 1 | Total1 siempre es igual a Total2 |
 
-**3.b.** Implementar la regla: la posición de un caballo nunca puede superar la cantidad de participantes de su carrera.
+**3.b. Consigna.** Implementá la regla siguiente en la base. La posición de un caballo nunca puede superar la cantidad de participantes de su carrera.
+
+#### Resolución del simulacro del 28/07/2026
+
+**3.a. Opción C.** Una fila por carrera con ganador que coincide en Caballos. El ganador se combina con cada participante de su carrera. Cantidad cuenta a los participantes, Total1 suma la apuesta del ganador **una vez por participante** y Total2 suma las apuestas de todos. Por ejemplo, con apuestas 10, 20 y 30 y ganador con 10, Cantidad = 3, Total1 = 30 y Total2 = 60.
+
+**3.b. Trigger.**
 
 ```sql
 -- Motor: SQL Server. Ejecutar CREATE TRIGGER en su propio lote.
@@ -1826,16 +2038,71 @@ END;
 
 [Enunciado del 28/07/2026](../03-finales/recopilatorio/2026/final-2026-07-28.jpg)
 
-### 21.3 Envíos y transacciones: multiplicación de filas e interbloqueo (03/03/2026)
+### 21.3 Envíos y transacciones (03/03/2026)
+
+**3.a. Consigna.** Con el modelo y la consulta dados, elegí cuál opción describe el resultado. Si ninguna coincide, escribí una opción **E** que explique **qué envíos aparecen, cuántas filas salen por envío y qué cuenta cada columna**.
+
+![Envio al centro, con una relación a MaterialesEnviados y otra a ProductosEnviados por ID_Envio](diagramas/envios.svg)
+
+`1` marca el lado del envío. `0..N` indica que un envío puede tener cero o varias filas en esa tabla hija. Las dos relaciones son independientes.
+
+```sql
+SELECT COUNT(m.ID_Material), COUNT(p.ID_Productos)
+FROM Envio e, MaterialesEnviados m, ProductosEnviados p
+WHERE e.ID_Envio = m.ID_Envio AND e.ID_Envio = p.ID_Envio
+GROUP BY e.ID_Envio;
+```
+
+| Opción | Filas | Columna 1 | Columna 2 |
+| --- | --- | --- | --- |
+| A | Una por envío | Cantidad de materiales del envío | Cantidad de productos del envío |
+| B | Una por envío con al menos un material **y** un producto | Cantidad de materiales del envío | Cantidad de productos del envío |
+| C | Una única fila | Cantidad de materiales de todos los envíos | Cantidad de productos de todos los envíos |
+| D | Una por envío con al menos un material **o** un producto | Cantidad de materiales × cantidad de productos del envío | Cantidad de materiales × cantidad de productos del envío |
+
+[Foto original con el diagrama, la consulta y las opciones](../03-finales/recopilatorio/2026/final-2026-03-03.jpg)
+
+**3.b. Consigna.** Las dos transacciones corren con `REPEATABLE READ`. Según la secuencia, elegí qué sucede.
+
+| Tiempo | Transacción A | Transacción B |
+| --- | --- | --- |
+| 0 | `BEGIN TRANSACTION` | `BEGIN TRANSACTION` |
+| 1 | `SELECT * FROM product WHERE id = 1` | |
+| 2 | | `SELECT * FROM product WHERE id = 1` |
+| 3 | | `UPDATE product SET detalle = 'Y'` |
+| 4 | `UPDATE product SET detalle = 'X' WHERE id = 1` | |
+| 5 | `COMMIT` | `COMMIT` |
+
+1. Se modifica solamente el producto 1 y su detalle queda en X.
+2. Se modifica solamente el producto 1 y su detalle queda en Y.
+3. Se genera un interbloqueo.
+4. El DBMS genera un error.
+5. Ninguna de las anteriores.
+
+#### Resolución del 03/03/2026
 
 - **3.a. Dos relaciones 1 a N.** Envio se une con MaterialesEnviados y con ProductosEnviados por ID_Envio, con JOIN internos. Si un envío tiene M materiales y P productos, genera **M × P filas** antes de agrupar. Para cada envío con al menos un material y un producto, ambos COUNT de las claves devuelven M × P. Con 2 materiales y 3 productos, da **(6, 6)**. Si falta uno de los dos conjuntos, el envío desaparece. En esa mesa la respuesta era agregar una opción que explicara el resultado.
-- **3.b. REPEATABLE READ.** A y B leen el producto 1 y conservan sus bloqueos compartidos (S). B intenta UPDATE y espera a que A libere su S. Luego A intenta UPDATE del mismo producto y espera a B. Hay **interbloqueo** y el motor revierte una transacción víctima. La misma secuencia con SERIALIZABLE conserva los bloqueos de lectura y también puede provocar el ciclo. Si una transacción ya liberó su bloqueo, volvé a dibujar la secuencia antes de responder.
+- **3.b. Opción 3.** A y B leen el producto 1 y conservan sus bloqueos compartidos (S). B intenta UPDATE y espera a que A libere su S. Luego A intenta UPDATE del mismo producto y espera a B. Hay **interbloqueo** y el motor revierte una transacción víctima. La misma secuencia con SERIALIZABLE conserva los bloqueos de lectura y también puede provocar el ciclo. Si una transacción ya liberó su bloqueo, volvé a dibujar la secuencia antes de responder.
 
-[Enunciado del 03/03/2026](../03-finales/recopilatorio/2026/final-2026-03-03.jpg) · [Guía de interbloqueos de SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide)
+[Guía de interbloqueos de SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide)
 
 ### 21.4 Primeras y últimas cinco claves positivas (19/05/2026)
 
-Modelo: `Numeros(clave int PRIMARY KEY, valor int)`. Aplicá el filtro **dentro de ambos TOP** para elegir solo claves positivas.
+**3.a. Consigna.** T1 modifica el saldo de un cliente y T2 lee ese saldo antes de que T1 termine. Si T1 hace ROLLBACK, elegí cómo se llama lo que ocurrió. Justificá también si tu respuesta cambia en caso de que T1 haga COMMIT.
+
+- **I.** Lectura repetible.
+- **II.** Lectura sucia.
+- **III.** Lectura fantasma.
+- **IV.** Interbloqueo.
+- **V.** Ninguna de las anteriores.
+
+**3.b. Consigna.** Dada la tabla `Numeros(clave int PRIMARY KEY, valor int)`, escribí una consulta que devuelva las cinco claves positivas más chicas y las cinco claves positivas más grandes.
+
+#### Resolución del 19/05/2026
+
+**3.a. Opción II.** T2 leyó un cambio todavía sin confirmar. El ROLLBACK descarta el saldo que leyó. Si T1 confirma después de esa lectura, el saldo sí queda persistido, pero en el momento en que T2 lo leyó seguía sin confirmar.
+
+**3.b. Consulta.** Aplicá el filtro **dentro de ambos TOP** para elegir solo claves positivas.
 
 ```sql
 -- Motor: SQL Server
@@ -1854,26 +2121,75 @@ ORDER BY clave;
 
 **Trampas:** cada TOP elige su conjunto con su propio orden. El ORDER BY exterior presenta la salida. Si hay menos de diez claves positivas, los extremos pueden solaparse: cada clave se devuelve una vez. La versión con los IN evita el subselect en el FROM que se objetó en la corrección.
 
-**Otro punto de la misma mesa:** leer un saldo que otra transacción modificó **antes de su COMMIT** es una lectura sucia. Si después hace ROLLBACK, lo leído queda descartado. Si finalmente confirma, el dato seguía sin confirmar en el momento de la lectura.
-
 [Enunciado del 19/05/2026](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) · [Corrección de mayo](../06-fuentes-actualizacion/telegram-extractos.md#19-de-mayo-de-2026--subconsultas-en-el-from) · [TOP y ORDER BY en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql)
 
 ### 21.5 Preguntas cortas que vale la pena practicar
 
+Abrí la fuente de cada mesa para ver la pregunta original y usá la última columna después de responder.
+
 | Mesa | Pregunta o trampa | Qué repasar |
 | --- | --- | --- |
-| 02/12/2025 | Seguridad, Data Mining, creación de una vista con ORDER BY y conversión a entero | Desarrollos 13 y 16. Si falla el CREATE VIEW, las sentencias que dependen de esa vista fallan (si todavía no existía). En SQL Server, para contar valores convertibles a int usá `COUNT(TRY_CONVERT(int, campo1))` junto con `COUNT(*)` |
-| 09/12/2025 | Checksum, ETL y staging, y un ejercicio de agregación sin subconsultas | Desarrollo 15, sección 20.7 y recetario de la sección 12. Si un JOIN multiplica filas, calculá la cardinalidad antes de elegir el COUNT |
-| 24/02/2026 | Plan de ejecución, split y fusión, y reescritura en ANSI SQL sin LEFT JOIN | Desarrollos 14 y 17. Para un único dato de la tabla derecha, una subconsulta escalar correlacionada por su PK y COALESCE pueden reemplazar la búsqueda y el valor por defecto. Adaptá también las funciones de fecha al dialecto pedido |
-| 14/07/2026 | Volvió el práctico de Alojamientos y Feriados de febrero de 2024. En teoría pidieron aislamiento, anomalías y grafos | Secciones 8 y 20.3, y Desarrollo 5. Ensayá la diferencia entre filtrar en el ON y en el WHERE |
+| [02/12/2025](../06-fuentes-actualizacion/telegram-extractos.md#2-de-diciembre-de-2025--seguridad-data-mining-y-vistas) | Seguridad, Data Mining, creación de una vista con ORDER BY y conversión a entero | Desarrollos 13 y 16. Si falla el CREATE VIEW, las sentencias que dependen de esa vista fallan (si todavía no existía). En SQL Server, para contar valores convertibles a int usá `COUNT(TRY_CONVERT(int, campo1))` junto con `COUNT(*)` |
+| [09/12/2025, teoría](../03-finales/recopilatorio/2025/final-2025-12-09-teoria.jpg) · [práctica](../03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg) | Checksum, ETL y staging, y un ejercicio de agregación sin subconsultas | Desarrollo 15, sección 20.7 y recetario de la sección 12. Si un JOIN multiplica filas, calculá la cardinalidad antes de elegir el COUNT |
+| [24/02/2026](../03-finales/recopilatorio/2026/final-2026-02-24.jpg) | Plan de ejecución, split y fusión, y reescritura en ANSI SQL sin LEFT JOIN | Desarrollos 14 y 17. Para un único dato de la tabla derecha, una subconsulta escalar correlacionada por su PK y COALESCE pueden reemplazar la búsqueda y el valor por defecto. Adaptá también las funciones de fecha al dialecto pedido |
+| [14/07/2026](../06-fuentes-actualizacion/telegram-extractos.md#14-de-julio-de-2026--ejercicio-repetido) | Volvió el práctico de Alojamientos y Feriados de febrero de 2024. En teoría pidieron aislamiento, anomalías y grafos | Secciones 8 y 20.3, y Desarrollo 5. Ensayá la diferencia entre filtrar en el ON y en el WHERE |
 
 [Índice de fuentes y copias en el repo](../06-fuentes-actualizacion/README.md) · [Compilado de finales 2018–2026](https://docs.google.com/document/d/1lKQK4juA_BwxedK2KfHkfJBmoNYngXcvw4gftO6P-JY/edit?tab=t.b4vzpjglpm59) · [Diapositivas de SQL](../06-fuentes-actualizacion/cursada/sql.pptx)
 
 ### 21.6 Corrección de prácticos de repaso
 
-**Usuarios e Ingresos (12/03/2018 y 25/09/2025).** La vista original usa UNION para combinar el último ingreso de quienes ingresaron con **la fecha de alta de todos**. La opción correcta es **II**: la vista se puede crear, pero un usuario con una fecha de ingreso distinta de su fecha de alta puede salir en dos filas. UNION solo elimina filas idénticas. Para corregirla, usá el SELECT de §21.1 dentro de la vista. En el SELECT reemplazá el ID por `u.nombre, u.apellido`, mantené el `LEFT JOIN` y agrupá por `u.idUsuario, u.nombre, u.apellido, u.FechaAlta`. El ID en el GROUP BY permite conservar separados a los usuarios con el mismo nombre. Para 3.b, el trigger de §21.1 resuelve el borrado desde Usuarios. [Enunciado de septiembre de 2025](../03-finales/recopilatorio/2025/final-2025-09-25.jpg) · [Material de marzo de 2018](../03-finales/recopilatorio/2018/2018-Final_12_de_Marzo.pdf)
+#### Usuarios e Ingresos (25/09/2025 y variante del 12/03/2018)
 
-**Alumnos, materias y carreras (09/12/2025).** En **3.a**, la opción es **2**: el SELECT exterior devuelve una fila por alumno. La subconsulta correlacionada usa COUNT, que devuelve 0 si el alumno no aprobó materias en 2024. Para **3.b**, conservá a todos los alumnos y contá materias y carreras distintas de 2025, sin subconsultas.
+Usá el modelo de §21.1. En esta variante, Ingresos registra un acceso por usuario por día. Se pide una vista con nombre, apellido y última fecha de ingreso por usuario, usando la fecha de alta si nunca ingresó. [Enunciado de septiembre de 2025](../03-finales/recopilatorio/2025/final-2025-09-25.jpg) · [Material de marzo de 2018](../03-finales/recopilatorio/2018/2018-Final_12_de_Marzo.pdf)
+
+**3.a. Consigna.** Elegí qué sucede con la vista propuesta. Si elegís II, III o IV, justificá y reescribí la vista.
+
+```sql
+CREATE VIEW vw_final (nombre, apellido, ultimoIngreso) AS
+SELECT u.nombre, u.apellido, MAX(i.Fecha)
+FROM Ingresos i, Usuarios u
+WHERE i.idUsuario = u.idUsuario
+GROUP BY u.idUsuario, u.apellido, u.nombre
+UNION
+SELECT nombre, apellido, FechaAlta
+FROM Usuarios;
+```
+
+- **I.** Se crea y devuelve exactamente lo pedido.
+- **II.** Se crea, pero al consultarla devuelve un resultado distinto del solicitado.
+- **III.** Se crea, pero da error al consultarla.
+- **IV.** La vista no se puede crear.
+
+**3.b. Consigna.** La sentencia `DELETE FROM Usuarios WHERE idUsuario = 8` da error. Explicá por qué puede fallar e implementá el objeto necesario para que se pueda borrar un usuario mediante ese DELETE.
+
+**Resolución.** En 3.a es **II**. UNION combina el último ingreso de quienes ingresaron con la fecha de alta de todos. Si las fechas difieren, un usuario puede aparecer dos veces. Para corregirla, usá el LEFT JOIN y COALESCE de §21.1 dentro de la vista. Seleccioná `u.nombre, u.apellido` y la fecha calculada, y agrupá por `u.idUsuario, u.nombre, u.apellido, u.FechaAlta` para mantener separados a los homónimos. En 3.b la FK impide borrar un usuario con ingresos. El trigger de §21.1 borra las filas hijas antes de eliminar al usuario.
+
+#### Alumnos, materias y carreras (09/12/2025)
+
+![Relaciones de Alumno, Alumno_Materia, Materias y Carrera con las columnas usadas en la consulta](diagramas/alumnos-materias-carreras.svg)
+
+Todas las tablas tienen al menos una fila. [Enunciado del 09/12/2025](../03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg)
+
+**3.a. Consigna.** Elegí qué devuelve la consulta y justificá.
+
+```sql
+SELECT alu_legajo,
+       (SELECT COUNT(am_materia)
+        FROM Alumno_Materia
+        WHERE am_legajo = alu_legajo
+          AND am_nota >= 6 AND YEAR(am_fecha_eval) = 2024)
+FROM Alumno;
+```
+
+1. La ejecución da error.
+2. Devuelve la cantidad de materias que aprobó cada alumno en 2024.
+3. Calcula la cantidad de materias aprobadas por alumno en 2024, pero devuelve una cantidad incorrecta de filas.
+4. Devuelve solo a los alumnos que aprobaron materias en 2024, junto con las materias que aprobaron.
+5. Ninguna de las anteriores.
+
+**3.b. Consigna.** Escribí una consulta **sin subselects** que devuelva por alumno su legajo, apellido y nombre en una sola columna, cantidad de materias que rindió en 2025 y cantidad de carreras en las que fue evaluado en 2025.
+
+**Resolución.** En 3.a es **2** según la interpretación del final. El SELECT exterior da una fila por alumno y la subconsulta devuelve 0 cuando no encuentra aprobaciones. COUNT cuenta filas de aprobación. Si el modelo permite aprobar varias veces la misma materia y se necesitan materias únicas, corresponde COUNT(DISTINCT am_materia). En 3.b, conservá a todos los alumnos y contá materias y carreras distintas.
 
 ```sql
 -- Motor: SQL Server
@@ -1889,6 +2205,16 @@ LEFT JOIN Materias AS m ON m.mate_id = am.am_materia
 GROUP BY a.alu_legajo, a.alu_apellido, a.alu_nombre;
 ```
 
-**Trampa:** el filtro por fecha va en el ON para conservar a los alumnos sin evaluaciones de 2025. DISTINCT permite contar materias aunque haya varios intentos y carreras aunque se hayan rendido varias materias de la misma carrera. Si la consigna pidiera cantidad de **rendiciones**, se contaría cada fila de evaluación con `COUNT(am.am_materia)`. [Enunciado del 09/12/2025](../03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg)
+**Trampa:** el filtro por fecha va en el ON para conservar a los alumnos sin evaluaciones de 2025. DISTINCT permite contar materias aunque haya varios intentos y carreras aunque se hayan rendido varias materias de la misma carrera. Si la consigna pidiera cantidad de **rendiciones**, se contaría cada fila de evaluación con `COUNT(am.am_materia)`.
 
-**Carreras y Caballos (25/09/2019 y 10/02/2026).** En esta variante, el 3.b pide que las posiciones asignadas empiecen en 1 y sean consecutivas. Adaptá el trigger de §21.2 a **Caballos** y agrupá por `IdCarrera` en las carreras afectadas de inserted y deleted. Filtrá `Puesto IS NOT NULL` antes de agrupar. Rechazá la sentencia si algún grupo cumple `MIN(Puesto) <> 1 OR MAX(Puesto) <> COUNT(*) OR COUNT(DISTINCT Puesto) <> COUNT(*)`. Con esto detectás mínimos inválidos, huecos y puestos repetidos. Si todos los puestos son NULL, la carrera todavía no tiene posiciones asignadas. En el 3.a, para devolver todos los ganadores del día empatados en la menor apuesta, compará la apuesta de cada ganador con el MIN calculado sobre los ganadores de ese mismo día. [Enunciado de 2019](../03-finales/recopilatorio/2019/2019-Final_25_de_Septiembre.pdf) · [Relato y compilado de febrero de 2026](../06-fuentes-actualizacion/telegram-extractos.md#10-de-febrero-de-2026--hashing-aislamiento-y-carreras)
+#### Carreras y Caballos (25/09/2019 y 10/02/2026)
+
+![Carreras y Caballos relacionados por IdCarrera en el modelo de 2019](diagramas/carreras-caballos.svg)
+
+Según el enunciado de 2019, hay como máximo un puesto 1 por carrera. Los participantes se insertan con Puesto en NULL y la mesa da por hecho que los registros de ambas tablas se conservan.
+
+**3.a. Consigna.** Escribí una consulta ANSI SQL que devuelva los nombres de los caballos que ganaron las carreras de hoy y que, entre esos ganadores, tengan el menor TotalApostado. Incluí todos los empatados.
+
+**3.b. Consigna.** Implementá la regla que exige que, para cada carrera, los puestos asignados sean consecutivos desde 1. Validá el estado de la carrera ante cambios hechos por cualquier aplicación. Un puesto NULL representa un caballo que todavía no tiene posición asignada. [Enunciado de 2019](../03-finales/recopilatorio/2019/2019-Final_25_de_Septiembre.pdf) · [Relato de febrero de 2026](../06-fuentes-actualizacion/telegram-extractos.md#10-de-febrero-de-2026--hashing-aislamiento-y-carreras)
+
+**Resolución.** En 3.a, compará la apuesta de cada ganador con el MIN calculado sobre los ganadores de ese mismo día. Usá una comparación de fecha completa con CURRENT_DATE en ANSI SQL. En 3.b, adaptá el trigger de §21.2 a **Caballos** para INSERT y UPDATE. Agrupá por `IdCarrera` en las carreras afectadas de inserted y deleted. Filtrá `Puesto IS NOT NULL` antes de agrupar. Rechazá la sentencia si algún grupo cumple `MIN(Puesto) <> 1 OR MAX(Puesto) <> COUNT(*) OR COUNT(DISTINCT Puesto) <> COUNT(*)`. Así detectás un mínimo inválido, huecos o puestos repetidos. Si todos los puestos son NULL, la carrera todavía no tiene posiciones asignadas.

@@ -41,15 +41,15 @@ El plan combina el **recuento aproximado original de 2018–2024** con un **recu
 | --- | --- | --- |
 | 15 min | Leer | §0 y SQL en pocas líneas del §19. Fijar qué representa cada fila del resultado y cuándo el enunciado restringe las subconsultas |
 | 30 min | Leer y resolver | §12: LEFT JOIN, filtro en ON vs. WHERE y COUNT. Elegir una opción en los MC 2 y 4 de §14 y corregir con el solucionario al final de esa sección |
-| 30 min | Final | Resolver el 3.a del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg). Probar con 2 materiales y 3 productos y corregir con §21.3 y §14 MC 3 |
-| 15 min | Final | Resolver el 3.b del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg). Corregir con §21.4 y probar qué pasa con menos de diez claves positivas |
+| 30 min | Final | Resolver el 3.a del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg). Probar con 2 materiales y 3 productos y corregir con el apartado «Resolución del 03/03/2026» de §21.3 y con el MC 3 de §14 |
+| 15 min | Final | Resolver el 3.b del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg). Corregir con «Resolución del 19/05/2026» en §21.4 y probar qué pasa con menos de diez claves positivas |
 
 ### Miércoles 16 — Transacciones y concurrencia (1,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
 | 40 min | Leer | §8: anomalías, aislamiento, bloqueos S/U/X y deadlock. De §7, la tabla ACID y el ejemplo del Desarrollo 3 |
-| 30 min | Hacer | §15, ejercicios 1 a 4. Marcar cuándo cada sesión toma y libera S, y cuándo necesita X |
+| 30 min | Hacer | §15, ejercicios 1 a 4. Marcar cuándo cada sesión toma y libera S, y cuándo necesita X. Revisar «Resoluciones de concurrencia» al terminar |
 | 10 min | Final | Resolver el 3.b del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg) y comparar REPEATABLE READ con el caso SERIALIZABLE de §15. Corregir con §21.3 |
 | 10 min | V/F | V/F 51 a 53. Dibujar de memoria el cuadro de aislamiento y decidir si una lectura antes del COMMIT es sucia (§21.4) |
 
@@ -76,7 +76,7 @@ El plan combina el **recuento aproximado original de 2018–2024** con un **recu
 | --- | --- | --- |
 | 20 min | Leer | §13.6 y §14 MC 2 a 4. Identificar una fila por entidad, filtro de coincidencia y agregado |
 | 50 min | Hacer | Resolver la vista de último ingreso del [final de septiembre de 2025](03-finales/recopilatorio/2025/final-2025-09-25.jpg) y la consulta sin subselects del [09/12/2025, práctica](03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg). Probar con usuarios o alumnos sin coincidencias y corregir con §21.6 |
-| 20 min | Final | Más autojoins con §20.1 (Persona). Resolver abuelo paterno y cantidad de hijos. Comparar un JOIN interno con un LEFT JOIN |
+| 20 min | Final | Hacer las consignas 3.a y 3.b de §20.1 (Persona) antes de mirar la resolución. Usar la consulta del 10/12/2024 para comparar un JOIN interno con un LEFT JOIN |
 | 10 min | Pausa |  |
 | 20 min | Leer | §16: plantillas de trigger y ejercicio 16.4. Repasar cómo validar sobre el estado de la tabla después de un UPDATE o DELETE |
 | 50 min | Triggers | Escribir el 3.a del [30/07/2024](<03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) (borrado en cascada) y el 3.b del [17/12/2024](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) (restricción de laboratorios). Probar una sentencia que afecte varias filas y corregir con §20.4 |

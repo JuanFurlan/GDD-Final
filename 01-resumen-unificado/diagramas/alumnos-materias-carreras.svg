@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="205" viewBox="0 0 1000 205" role="img" aria-label="Relaciones de Alumno, Alumno_Materia, Materias y Carrera">
+<title>Relaciones de Alumno, Alumno_Materia, Materias y Carrera</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<path d="M191 118H254" stroke="#3e4545" stroke-width="2"/>
+<text x="202" y="109" font-size="14">1</text>
+<text x="244" y="109" font-size="14" text-anchor="end">0..N</text>
+<path d="M485 118H548" stroke="#3e4545" stroke-width="2"/>
+<text x="496" y="109" font-size="14">0..N</text>
+<text x="538" y="109" font-size="14" text-anchor="end">1</text>
+<path d="M735 92H799" stroke="#3e4545" stroke-width="2"/>
+<text x="746" y="83" font-size="14">0..N</text>
+<text x="789" y="83" font-size="14" text-anchor="end">1</text>
+<rect x="14" y="28" width="177" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M16 67V32H189V67Z" fill="#eef1f0"/>
+<path d="M14 67H191" stroke="#3e4545" stroke-width="1.5"/>
+<text x="27" y="54" font-size="23" font-weight="700">Alumno</text>
+<text x="27" y="89" font-size="20">alu_legajo</text>
+<text x="27" y="117" font-size="20">alu_apellido</text>
+<text x="27" y="145" font-size="20">alu_nombre</text>
+<rect x="254" y="28" width="231" height="158" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M256 67V32H483V67Z" fill="#eef1f0"/>
+<path d="M254 67H485" stroke="#3e4545" stroke-width="1.5"/>
+<text x="267" y="54" font-size="23" font-weight="700">Alumno_Materia</text>
+<text x="267" y="89" font-size="20">am_legajo</text>
+<text x="267" y="117" font-size="20">am_materia</text>
+<text x="267" y="145" font-size="20">am_fecha_eval</text>
+<text x="267" y="173" font-size="20">am_nota</text>
+<rect x="548" y="28" width="187" height="102" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M550 67V32H733V67Z" fill="#eef1f0"/>
+<path d="M548 67H735" stroke="#3e4545" stroke-width="1.5"/>
+<text x="561" y="54" font-size="23" font-weight="700">Materias</text>
+<text x="561" y="89" font-size="20">mate_id</text>
+<text x="561" y="117" font-size="20">mate_carrera</text>
+<rect x="799" y="28" width="187" height="74" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M801 67V32H984V67Z" fill="#eef1f0"/>
+<path d="M799 67H986" stroke="#3e4545" stroke-width="1.5"/>
+<text x="812" y="54" font-size="23" font-weight="700">Carrera</text>
+<text x="812" y="89" font-size="20">carr_id</text>
+</g></svg>

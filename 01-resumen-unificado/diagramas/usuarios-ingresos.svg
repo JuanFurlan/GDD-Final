@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="205" viewBox="0 0 1000 205" role="img" aria-label="Usuarios e Ingresos: clave primaria y referencia">
+<title>Usuarios e Ingresos: clave primaria y referencia</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<path d="M400 115H600" stroke="#3e4545" stroke-width="2"/>
+<text x="411" y="106" font-size="17">1</text>
+<text x="590" y="106" font-size="17" text-anchor="end">0..N</text>
+<rect x="45" y="28" width="355" height="158" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M47 67V32H398V67Z" fill="#eef1f0"/>
+<path d="M45 67H400" stroke="#3e4545" stroke-width="1.5"/>
+<text x="58" y="54" font-size="23" font-weight="700">Usuarios</text>
+<text x="58" y="89" font-size="20">idUsuario : int (PK)</text>
+<text x="58" y="117" font-size="20">nombre : nvarchar(100)</text>
+<text x="58" y="145" font-size="20">apellido : nvarchar(100)</text>
+<text x="58" y="173" font-size="20">FechaAlta : date</text>
+<rect x="600" y="28" width="355" height="102" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M602 67V32H953V67Z" fill="#eef1f0"/>
+<path d="M600 67H955" stroke="#3e4545" stroke-width="1.5"/>
+<text x="613" y="54" font-size="23" font-weight="700">Ingresos</text>
+<text x="613" y="89" font-size="20">idUsuario : int (FK a Usuarios)</text>
+<text x="613" y="117" font-size="20">Fecha : date</text>
+</g></svg>

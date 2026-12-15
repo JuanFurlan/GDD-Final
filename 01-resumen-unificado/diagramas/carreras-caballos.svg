@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="233" viewBox="0 0 1000 233" role="img" aria-label="Modelo de Carreras y Caballos del final de 2019">
+<title>Modelo de Carreras y Caballos del final de 2019</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<path d="M377 117H622" stroke="#3e4545" stroke-width="2"/>
+<text x="388" y="108" font-size="17">1</text>
+<text x="612" y="108" font-size="17" text-anchor="end">0..N</text>
+<rect x="35" y="28" width="342" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M37 67V32H375V67Z" fill="#eef1f0"/>
+<path d="M35 67H377" stroke="#3e4545" stroke-width="1.5"/>
+<text x="48" y="54" font-size="23" font-weight="700">Carreras</text>
+<text x="48" y="89" font-size="20">IdCarrera : int (PK)</text>
+<text x="48" y="117" font-size="20">Fecha : date</text>
+<text x="48" y="145" font-size="20">NumeroCarrera : int</text>
+<rect x="622" y="28" width="342" height="186" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M624 67V32H962V67Z" fill="#eef1f0"/>
+<path d="M622 67H964" stroke="#3e4545" stroke-width="1.5"/>
+<text x="635" y="54" font-size="23" font-weight="700">Caballos</text>
+<text x="635" y="89" font-size="20">IdCarrera : int (FK)</text>
+<text x="635" y="117" font-size="20">NumeroCaballo : int</text>
+<text x="635" y="145" font-size="20">NombreCaballo : varchar(20)</text>
+<text x="635" y="173" font-size="20">TotalApostado : int</text>
+<text x="635" y="201" font-size="20">Puesto : int</text>
+</g></svg>

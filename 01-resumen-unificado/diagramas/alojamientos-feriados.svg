@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="232" viewBox="0 0 1000 232" role="img" aria-label="Alojamientos y Feriados en el final del 20/02/2024">
+<title>Alojamientos y Feriados en el final del 20/02/2024</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<rect x="28" y="28" width="326" height="186" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M30 67V32H352V67Z" fill="#eef1f0"/>
+<path d="M28 67H354" stroke="#3e4545" stroke-width="1.5"/>
+<text x="41" y="54" font-size="23" font-weight="700">Alojamientos</text>
+<text x="41" y="89" font-size="20">IdAlojamiento (PK)</text>
+<text x="41" y="117" font-size="20">Cliente NOT NULL</text>
+<text x="41" y="145" font-size="20">FechaCheckIn NOT NULL</text>
+<text x="41" y="173" font-size="20">FechaCheckOut</text>
+<text x="41" y="201" font-size="20">Habitacion NOT NULL</text>
+<rect x="692" y="28" width="275" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M694 67V32H965V67Z" fill="#eef1f0"/>
+<path d="M692 67H967" stroke="#3e4545" stroke-width="1.5"/>
+<text x="705" y="54" font-size="23" font-weight="700">Feriados</text>
+<text x="705" y="89" font-size="20">Fecha NOT NULL</text>
+<text x="705" y="117" font-size="20">Motivo</text>
+<text x="705" y="145" font-size="20">Anio NOT NULL</text>
+<path d="M354 112H692" stroke="#3e4545" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="523" y="98" font-size="21" text-anchor="middle">FechaCheckOut = Fecha</text>
+</g></svg>

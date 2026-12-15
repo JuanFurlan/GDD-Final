@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="177" viewBox="0 0 1000 177" role="img" aria-label="Modelo del 03/03/2026: Envio, MaterialesEnviados y ProductosEnviados">
+<title>Modelo del 03/03/2026: Envio, MaterialesEnviados y ProductosEnviados</title><rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222727" font-family="Segoe UI, Arial, sans-serif">
+<path d="M285 116H383" stroke="#3e4545" stroke-width="2"/>
+<text x="296" y="107" font-size="17">0..N</text>
+<text x="373" y="107" font-size="17" text-anchor="end">1</text>
+<path d="M616 116H716" stroke="#3e4545" stroke-width="2"/>
+<text x="627" y="107" font-size="17">1</text>
+<text x="706" y="107" font-size="17" text-anchor="end">0..N</text>
+<rect x="13" y="28" width="272" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M15 67V32H283V67Z" fill="#eef1f0"/>
+<path d="M13 67H285" stroke="#3e4545" stroke-width="1.5"/>
+<text x="26" y="54" font-size="23" font-weight="700">MaterialesEnviados</text>
+<text x="26" y="89" font-size="20">ID_Envio : integer</text>
+<text x="26" y="117" font-size="20">ID_Material : varchar(4)</text>
+<text x="26" y="145" font-size="20">cantidad : integer</text>
+<rect x="383" y="28" width="233" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M385 67V32H614V67Z" fill="#eef1f0"/>
+<path d="M383 67H616" stroke="#3e4545" stroke-width="1.5"/>
+<text x="396" y="54" font-size="23" font-weight="700">Envio</text>
+<text x="396" y="89" font-size="20">ID_Envio : integer</text>
+<text x="396" y="117" font-size="20">Descripcion : varchar(50)</text>
+<text x="396" y="145" font-size="20">Fecha : datetime</text>
+<rect x="716" y="28" width="270" height="130" rx="4" fill="white" stroke="#3e4545" stroke-width="2"/>
+<path d="M718 67V32H984V67Z" fill="#eef1f0"/>
+<path d="M716 67H986" stroke="#3e4545" stroke-width="1.5"/>
+<text x="729" y="54" font-size="23" font-weight="700">ProductosEnviados</text>
+<text x="729" y="89" font-size="20">ID_Envio : integer</text>
+<text x="729" y="117" font-size="20">ID_Productos : varchar(6)</text>
+<text x="729" y="145" font-size="20">cantidad : integer</text>
+</g></svg>
