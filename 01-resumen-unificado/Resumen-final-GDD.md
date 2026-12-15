@@ -1020,15 +1020,17 @@ ORDER BY s1.stoc_producto;
 
 ## 14. Multiple choice: resultado de una consulta
 
-**Método:** (1) mirá el tipo de JOIN: ¿qué filas sobreviven? (2) ¿Qué nivel tiene cada fila antes de agrupar (país, provincia, ciudad)? (3) ¿Qué cuenta o suma cada agregado sobre ese nivel? (4) ¿Cómo afectan los NULL? Justificá la opción elegida y descartá las otras con una línea cada una.
+**Cómo practicar:** elegí una opción por ejercicio y justificá qué filas sobreviven al JOIN y al WHERE, qué representa cada grupo y cómo afectan los NULL. Las respuestas están al final de esta sección. El MC 1 está adaptado de un final. Las opciones de los MC 2 a 7 son de práctica.
 
-Todos usan el modelo del final de julio 2022: Pais(IDPAIS, DETALLE), Provincia(IDPCIA, IDPAIS, HABITANTES), Ciudad(IDCIUDAD, IDPCIA, NOMBRE). Datos de ejemplo: el país 1 tiene las provincias 1 (100 habitantes, 3 ciudades) y 2 (50 habitantes, sin ciudades); el país 2 tiene la provincia 3 (10 habitantes, 1 ciudad); el país 3 tiene la provincia 4 (HABITANTES NULL); el país 4 no tiene provincias.
+**Motor: SQL Server.** Todos usan el modelo del final de julio 2022: Pais(IDPAIS, DETALLE), Provincia(IDPCIA, IDPAIS, HABITANTES), Ciudad(IDCIUDAD, IDPCIA, NOMBRE). El país 1 tiene las provincias 1 (100 habitantes, 3 ciudades) y 2 (50 habitantes, sin ciudades). El país 2 tiene la provincia 3 (10 habitantes, 1 ciudad). El país 3 tiene la provincia 4 (HABITANTES NULL). El país 4 no tiene provincias.
 
-### MC 1 (final julio 2022)
+### MC 1: agrupar por país (final julio 2022)
+
+¿Qué filas y columnas devuelve esta consulta?
 
 ```sql
 SELECT pa.IDPAIS, SUM(pro.HABITANTES), COUNT(*)
-FROM pais pa, provincias pro
+FROM Pais pa, Provincia pro
 WHERE pa.IDPAIS = pro.IDPAIS
 GROUP BY pa.IDPAIS
 ```
@@ -1038,11 +1040,11 @@ GROUP BY pa.IDPAIS
 | A | 1 por país con al menos 1 ciudad | Habitantes del país | Ciudades del país |
 | B | 1 por país | Habitantes del país | Provincias del país |
 | C | 1 por país con al menos 1 provincia | Habitantes de la provincia | Provincias del país |
-| **D** | **1 por país con al menos 1 provincia** | **Habitantes del país** | **Provincias del país** |
-
-**Respuesta: D.** El WHERE con dos tablas en el FROM es un **INNER JOIN**: solo quedan los países con provincias. Antes de agrupar hay una fila por provincia; al agrupar por país, SUM suma las provincias (habitantes del país) y COUNT(\*) cuenta filas, es decir, provincias. **A:** Ciudad ni siquiera está en la consulta. **B:** los países sin provincias no aparecen. **C:** la suma es por país, no por provincia. Con los datos de ejemplo: (1, 150, 2), (2, 10, 1), (3, NULL, 1). Detalle a mencionar: la tabla se llama `Provincia` en el modelo y `provincias` en la consulta; si se toma literal, la consulta da error.
+| D | 1 por país con al menos 1 provincia | Habitantes del país | Provincias del país |
 
 ### MC 2: LEFT JOIN y COUNT(\*)
+
+¿Qué devuelve la consulta para el **país 4**? Las tuplas muestran las columnas en el orden del SELECT.
 
 ```sql
 SELECT pa.IDPAIS, COUNT(*), COUNT(pro.IDPCIA), SUM(pro.HABITANTES)
@@ -1050,9 +1052,14 @@ FROM Pais pa LEFT JOIN Provincia pro ON pro.IDPAIS = pa.IDPAIS
 GROUP BY pa.IDPAIS
 ```
 
-**Resultado:** una fila **por cada país** (también los que no tienen provincias). Para el país 4 da `COUNT(*)` = **1** (cuenta la fila completada con NULL), `COUNT(pro.IDPCIA)` = **0** y `SUM` = **NULL**. Para el país 3: `COUNT(*)` = 1, `COUNT(IDPCIA)` = 1 y `SUM` = NULL (su única provincia tiene HABITANTES en NULL). **Trampa típica:** elegir "`COUNT(*)` = cantidad de provincias". Eso solo vale para `COUNT` de una columna de la tabla derecha.
+- **A.** `(4, 0, 0, NULL)`.
+- **B.** `(4, 1, 0, NULL)`.
+- **C.** `(4, 1, 1, 0)`.
+- **D.** El país 4 queda fuera del resultado.
 
 ### MC 3: un JOIN de más multiplica la suma
+
+¿Qué filas devuelve? El orden de las filas es indistinto.
 
 ```sql
 SELECT pa.IDPAIS, SUM(pro.HABITANTES), COUNT(*)
@@ -1062,9 +1069,14 @@ JOIN Ciudad c ON c.IDPCIA = pro.IDPCIA
 GROUP BY pa.IDPAIS
 ```
 
-**Resultado:** una fila por país **con al menos una ciudad**. Antes de agrupar hay **una fila por ciudad**, así que COUNT(\*) = **cantidad de ciudades** y los habitantes de cada provincia se suman **una vez por cada ciudad**. Con los datos: (1, **300**, 3) en vez de 150, porque la provincia 1 tiene 3 ciudades y la provincia 2 desaparece por no tener ciudades; y (2, 10, 1). **No** es "habitantes del país".
+- **A.** `(1, 150, 3)` y `(2, 10, 1)`.
+- **B.** `(1, 100, 1)` y `(2, 10, 1)`.
+- **C.** `(1, 300, 3)` y `(2, 10, 1)`.
+- **D.** `(1, 300, 3)`, `(2, 10, 1)`, `(3, NULL, 0)` y `(4, NULL, 0)`.
 
 ### MC 4: filtro sobre la tabla derecha de un LEFT JOIN
+
+¿Qué países aparecen y qué valor tiene el COUNT en cada fila?
 
 ```sql
 SELECT pa.IDPAIS, COUNT(pro.IDPCIA)
@@ -1073,28 +1085,56 @@ WHERE pro.HABITANTES > 20
 GROUP BY pa.IDPAIS
 ```
 
-**Resultado:** **solo el país 1**, con 2. Las filas completadas con NULL no cumplen `NULL > 20`, así que el WHERE las elimina: el LEFT JOIN funciona como un INNER. Si la condición va en el ON (`ON pro.IDPAIS = pa.IDPAIS AND pro.HABITANTES > 20`), salen todos los países: el 1 con 2 y el resto con 0.
+- **A.** Los cuatro países. El país 1 tiene 2 y los demás tienen 0.
+- **B.** Solo los países 1 y 2. El país 1 tiene 2 y el 2 tiene 1.
+- **C.** Solo el país 1, con 1.
+- **D.** Solo el país 1, con 2.
 
 ### MC 5: NOT IN con NULL
+
+¿Qué valor devuelve el COUNT?
 
 ```sql
 SELECT COUNT(*) FROM Pais
 WHERE IDPAIS NOT IN (SELECT HABITANTES FROM Provincia)
 ```
 
-**Resultado: 0**, aunque ningún IDPAIS coincida con un valor de habitantes. La subconsulta incluye un NULL, `x <> NULL` es desconocido y ninguna fila pasa el filtro. Con `NOT EXISTS` (o filtrando `WHERE HABITANTES IS NOT NULL`) se obtiene lo esperado.
+- **A.** 0.
+- **B.** 3.
+- **C.** 4.
+- **D.** NULL.
 
 ### MC 6: agregados y NULL
+
+Si `HABITANTES` es de tipo `int` en SQL Server, ¿qué devuelve la consulta?
 
 ```sql
 SELECT AVG(HABITANTES), COUNT(HABITANTES), COUNT(*) FROM Provincia
 ```
 
-Con los habitantes 100, 50, 10 y NULL: **AVG = 53,33** (160 / 3: ignora el NULL, no divide por 4), **COUNT(HABITANTES) = 3**, **COUNT(\*) = 4**. Si HABITANTES es entero, SQL Server devuelve **53** (promedio entero); para decimales: `AVG(HABITANTES * 1.0)`.
+- **A.** `(40, 4, 4)`.
+- **B.** `(53, 3, 4)`.
+- **C.** `(53, 4, 4)`.
+- **D.** `(NULL, 3, 4)`.
 
 ### MC 7: WHERE o HAVING
 
-"Países cuya población total supera 40": `GROUP BY IDPAIS HAVING SUM(HABITANTES) > 40` devuelve solo el país 1 (150). `WHERE HABITANTES > 40 … GROUP BY IDPAIS` responde otra pregunta: suma solo las provincias de más de 40 habitantes (el país 1 daría 150 y no aparecería ningún otro). `WHERE SUM(HABITANTES) > 40` **da error**: en el WHERE no se pueden usar agregados.
+Se quiere mostrar el ID y la población total de los países cuya **suma de habitantes supera 120**. Todas las opciones empiezan con `SELECT IDPAIS, SUM(HABITANTES) FROM Provincia`. ¿Cómo debe continuar la consulta?
+
+- **A.** `WHERE HABITANTES > 120 GROUP BY IDPAIS`.
+- **B.** `WHERE SUM(HABITANTES) > 120 GROUP BY IDPAIS`.
+- **C.** `GROUP BY IDPAIS HAVING MAX(HABITANTES) > 120`.
+- **D.** `GROUP BY IDPAIS HAVING SUM(HABITANTES) > 120`.
+
+### Respuestas y justificaciones
+
+1. **D.** La igualdad de IDs en el WHERE une solo países con provincias. Queda una fila por provincia antes de agrupar. Después, SUM suma habitantes conocidos y COUNT(\*) cuenta provincias. Resultado: `(1, 150, 2)`, `(2, 10, 1)` y `(3, NULL, 1)`. Se usa `Provincia`, el nombre del modelo, para resolver la consulta.
+2. **B.** El LEFT JOIN conserva al país 4 con una fila cuyos campos de Provincia son NULL. COUNT(\*) cuenta esa fila, COUNT(IDPCIA) ignora el NULL y SUM devuelve NULL. En el país 3 hay una provincia real con habitantes desconocidos, así que el resultado para ese país es `(3, 1, 1, NULL)`.
+3. **C.** Hay una fila por ciudad antes de agrupar. La provincia 1 aporta sus 100 habitantes tres veces, la provincia 2 queda fuera porque carece de ciudades y la provincia 3 aporta 10 una vez. COUNT(\*) cuenta ciudades.
+4. **D.** El WHERE conserva las dos provincias del país 1 (100 y 50 habitantes). La del país 2 tiene 10, y para los países 3 y 4 la comparación con NULL da desconocido. Si movés el filtro al ON, aparecen todos los países y el COUNT da 0 para el 2, el 3 y el 4.
+5. **A.** Los IDs no coinciden con 100, 50 ni 10, pero compararlos con el NULL de la subconsulta deja el NOT IN en desconocido. Ninguna fila pasa el WHERE. Para expresar que falta una coincidencia, usá NOT EXISTS o filtrá los NULL de la subconsulta.
+6. **B.** AVG promedia 100, 50 y 10. En SQL Server, al recibir un `int` devuelve el promedio entero, 53. COUNT(HABITANTES) cuenta 3 valores y COUNT(\*) cuenta 4 filas. Para tener decimales podés usar `AVG(HABITANTES * 1.0)`. [AVG en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/functions/avg-transact-sql#return-types)
+7. **D.** Primero se agrupa por país y luego HAVING aplica el filtro sobre la suma. Así queda el país 1 con 150. La opción A filtra provincias individuales, B intenta usar un agregado en WHERE y C compara la mayor provincia en vez del total.
 
 ## 15. Concurrencia: líneas de tiempo resueltas
 

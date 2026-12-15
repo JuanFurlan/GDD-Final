@@ -106,7 +106,7 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 | 11 | Modelo de la cátedra | Tablas y uniones que se repiten en la guía y los parciales |
 | 12 | **SQL: reglas y patrones** | Orden de ejecución, NULL, JOIN, GROUP BY y HAVING; recetario de patrones de parcial |
 | 13 | Consultas resueltas | 13 consultas de finales, de la guía y de parciales, con la trampa de cada una |
-| 14 | Multiple choice | 7 ejercicios del tipo "¿qué devuelve esta consulta?" |
+| 14 | Multiple choice | 7 ejercicios con opciones y respuestas justificadas al final de la sección |
 | 15 | Concurrencia resuelta | Líneas de tiempo con SERIALIZABLE, READ COMMITTED y READ UNCOMMITTED, y lecturas fantasma |
 | 16 | **T-SQL** | Plantillas (funciones, SP, triggers, cursores, TRY/CATCH) y 8 ejercicios resueltos |
 | 17 | Banco de V/F | 53 afirmaciones con su justificación |

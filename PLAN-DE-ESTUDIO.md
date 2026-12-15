@@ -40,7 +40,7 @@ El plan combina el **recuento aproximado original de 2018–2024** con un **recu
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
 | 15 min | Leer | §0 y SQL en pocas líneas del §19. Fijar qué representa cada fila del resultado y cuándo el enunciado restringe las subconsultas |
-| 30 min | Leer y resolver | §12: LEFT JOIN, filtro en ON vs. WHERE y COUNT. Hacer los multiple choice 2 y 4 de §14 |
+| 30 min | Leer y resolver | §12: LEFT JOIN, filtro en ON vs. WHERE y COUNT. Elegir una opción en los MC 2 y 4 de §14 y corregir con el solucionario al final de esa sección |
 | 30 min | Final | Resolver el 3.a del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg). Probar con 2 materiales y 3 productos y corregir con §21.3 y §14 MC 3 |
 | 15 min | Final | Resolver el 3.b del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg). Corregir con §21.4 y probar qué pasa con menos de diez claves positivas |
 
