@@ -4,7 +4,9 @@ Material completo para preparar el **final de Gestión de Datos (UTN-FRBA, Ingen
 
 > **Plan de estudio:** [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md) arma los 8 días antes del final, día por día. Dice qué secciones leer, qué ejercicios hacer y qué finales usar como simulacro, ordenado por los temas que más se toman.
 >
-> **Por dónde empezar:** el archivo [`01-resumen-unificado/Resumen-final-GDD.pdf`](01-resumen-unificado/Resumen-final-GDD.pdf) (o su versión [Markdown](01-resumen-unificado/Resumen-final-GDD.md)) reúne todo el material en un solo lugar. El resto del repo son las fuentes originales y la práctica completa.
+> **Por dónde empezar:** el [resumen unificado en PDF](01-resumen-unificado/Resumen-final-GDD.pdf) (o su versión [Markdown](01-resumen-unificado/Resumen-final-GDD.md)) reúne todo el material en un solo lugar. El resto del repo son las fuentes originales y la práctica completa.
+>
+> **Material de 2025–2026:** [fotos de los finales, extractos del chat y apuntes de cursada](06-fuentes-actualizacion/README.md). Las resoluciones de los dos simulacros están en la sección 21 del resumen.
 
 ---
 
@@ -28,9 +30,9 @@ Material completo para preparar el **final de Gestión de Datos (UTN-FRBA, Ingen
 ```
 GDD-Final/
 ├── README.md
-├── PLAN-DE-ESTUDIO.md             ← plan de 8 días basado en ~33 finales
+├── PLAN-DE-ESTUDIO.md             ← plan de 8 días con simulacros de 2026
 ├── 01-resumen-unificado/          ← fuente única de estudio
-│   ├── Resumen-final-GDD.pdf      (A4, 69 págs.; sección 20: anexo de temas frecuentes)
+│   ├── Resumen-final-GDD.pdf (A4; sección 21: finales de 2025–2026)
 │   └── Resumen-final-GDD.md       (misma versión en Markdown, se lee en GitHub)
 ├── 02-resumenes-teoria/           ← resúmenes originales de la cursada
 │   ├── GDD-Teoria.pdf             (el más completo: 56 págs., con preguntas de parcial)
@@ -56,15 +58,16 @@ GDD-Final/
 │   │   ├── Final-2024-07-30-resuelto.md
 │   │   ├── Final-2024-12-10-resuelto.md
 │   │   └── Final-2024-12-17-resuelto.md
-│   └── recopilatorio/             ← finales de 2017 a 2024, por año
+│   └── recopilatorio/             ← finales de 2017 a 2026, por año
 │       ├── 2017/ 2018/ 2019/ 2020/ 2021/
 │       ├── 2023-y-anteriores/
-│       └── 2024/
+│       └── 2024/ 2025/ 2026/
 ├── 04-guia-ejercicios/
 │   └── Guia-resuelta-SQL-y-TSQL.sql   (18 ejercicios de SQL + 13 de T-SQL)
-└── 05-parciales/
-    ├── Parciales-SQL-resueltos.sql    (consultas de parciales 2023-2024)
-    └── Parciales-TSQL-resueltos.sql   (triggers, funciones y SP de parciales)
+├── 05-parciales/
+│   ├── Parciales-SQL-resueltos.sql    (consultas de parciales 2023-2024)
+│   └── Parciales-TSQL-resueltos.sql   (triggers, funciones y SP de parciales)
+└── 06-fuentes-actualizacion/     ← índice de fuentes, apuntes de cursada y aportes de Telegram
 ```
 
 ---
@@ -73,10 +76,9 @@ GDD-Final/
 
 | Parte | Qué piden | Puntaje |
 |---|---|---|
-| 1.a y 1.b | Verdadero o falso **con justificación** | +1 si está bien, **−1 si está mal** |
-| 2.a y 2.b | Teoría para desarrollar (máximo 20 renglones) | 2 puntos cada una |
-| 3.a | Escribir una consulta SQL (a veces T-SQL o un análisis de concurrencia) | 2 puntos |
-| 3.b | Multiple choice con justificación (el resultado de una consulta o de transacciones concurrentes) | 2 puntos |
+| 1.a y 1.b | Verdadero o falso. Justificar según la consigna | +1 si está bien, **−1 si está mal** |
+| 2.a y 2.b | Teoría para desarrollar, con el límite de renglones que indique la hoja | 2 puntos cada una |
+| 3.a y 3.b | Consultas SQL, objetos de base de datos, análisis de consultas o concurrencia, según la mesa | 2 puntos cada uno |
 
 - Para aprobar hacen falta **6 puntos y al menos un ejercicio práctico correcto**.
 - En todo ejercicio con código hay que **aclarar el motor** (por ejemplo, *Motor: SQL Server*).
@@ -108,9 +110,10 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 | 15 | Concurrencia resuelta | Líneas de tiempo con SERIALIZABLE, READ COMMITTED y READ UNCOMMITTED, y lecturas fantasma |
 | 16 | **T-SQL** | Plantillas (funciones, SP, triggers, cursores, TRY/CATCH) y 8 ejercicios resueltos |
 | 17 | Banco de V/F | 53 afirmaciones con su justificación |
-| 18 | Preguntas para desarrollar | 12 respuestas modelo de menos de 20 renglones |
+| 18 | Preguntas para desarrollar | 18 respuestas modelo con temas de las mesas recientes |
 | 19 | Machete | Una página con lo imprescindible |
 | 20 | **Anexo: temas frecuentes 2023–2024** | Autorreferencia (Persona), tipos de JOIN, multiple choice de cantidad de filas, triggers de la práctica, INSERT concurrente con PK duplicada, índices y performance, ETL y staging, V/F recientes |
+| 21 | **Anexo: finales 2025–2026** | Simulacros de Usuarios/Ingresos y Carreras/Caballos, multiplicación de filas, interbloqueo, TOP de ambos extremos y preguntas breves |
 
 ---
 
@@ -126,9 +129,9 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 | [17/12/2024](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) | V/F: plan de ejecución, aislamiento · Desarrollo: índices · Práctica: laboratorios (multiple choice) y trigger de restricción | [Resuelto](03-finales/resueltos/Final-2024-12-17-resuelto.md) |
 | [Marzo 2022](03-finales/enunciados/Final-2022-03-Marzo-pag1.jpg) | V/F: cambiar el aislamiento dentro de un SP, Heapsort vs burbuja · Desarrollo: cuándo conviene hashing, grafo irrestricto · Práctica: deadlock con SERIALIZABLE | [Resuelto](03-finales/resueltos/Final-2022-03-Marzo-resuelto.md) |
 
-### Recopilatorio de finales (2017–2024)
+### Recopilatorio de finales (2017–2026)
 
-Enunciados de finales anteriores, ordenados por año en [`03-finales/recopilatorio/`](03-finales/recopilatorio/). Los archivos `.url` son accesos directos de Windows a hilos del foro UTNianos, donde están el enunciado y las resoluciones que aportaron otros estudiantes.
+Enunciados de finales anteriores, ordenados por año en [`03-finales/recopilatorio/`](03-finales/recopilatorio/). Las mesas de 2025 y 2026 y su procedencia figuran en el [índice de fuentes](06-fuentes-actualizacion/README.md). Los archivos `.url` enlazan a hilos del foro UTNianos con enunciados y resoluciones aportadas por estudiantes.
 
 | Año | Finales |
 |---|---|
@@ -281,7 +284,7 @@ También se marcan las diferencias entre los resúmenes y la teoría estándar. 
 3. **SQL:** estudiar las reglas y patrones (sección 12), hacer la guía SQL 1 a 18 sin mirar la solución y revisar las consultas resueltas y sus trampas (sección 13).
 4. **Multiple choice y concurrencia:** resolver las secciones 14 y 15 justificando cada opción.
 5. **T-SQL:** repasar las plantillas y los ejercicios de la sección 16, más los de los parciales.
-6. **Simulacro:** resolver los dos finales de `03-finales/enunciados` en el tiempo del examen y corregirlos con `03-finales/resueltos`. Después, practicar con los finales de 2024 y 2021 del recopilatorio, que son los más parecidos al formato actual.
+6. **Simulacro:** resolver los finales de diciembre y julio de 2026 con las fotos y los tiempos del [plan de estudio](PLAN-DE-ESTUDIO.md). Corregirlos con la sección 21 del resumen.
 7. **El día anterior:** solo el machete (sección 19).
 
 ---

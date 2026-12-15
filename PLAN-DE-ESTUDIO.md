@@ -2,165 +2,138 @@
 
 ## Contexto
 
-- Cursamos la materia hace 3 años y no recordamos casi nada. Necesitamos **aprobar**: 6 puntos y al menos un ejercicio práctico bien.
-- Tenemos 8 días con trabajo de tiempo completo: **1,5 h por día de semana**, **3 h el sábado y el domingo** y **5 h el martes 22**, que nos pedimos en el trabajo. El examen es el **martes 22 de diciembre a las 19 h**. En total son unas **18,5 h**.
-- El examen: 2 V/F con justificación (+1/−1), 2 preguntas de desarrollo (2 pts c/u) y 2 prácticos (2 pts c/u): una consulta SQL u objeto T-SQL y un multiple choice justificado.
-- La base del plan es el repo [GDD-Final](https://github.com/JuanFurlan/GDD-Final). Usamos sobre todo el **resumen unificado**, `01-resumen-unificado/Resumen-final-GDD.pdf` (de acá en adelante "resumen §N" = sección N), y los finales de `03-finales/recopilatorio`.
+- **Examen:** martes 22 de diciembre de 2026 a las 19 h. Tenemos **1,5 h por día de semana**, **3 h el sábado y el domingo** y **5 h de estudio el martes 22**, dentro de la franja de 9 a 16. En total, unas **18,5 h**.
+- **Aprobación:** mínimo **6 puntos y al menos un práctico correcto**. Hay dos V/F (+1 o −1 cada uno), dos desarrollos y dos prácticos (2 puntos cada uno). Seguir la hoja para saber qué justificar, cuántos renglones usar y qué dialecto pide el ejercicio. Cuando se escribe código, indicar el motor.
+- **Material de trabajo:** [resumen unificado en PDF](01-resumen-unificado/Resumen-final-GDD.pdf) o [Markdown](01-resumen-unificado/Resumen-final-GDD.md). §N indica una sección del resumen. El **machete está en §19** y las soluciones de las mesas recientes en [§21](01-resumen-unificado/Resumen-final-GDD.md#21-anexo-finales-20252026).
 
-## Qué toman: análisis de \~33 finales (2018–2024)
+## Qué priorizar para aprobar según la frecuencia
 
-Revisé los finales de 2024 (10), la recopilación de 2022–2023 de `Finales GDD.docx` (\~17) y los de 2018–2019 (7). Los de 2021 están escaneados y los de 2017/2020 son enlaces, así que no entran en el conteo. Los números son aproximados.
+El plan combina el **recuento aproximado original de 2018–2024** con un **recuento nuevo de 15 mesas de 2025–2026**. En la muestra nueva cada tema cuenta una vez por mesa, aunque se pregunte en varios puntos. Los subtotales de temas pueden superponerse. [Detalle por mesa, criterios y fuentes](06-fuentes-actualizacion/recuento-2025-2026.md)
 
-| Tema | En cuántos finales aparece | Dónde aparece | Prioridad |
-| --- | --- | --- | --- |
-| **Consultas SQL**: JOIN, LEFT/RIGHT, GROUP BY, COUNT, autojoin, producto cartesiano | \~28 de 33 | Práctica (casi siempre los dos ejercicios) | **1** |
-| **Transacciones, ACID, niveles de aislamiento, bloqueos, deadlock** | \~25 de 33 | Las tres partes: V/F, desarrollo y línea de tiempo A/B | **1** |
-| **Integridad: constraints, triggers, vistas, funciones vs SP** | \~20 de 33 | V/F ("un CHECK siempre se reemplaza por un trigger" salió 4 veces) y práctica (codificar una restricción con trigger) | **1** |
-| **Hashing vs árbol B, índices** | \~17 de 33 | Desarrollo ("compare hashing y árbol B" salió \~5 veces) y V/F | **1** |
-| **OLTP vs OLAP, Data Warehouse, modelo estrella, ETL** | \~10 de 33 | Desarrollo | **2** |
-| **Árboles**: barridos, ABB, completo/lleno, implementación estática, B (split y fusión) | \~9 de 33 | V/F y desarrollo | **2** |
-| **Grafos**: concepto, clasificación, representación | \~8 de 33 | Desarrollo | **2** |
-| **Ordenamiento y complejidad** | \~8 de 33 | V/F y desarrollo ("explique 3 algoritmos") | **2** |
-| **Huffman** | \~7 de 33 | Casi siempre V/F | **3** |
-| JOIN como concepto, arquitectura ANSI/DBMS, plan de ejecución | \~3–5 de 33 | Desarrollo y V/F | **3** |
+| Tema | 2018–2024 (aprox.) | 2025–2026 | Prioridad | Qué conviene practicar |
+| --- | --- | --- | --- | --- |
+| **Consultas SQL** | ~28 de 33 | **15 de 15** | **1** | Escribir, analizar y reescribir consultas. Practicar LEFT JOIN, agregación, autojoin, multiplicación de filas y TOP de ambos extremos |
+| **Integridad y objetos de BD** | ~20 de 33 | **12 de 15** | **1** | CHECK vs. trigger, cascada con INSTEAD OF y regla por grupo con AFTER. En cuatro mesas hubo un práctico de borrado o validación por trigger |
+| **Transacciones, ACID y concurrencia** | ~25 de 33 | **8 de 15** | **1** | Anomalías, aislamiento, bloqueos y dibujar un deadlock paso a paso |
+| **Hashing, árbol B/B+ e índices** | ~17 de 33 | **7 de 15** | **1** | Igualdad vs. rango, split y fusión, y cuándo conviene un índice |
+| **Dos objetos para brindar seguridad** | Dentro de objetos de BD | **3 de 15** | **1** | Preparar el Desarrollo 13 completo. Salió como desarrollo las tres veces, incluida cada mesa elegida como simulacro |
+| **Ordenamiento y complejidad** | ~8 de 33 | **7 de 15** | **2** | Estabilidad y complejidad para V/F. Tener listo un desarrollo de Quick Sort o Merge Sort. Dos mesas pidieron explicar un método |
+| **Árboles: ABB, barridos y representación** | ~9 de 33 | **5 de 15** | **2** | Barrido simétrico, completo vs. lleno según la cátedra y representación en vector |
+| **Grafos** | ~8 de 33 | **4 de 15** | **2** | Definición, clasificación, representación y uso |
+| **OLTP, OLAP, DW, modelo estrella y ETL** | ~10 de 33 | **3 de 15** | **2** | Respuestas breves sobre modelo estrella y ETL/staging |
+| **Huffman** | ~7 de 33 | **4 de 15** | **3** | V/F sobre códigos, profundidad y cantidad de nodos. Hubo además una mesa con un V/F de compresión general |
+| **JOIN como concepto, arquitectura ANSI/DBMS y plan de ejecución** | ~3–5 de 33 | **5 de 15** en conjunto | **3** | Repasar definiciones. Plan de ejecución se pidió como desarrollo en dos mesas y se practica el viernes junto con índices |
+| **Checksum, Data Mining y snapshot** | Sin recuento propio | **1 mesa cada uno** | **3** | Tener una definición y un ejemplo por tema para sumar un desarrollo si aparece |
 
-**Conclusiones que ordenan el plan:**
-
-1. **Las preguntas se repiten casi textuales.** Ejemplos: Persona con su abuelo paterno (2 veces en 2024), País/Provincia con TOP 5 y el mismo multiple choice (3 veces), CHECK vs trigger (4 veces) y hashing vs árbol B (\~5 veces). Resolver finales viejos es lo que más rinde.
-2. **Con la prioridad 1 sola se puede aprobar.** Los dos prácticos (4 pts) más una pregunta de desarrollo de prioridad 1 (2 pts) suman 6. La prioridad 2 es el colchón.
-3. **El práctico ya no es solo SELECT.** En 2024 aparece seguido "cree los objetos para implementar esta restricción": un trigger. Hay que saber escribir al menos un trigger simple.
-4. **En los V/F, si no hay seguridad, se dejan en blanco.** Restan.
+**Consignas que se repetían en la muestra original:** Persona y su abuelo paterno (2 veces en 2024), TOP 5 de países con el mismo multiple choice (3 veces), CHECK vs. trigger (4 veces) y comparación de hashing con árbol B (~5 veces). **Usuarios/Ingresos** aparece en marzo de 2018, septiembre de 2025 y diciembre de 2026. **Carreras/Caballos** con puestos consecutivos aparece en septiembre de 2019 y febrero de 2026, y en julio de 2026 volvió con una regla distinta por carrera. [Fuentes y corrección de las variantes](01-resumen-unificado/Resumen-final-GDD.md#216-corrección-de-prácticos-de-repaso)
 
 ## Estrategia para aprobar
 
-- **Objetivo de puntaje:** 2 prácticos (4) + 2 desarrollos (4) = 8 posibles, sin depender de los V/F.
-- **Método:** poca lectura y mucha práctica activa. Después de cada tema: cerrar el material y escribir de memoria (V/F del banco, respuesta de 15–20 renglones o consulta). Estudiamos de a dos: uno explica y el otro corrige con el resumen.
-- **Regla de los finales:** se resuelven primero sin mirar y después se corrigen. Los errores van a una hoja de "errores míos" que se repasa el último día.
+- **Puntaje:** dos desarrollos y un práctico correctos suman 6. Dos prácticos y un desarrollo también. Apuntamos a resolver los cuatro puntos de 2 y usamos los V/F cuando tenemos seguridad.
+- **Práctica:** resolver en papel durante el tiempo indicado, anotar el motor y justificar donde se pida. Para los simulacros, usar los [enunciados preparados para practicar](03-finales/enunciados/Simulacros-2026.md) y consultar §21 recién al corregir.
+- **Corrección:** anotar cada error con su causa: consigna, cardinalidad, sintaxis, bloqueo o definición. Rehacer el punto sin leer la solución. Desconfiar de un SQL que funciona con una fila y falla al repetir usuarios, hijos o coincidencias.
 
 ## Calendario día por día
-
-**¿Hay que leer todo el resumen? No.** Cada día dice qué secciones leer completas, cuáles solo por encima y cuáles saltear. Las referencias "§N" son secciones del resumen unificado; "V/F n" son filas del banco (§17); "Desarrollo n", las respuestas modelo (§18); "Guía SQL n" y "Guía T-SQL n", ejercicios de `04-guia-ejercicios`; y los finales están en `03-finales`.
-
-**Regla para cada ejercicio:** primero se resuelve sin mirar, en papel. Después se compara con la solución y el error va a la hoja de errores.
 
 ### Martes 15 — SQL base (1,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 15 min | Leer completo | §0 (formato y estrategia) y §11 (modelo de la cátedra y cómo se une Factura con Item\_Factura) |
-| 30 min | Leer completo | §12: orden de ejecución y "Reglas que deciden los multiple choice". La tabla del recetario, solo por encima |
-| 30 min | Hacer | Guía SQL 1, 2 y 3 (calentamiento). Después, multiple choice 1 a 4 de §14 |
-| 15 min | Final | Parte práctica del final 03/12/2024 (TOP 5 de países y el multiple choice de GROUP BY). Corregir con `03-finales/resueltos/Final-2022-07-Julio-resuelto.md`: es el mismo ejercicio |
+| 15 min | Leer | §0 y SQL en pocas líneas del §19. Fijar qué representa cada fila del resultado y cuándo el enunciado restringe las subconsultas |
+| 30 min | Leer y resolver | §12: LEFT JOIN, filtro en ON vs. WHERE y COUNT. Hacer los multiple choice 2 y 4 de §14 |
+| 30 min | Final | Resolver el 3.a del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg). Probar con 2 materiales y 3 productos y corregir con §21.3 y §14 MC 3 |
+| 15 min | Final | Resolver el 3.b del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg). Corregir con §21.4 y probar qué pasa con menos de diez claves positivas |
 
 ### Miércoles 16 — Transacciones y concurrencia (1,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 40 min | Leer completo | §8 entero (anomalías, cuadro de niveles, bloqueos S/U/X, deadlock). De §7, solo la tabla ACID. `02-resumenes-teoria/recopilatorio/Resumen Aislamientos.pdf` (3 págs.) como repaso |
-| 30 min | Hacer | Los 4 ejercicios de §15, sin mirar |
-| 10 min | Final | 3.a del final de marzo 2022 (deadlock con SERIALIZABLE). Corregir con `Final-2022-03-Marzo-resuelto.md` |
-| 10 min | V/F | V/F 3, 51, 52 y 53. Escribir de memoria el cuadro nivel × anomalía |
+| 40 min | Leer | §8: anomalías, aislamiento, bloqueos S/U/X y deadlock. De §7, la tabla ACID y el ejemplo del Desarrollo 3 |
+| 30 min | Hacer | §15, ejercicios 1 a 4. Marcar cuándo cada sesión toma y libera S, y cuándo necesita X |
+| 10 min | Final | Resolver el 3.b del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg) y comparar REPEATABLE READ con el caso SERIALIZABLE de §15. Corregir con §21.3 |
+| 10 min | V/F | V/F 51 a 53. Dibujar de memoria el cuadro de aislamiento y decidir si una lectura antes del COMMIT es sucia (§21.4) |
 
 ### Jueves 17 — Integridad y objetos de BD (1,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 35 min | Leer | §9 completo (tabla de objetos y triggers en detalle). De §7, solo "Integridad" (punto 3 de Funcionalidades) |
-| 20 min | Copiar a mano | De §16, las plantillas de trigger AFTER e INSTEAD OF y la de función escalar |
-| 15 min | V/F | V/F 31 a 42 |
-| 20 min | Desarrollo | Escribir de memoria el Desarrollo 10 (constraints, triggers e integridad) y comparar. Leer el Desarrollo 9 (vista y seguridad) |
+| 35 min | Leer | §9: vista, stored procedure, CHECK y trigger. De §7, integridad y permisos. Preparar un ejemplo de seguridad para cada objeto |
+| 20 min | Escribir | De §16, escribir de memoria las plantillas AFTER e INSTEAD OF. Indicar qué contienen inserted y deleted ante INSERT, UPDATE y DELETE |
+| 15 min | V/F | Del §17, elegir los de CHECK, funciones, procedimientos y triggers. Justificar con un ejemplo de regla de una fila y otro de varias filas |
+| 20 min | Desarrollo | Escribir el Desarrollo 13 (dos objetos de seguridad) y el 10 (constraints, triggers e integridad). Comparar con §18 |
 
 ### Viernes 18 — Acceso a datos (1,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 45 min | Leer | §6: Índices, Hashing (funciones de dobles y cuadrado medio, colisiones), cuadro estático vs dinámico, Árbol B y B+, cuadro "Hashing vs árbol B". El ejemplo de inserción en árbol B, solo por encima |
-| 15 min | V/F | V/F 22 a 31 |
-| 30 min | Desarrollo | Escribir de memoria el Desarrollo 1 (hashing vs árbol B) en 20 renglones; leer el Desarrollo 2. Después, el 2.a y el 2.b del final 17/12/2024 (índices), con el anexo |
+| 45 min | Leer y dibujar | §6: árbol B/B+, búsqueda por igualdad y rango, split y fusión. Dibujar un split y una fusión usando el [apunte de acceso a datos](06-fuentes-actualizacion/cursada/acceso-a-datos-1c-2024.pdf) |
+| 15 min | V/F | V/F 22 a 31 de §17. Explicar en una línea qué es una colisión y por qué B+ permite recorrer un rango |
+| 30 min | Desarrollo | Escribir los Desarrollos 1, 14 y 17 en versión breve. Usar el 2.a y el 2.b del [24/02/2026](03-finales/recopilatorio/2026/final-2026-02-24.jpg) para practicar plan de ejecución, split y fusión |
 
 ### Sábado 19 — SQL a fondo y triggers (3 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 20 min | Leer | §13: 13.1, 13.5, 13.6 y 13.7 (código y trampa). Saltear 13.8 a 13.13 |
-| 50 min | Guía SQL | Guía SQL 8 ("en todos los depósitos"), 9 (autorreferencia de Empleado), 14 (LEFT JOIN sin NULL) y 15 (autojoin de pares) |
-| 20 min | Final | 3.a y 3.b del final de abril 2024 (Persona: abuelo paterno y padres con cantidad de hijos). Corregir con el anexo |
-| — | Pausa | 10 min |
-| 20 min | Leer | §16: las plantillas otra vez, más 16.4 (borrar si no hay stock) y 16.5 (restricción con recursión). Saltear 16.6 a 16.8 |
-| 50 min | Triggers | Guía T-SQL 10 y 12 sin mirar; después, el 3.2 del final 10/12/2024 (ciclo padre-hijo, `final 10-12-24.txt`) y el 3.b del final 17/12/2024 (una materia no puede estar en dos laboratorios el mismo día). Corregir con el anexo |
+| 20 min | Leer | §13.6 y §14 MC 2 a 4. Identificar una fila por entidad, filtro de coincidencia y agregado |
+| 50 min | Hacer | Resolver la vista de último ingreso del [final de septiembre de 2025](03-finales/recopilatorio/2025/final-2025-09-25.jpg) y la consulta sin subselects del [09/12/2025, práctica](03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg). Probar con usuarios o alumnos sin coincidencias y corregir con §21.6 |
+| 20 min | Final | Más autojoins con §20.1 (Persona). Resolver abuelo paterno y cantidad de hijos. Comparar un JOIN interno con un LEFT JOIN |
+| 10 min | Pausa |  |
+| 20 min | Leer | §16: plantillas de trigger y ejercicio 16.4. Repasar cómo validar sobre el estado de la tabla después de un UPDATE o DELETE |
+| 50 min | Triggers | Escribir el 3.a del [30/07/2024](<03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) (borrado en cascada) y el 3.b del [17/12/2024](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) (restricción de laboratorios). Probar una sentencia que afecte varias filas y corregir con §20.4 |
+| 10 min | Margen | Completar la corrección y anotar los dos errores que más se repitieron |
 
-### Domingo 20 — OLAP y Data Warehouse, y simulacro 1 (3 h)
-
-| Tiempo | Qué | Detalle |
-| --- | --- | --- |
-| 40 min | Leer | §10 completo. La lista "por qué OLAP duplica los datos", solo los títulos |
-| 20 min | Desarrollo y V/F | Escribir de memoria el Desarrollo 8 (OLTP vs OLAP) y un párrafo sobre el modelo estrella. V/F 48 a 50 |
-| — | Pausa | 10 min |
-| 1 h 20 min | **Simulacro 1** | **Final 05/03/2024** completo, con reloj y sin material (CHECK vs trigger, deadlocks, OLTP vs OLAP, ACID, tabla Numeros) |
-| 30 min | Corrección | Con `03-finales/resueltos`. Puntuar con el criterio real (el V/F mal resta) y anotar errores |
-
-### Lunes 21 — Árboles y grafos, versión express (1,5 h)
-
-Si el simulacro 1 dio **menos de 6**, este día se usa para repetir lo que falló (guía SQL 5 y 10 y §15) y árboles y grafos pasan a la mañana del martes.
+### Domingo 20 — Teoría de respaldo y simulacro 1 (3 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 35 min | Leer | §2 completo (sobre todo barridos con el ejemplo e implementación estática). De §3, "Árbol de búsqueda" y "Criterios de balanceo". Saltear rotaciones y bajas |
-| 25 min | Leer | §1: Clasificación, Caracterización y Representación computacional. Saltear Pfaltz en detalle y Floyd |
-| 15 min | V/F | V/F 1 y 5 a 13 |
-| 15 min | Desarrollo | Leer los Desarrollos 4 (grafo irrestricto) y 5 (representación de grafos) |
+| 40 min | Leer | §10: modelo estrella, tabla de hechos, dimensiones y Data Mining. §20.7: ETL y staging. §7 y §9: una definición y un ejemplo de checksum y snapshot |
+| 20 min | Desarrollo | Escribir en pocas líneas modelo estrella, checksum y Data Mining con ejemplo. Comparar con §10 y Desarrollos 15 y 16 |
+| 10 min | Pausa |  |
+| 1 h 20 min | **Simulacro 1** | Resolver completo el [final de diciembre de 2026](03-finales/enunciados/Simulacros-2026.md#diciembre-de-2026--usuarios-e-ingresos). Tener a mano solo el enunciado durante el simulacro |
+| 30 min | Corrección | Corregir con §21.1 y los Desarrollos 13 y 14. Registrar el puntaje y cuántos prácticos están completos |
+
+### Lunes 21 — Recuperar errores y repasar árboles y grafos (1,5 h)
+
+Si el simulacro dio **menos de 6 o ningún práctico correcto**, usá los mismos bloques de 35 y 25 min para rehacer los prácticos fallados o repetir un ejercicio del mismo patrón. Conservá los dos bloques cortos de teoría.
+
+| Tiempo | Qué | Detalle |
+| --- | --- | --- |
+| 35 min | Repasar | Rehacer el práctico más flojo. Si los dos salieron, §2 y §3: completo vs. lleno según la cátedra, barridos de ABB e implementación en vector |
+| 25 min | Leer | §1: concepto, clasificación y representación de grafos. Hacer un ejemplo de matriz y lista de adyacencia |
+| 15 min | V/F | V/F 1 y 5 a 13 de §17. Repasar símbolos distintos y cantidad de nodos en Huffman (§4) |
+| 15 min | Desarrollo | Explicar grafos y representación (Desarrollo 5), o repetir el desarrollo que quedó más flojo en el simulacro |
 
 ### Martes 22 — Simulacro 2 y repaso final (5 h, de 9 a 16; examen a las 19)
 
 | Horario | Qué | Detalle |
 | --- | --- | --- |
-| 9:00–10:20 | **Simulacro 2** | **Final 30/07/2024** completo, con reloj (hashing vs B+, REPEATABLE READ, objetos de integridad, OLTP vs OLAP, trigger para borrar provincias, línea de tiempo con INSERT) |
-| 10:20–11:00 | Corrección | Con `FINAL 30-07-24/resolucionCatedra.txt` (respuestas de la cátedra) y el anexo |
-| 11:15–12:15 | Ordenamiento y Huffman, solo V/F | §5: el cuadro comparativo y "Trampas de V/F" (saltear el detalle de cada método). §4: "Estructuras" y el V/F final. V/F 2, 4 y 14 a 21 |
-| 12:15–13:00 | Hoja de errores | Rehacer cada ejercicio que se falló en la semana |
+| 9:00–10:20 | **Simulacro 2** | Resolver completo el [final del 28/07/2026](03-finales/enunciados/Simulacros-2026.md#28-de-julio-de-2026--carreras-y-caballos). En 3.a calcular las filas y los totales antes de elegir una opción |
+| 10:20–11:00 | Corrección | §21.2 y Desarrollos 1 y 13. Verificar ambos prácticos y escribir de nuevo los pasos que faltaron |
+| 11:15–12:15 | Repaso breve y pausa | 45 min de repaso: escribir un desarrollo de Quick Sort o Merge Sort (20 min), hacer V/F de estabilidad y complejidad (10 min) y repasar Huffman (15 min). Si quedó flojo un práctico, dedicar parte del bloque a rehacerlo. Pausa de 15 min |
+| 12:15–13:00 | Hoja de errores | Rehacer los dos errores de mayor puntaje. Revisar cardinalidad, casos sin coincidencia y disparo del trigger por sentencia |
 | 13:00–14:00 | Almuerzo |  |
-| 14:00–15:30 | Repaso | §19 (machete) completo. Decir en voz alta los Desarrollos 1, 3, 8 y 10 y "transaccionalidad y bloqueos". Repasar los V/F que fallamos |
-| 16:00 | Fin | No se estudia nada nuevo. Comer, descansar e ir al examen |
+| 14:00–15:30 | Repaso | §19 completo. Decir en voz alta los Desarrollos 1, 3, 13, 14 y 17 y dibujar el deadlock de §21.3. Repasar los V/F fallados |
+| 16:00 | Fin | Comer, descansar e ir al examen |
 
 ### Finales: cuándo y cuáles
 
-| Final | Cuándo | Cómo |
+| Final | Cuándo | Qué hacer |
 | --- | --- | --- |
-| 03/12/2024 (= julio 2022) | Martes 15 | Solo la parte práctica |
-| Marzo 2022 | Miércoles 16 | Solo el 3.a (concurrencia) |
-| 17/12/2024 | Viernes 18 y sábado 19 | El 2.a y 2.b (índices) y el 3.b (trigger) |
-| Abril 2024 | Sábado 19 | Solo la práctica (Persona) |
-| 10/12/2024 | Sábado 19 | Solo el 3.2 (trigger del ciclo padre-hijo) |
-| **05/03/2024** | **Domingo 20** | **Simulacro 1 completo** |
-| **30/07/2024** | **Martes 22** | **Simulacro 2 completo** |
-| 18/10/2024 y 23/07/2024 | Opcional | Solo si sobra tiempo: leer las preguntas de desarrollo y responderlas mentalmente |
-
-En total son **2 simulacros completos** y **5 finales parciales**, todos de 2024 salvo marzo 2022, porque son los más parecidos al examen actual.
-
-**Total: \~18,5 h.** La prioridad 1 se estudia a fondo y la prioridad 2 en versión express, que alcanza para los V/F y para defender una pregunta de desarrollo. Lo que queda afuera a propósito: backup y tablespaces (§7), rotaciones y Pfaltz, el detalle de cada método de ordenamiento, el ejercicio completo de Huffman y los T-SQL de parcial 16.6 a 16.8. Si un día sobra tiempo: guía SQL 5 y 10, multiple choice 5 a 7 (§14) y más V/F de `VF y desarrollables reinosa`.
-
-## Lo que no puede faltar el día del examen
-
-- Escribir de memoria: niveles de aislamiento × anomalías, compatibilidad S/X, ACID con ejemplo.
-- Responder en 20 renglones: hashing vs árbol B, OLTP vs OLAP, integridad (constraints + triggers), transaccionalidad y bloqueos, grafos (concepto, clasificación y representación).
-- Resolver: autojoin, LEFT/RIGHT JOIN con COUNT, TOP N primeros y últimos, GROUP BY con HAVING, producto cartesiano con tabla vacía, y la línea de tiempo A/B que termina en deadlock.
-- Escribir un trigger INSTEAD OF DELETE (borrado en cascada) y uno AFTER INSERT con ROLLBACK (restricción).
-
-## Material de apoyo en el repo
-
-- **Resumen unificado:** [`01-resumen-unificado/Resumen-final-GDD.pdf`](01-resumen-unificado/Resumen-final-GDD.pdf) ([Markdown](01-resumen-unificado/Resumen-final-GDD.md)). La **sección 20** es un anexo con los temas frecuentes de 2023–2024: autorreferencia de Persona, tipos de JOIN, multiple choice de cantidad de filas, triggers que se piden en la práctica, INSERT concurrente con PK duplicada, índices y performance, ETL y staging, y V/F recientes.
-- **Finales resueltos** (en [`03-finales/resueltos/`](03-finales/resueltos/)):
-  - [05/03/2024](03-finales/resueltos/Final-2024-03-05-resuelto.md): simulacro 1.
-  - [30/07/2024](03-finales/resueltos/Final-2024-07-30-resuelto.md): simulacro 2, con las respuestas de la cátedra.
-  - [Abril y 18/10/2024](03-finales/resueltos/Final-2024-04-especial-y-2024-10-18-resuelto.md): práctica de Persona.
-  - [10/12/2024](03-finales/resueltos/Final-2024-12-10-resuelto.md): trigger contra ciclos padre-hijo.
-  - [17/12/2024](03-finales/resueltos/Final-2024-12-17-resuelto.md): índices y laboratorios.
-  - [Julio 2022](03-finales/resueltos/Final-2022-07-Julio-resuelto.md), que es el mismo que el 03/12/2024.
-  - [Marzo 2022](03-finales/resueltos/Final-2022-03-Marzo-resuelto.md).
-- **Enunciados:** [`03-finales/recopilatorio/2024/`](03-finales/recopilatorio/2024/).
+| 03/03/2026 y 19/05/2026 | Martes 15 y miércoles 16 | Multiplicación de filas, TOP de ambos extremos y deadlock. §21.3 y §21.4 |
+| 24/02/2026 | Viernes 18 | Plan de ejecución, split y fusión. Desarrollos 14 y 17 |
+| Septiembre de 2025 y 09/12/2025 | Sábado 19 | Último ingreso y agregación sin subconsultas |
+| 30/07/2024 y 17/12/2024 | Sábado 19 | Triggers de cascada y de validación como práctica previa |
+| **Diciembre de 2026** | **Domingo 20** | **Simulacro 1 completo.** Corrección en §21.1 |
+| **28/07/2026** | **Martes 22** | **Simulacro 2 completo.** Corrección en §21.2 |
 
 ## Cómo verificamos que vamos bien
 
-- **Domingo 20:** el simulacro 1 tiene que dar **6 o más** sin contar los V/F. Si no llega, el lunes se dedica a lo que falló (casi seguro SQL o concurrencia) y la prioridad 2 pasa a la mañana del martes.
-- **Martes 22 a la mañana:** el simulacro 2 tiene que tener los dos prácticos bien.
-- **Martes 22 a la tarde:** las 5 preguntas de desarrollo de prioridad 1 se pueden decir de memoria en menos de 3 minutos cada una.
+- **Domingo 20:** objetivo de 6 o más y al menos un práctico correcto. Registrar si el error vino del SQL, del trigger o de una respuesta de teoría incompleta.
+- **Lunes 21:** rehacer el punto que falló sin mirar el código. Poder explicar qué fila conserva el LEFT JOIN y qué tabla dispara el trigger.
+- **Martes 22:** apuntar a que los dos prácticos del simulacro 2 estén bien. Poder explicar en menos de tres minutos árbol B/B+, seguridad, ACID, índices y deadlock.
+
+## Material en el repo
+
+- [Resumen actualizado y simulacros resueltos en §21](01-resumen-unificado/Resumen-final-GDD.md#21-anexo-finales-20252026).
+- [Índice de fuentes de la actualización](06-fuentes-actualizacion/README.md), con fotos originales de los finales, extractos del chat, apuntes de cursada y recopilatorios.
+- [Finales 2024 resueltos](03-finales/resueltos/) para practicar variantes de SQL, triggers y concurrencia.

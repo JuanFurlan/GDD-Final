@@ -2,26 +2,27 @@
 
 Material de estudio para el final de Gestión de Datos (UTN-FRBA) · Diciembre 2026
 
-Este documento reúne toda la teoría de la materia, la práctica de SQL, T-SQL y concurrencia, y un banco de preguntas tipo final. Las partes marcadas como *complemento* no estaban en los resúmenes de la cursada y se agregaron porque las toman en el final.
+Este documento reúne la teoría, la práctica de SQL, T-SQL y concurrencia, y un banco de preguntas tipo final. Las partes marcadas como *complemento* se incorporaron por su aparición en finales. La sección 21 reúne los prácticos de 2025–2026 que conviene resolver primero.
 
 ## 0. Cómo es el final y cómo encararlo
 
 | Parte | Qué piden | Puntaje |
 | --- | --- | --- |
-| 1.a y 1.b | Verdadero o Falso **con justificación** | +1 si está bien, **−1 si está mal** |
-| 2.a y 2.b | Teoría a desarrollar, máximo 20 renglones | 2 puntos cada una |
-| 3.a | Escribir una consulta SQL (a veces T-SQL) | 2 puntos |
-| 3.b | Multiple choice con justificación: resultado de una consulta o de transacciones concurrentes | 2 puntos |
+| 1.a y 1.b | Verdadero o Falso. Justificar si lo pide el enunciado | +1 si está bien, **−1 si está mal** |
+| 2.a y 2.b | Teoría a desarrollar. En las mesas revisadas hubo límites de 15, 20 y 30 renglones | 2 puntos cada una |
+| 3.a y 3.b | SQL, objetos de base de datos, resultado de una consulta o concurrencia. Pueden pedir **dos ejercicios de código** | 2 puntos cada uno |
 
 Para aprobar hacen falta **6 puntos y al menos un ejercicio práctico correcto**. En todo ejercicio con código hay que **aclarar el motor** (por ejemplo, "Motor: SQL Server").
 
 **Estrategia**
 
-- **V/F:** un V/F mal contestado resta 1. Si dudás de verdad, conviene dejarlo en blanco. La justificación es lo que suma: nombrá el concepto, la condición que falla y, si podés, un contraejemplo.
-- **Palabras trampa en los V/F:** "siempre", "nunca", "único", "constante", "solo". Casi siempre indican Falso, salvo definiciones exactas ("en un árbol B todas las hojas están en el mismo nivel" es Verdadero).
-- **Teoría (20 renglones):** respondé exactamente lo que se pregunta. Arrancá con la definición en una línea, seguí con las características o la comparación (una tabla chica sirve) y cerrá con un ejemplo o con cuándo conviene.
-- **Consulta SQL:** antes de escribir, identificá el nivel del resultado (una fila por qué), las tablas y cómo se unen, los filtros sobre filas (WHERE) y los filtros sobre grupos (HAVING). Probala mentalmente con una fila.
-- **Multiple choice:** justificá la opción elegida y descartá las otras con una línea cada una. Si ninguna coincide, explicá cuál sería el resultado.
+- **Puntaje objetivo:** dos desarrollos y un práctico correctos suman 6. Dos prácticos y un desarrollo también. Usá los V/F para sumar cuando puedas defender la respuesta.
+- **V/F:** si dudás, conviene dejarlo en blanco. Con palabras como "siempre" o "nunca", buscá un contraejemplo. Cuando te pidan justificar, escribí la regla y el caso que decide la respuesta.
+- **Teoría:** seguí el límite de renglones de la hoja. Arrancá con la definición, respondé cada punto pedido y cerrá con un ejemplo breve.
+- **Consulta SQL:** fijá qué representa cada fila del resultado y qué pasa cuando falta una relación o hay varias coincidencias. Para practicar según el criterio de la cátedra, evitá subconsultas en el FROM. Si el punto dice **sin subconsultas**, evitá también las del SELECT, WHERE y HAVING. Si pide **ANSI SQL**, revisá las funciones y la sintaxis del motor.
+- **Multiple choice:** calculá primero las filas, las columnas y el valor de cada agregado. Si el enunciado admite "ninguna de las anteriores", escribí el resultado que realmente arroja la consulta.
+
+**Si estás justo de tiempo:** resolvé primero los [dos simulacros de 2026](#21-anexo-finales-20252026). Repasá los desarrollos 1, 3, 13, 14 y 17 de la sección 18 y practicá el interbloqueo y el TOP de cada extremo (21.3 y 21.4).
 
 ## 1. Grafos
 
@@ -124,15 +125,15 @@ Un grafo es un árbol si cumple 4 condiciones: **dirigido**, **acíclico**, **ca
 | Tipo | Definición |
 | --- | --- |
 | Binario | Ningún nodo tiene más de 2 hijos |
-| Completo | Todos los nodos que no son hojas tienen el mismo grado; el último nivel puede estar incompleto y se llena de izquierda a derecha |
+| Completo (terminología de la cátedra) | Todos los nodos internos tienen el mismo grado. En un binario completo, cada nodo interno tiene 2 hijos |
 | Lleno | Completo y con todas las hojas en el mismo nivel |
 | Balanceado | Desde la raíz, la rama izquierda y la derecha tienen la misma cantidad de nodos (pueden diferir en 1) |
 | Perfectamente balanceado | Balanceado en **cada** nodo |
 | Algebraico o de expresión | Binario: las hojas son constantes (números) y los nodos internos, operadores. Los paréntesis no aparecen: se deducen de la posición |
 
-**Completo vs lleno** (pregunta de parcial): el lleno es un completo con todas las hojas en el último nivel; un completo puede tener el último nivel a medio llenar.
+**Completo vs lleno** (pregunta de parcial): un completo puede tener hojas a distintas profundidades. En un lleno, todas las hojas están en el último nivel. Ejemplo: una raíz con dos hijos y solo uno de ellos con dos hijos propios es un binario completo de 5 nodos.
 
-**Crecimiento:** exponencial según el grado. Máximo de elementos = **grado^niveles − 1** (binario de 3 niveles: 2³ − 1 = 7). Despejando, niveles ≈ log(elementos): **la búsqueda en un árbol es logarítmica**.
+**Crecimiento:** un binario de h niveles tiene como máximo **2ʰ − 1** nodos. Para grado fijo g > 1, el máximo es **(gʰ − 1) / (g − 1)**. En un ABB balanceado, la búsqueda recorre como máximo un nodo por nivel y es O(log n). Si se degenera en una cadena, puede ser O(n).
 
 ### Implementación en memoria
 
@@ -240,7 +241,7 @@ Compresión **sin pérdida**, muy eficiente con texto. Identifica cada caracter 
 
 **Estructuras (pregunta típica: "detalle las estructuras de Huffman")**
 
-1. **Tabla de Huffman:** tiene **(2 × cantidad de caracteres) − 1** filas (las hojas más los nodos ficticios α). Columnas: **status** (flag: ya está en el árbol), **caracter**, **frecuencia**, **código** (arranca en NULL) y **puntero al árbol**.
+1. **Tabla de Huffman:** tiene **2n − 1** filas, con **n símbolos distintos**: n hojas y n − 1 nodos internos. Columnas: **status** (flag: ya está en el árbol), **caracter**, **frecuencia**, **código** (arranca en NULL) y **puntero al árbol**.
 2. **Árbol de Huffman:** binario, se arma **desde las hojas hacia la raíz**. Todas las hojas son caracteres y todos los caracteres son hojas. Cada nodo tiene **puntero al padre** para poder subir de la hoja a la raíz. Ir a la izquierda = 0; ir a la derecha = 1 (no se guarda, se interpreta).
 3. **Pila:** al subir de una hoja a la raíz se apila 0 o 1 en cada paso; al desapilar (LIFO) se obtiene el código leído desde la raíz.
 
@@ -331,8 +332,8 @@ Un **índice** es una estructura en disco o en memoria, asociada a una tabla o v
 
 - **Costo:** cada INSERT, UPDATE o DELETE obliga a actualizar la tabla **y** sus índices. Deben existir "en su justa medida".
 - **Cuándo prescindir de uno:** cuando no hay búsquedas frecuentes por esa columna, en tablas chicas o en columnas con muy pocos valores distintos.
-- **Dispersión (selectividad):** estadística de cuántos valores distintos tiene un índice (sirve para claves duplicadas). Si hay varios índices posibles, el motor elige **el de mayor dispersión**.
-- Los índices solo sirven para **velocidad de acceso**; la integridad se logra con constraints y triggers. Conviene que toda tabla esté indexada por su PK.
+- **Selectividad:** un filtro selectivo recupera una fracción pequeña de las filas. El optimizador estima costos con estadísticas, cantidad de filas esperadas y columnas necesarias. Puede elegir un scan si espera leer gran parte de la tabla.
+- **Índice único:** además de dar acceso rápido, hace cumplir la unicidad. En SQL Server, la PK se respalda con un índice único.
 
 **Tipos de acceso**
 
@@ -374,7 +375,7 @@ Una **función de hash** transforma una clave en una **posición** de una tabla 
 - **Direccionamiento abierto:** todo queda dentro de la tabla; se busca otra posición por **sondeo lineal** (la siguiente, en forma circular), **sondeo cuadrático** (a distancia i²) o **doble hashing** (una segunda función de hash da el salto). No usa estructuras extra, pero empeora con la tabla muy ocupada.
 - **Cubos (buckets):** cada posición apunta a un cubo con varios elementos; si se llena, se desborda en cubos encadenados (*bucket chaining*) o en un área separada (*separate overflow*).
 
-**Hashing en índices:** `WHERE id = 40` se resuelve con una aplicación de la función más la lista: muy rápido. `WHERE id BETWEEN 40 AND 41` obliga a buscar clave por clave: **es peor que un full scan**. Por eso **hashing no sirve para rangos**. También rinde menos con muchas claves duplicadas.
+**Hashing en índices:** `WHERE id = 40` se resuelve calculando el hash y revisando las coincidencias de esa posición. Para `WHERE id BETWEEN 40 AND 4000`, las claves vecinas pueden caer en posiciones alejadas. Un índice hash no permite recorrer el rango en orden. Con muchas claves duplicadas o colisiones, aumenta el trabajo de cada búsqueda.
 
 ### Árbol B y B+
 
@@ -391,7 +392,7 @@ Una **función de hash** transforma una clave en una **posición** de una tabla 
 - **Inserción:** se busca desde la raíz y se inserta en la hoja donde terminó la búsqueda.
 - **Split:** si la hoja está llena, se divide en dos (la mitad menor y la mitad mayor) y se actualiza el padre; si el padre también se llena, se divide él (y puede crecer una nueva raíz).
 - **Eliminación:** se busca la clave y se borra de su hoja (si no está, no existe).
-- **Fusión:** si un nodo queda vacío, se elimina, lo que puede provocar bajas en sus antecesores.
+- **Fusión:** al borrar, un nodo puede quedar por debajo de la ocupación mínima. Si un hermano puede ceder una clave, se redistribuye. Si no puede, se fusionan los nodos y se actualiza el padre. El ajuste puede propagarse y reducir la altura si la raíz se queda con un único hijo.
 
 **Ejemplo (grado 3, el padre guarda la clave mayor de cada hijo):** se insertan 22, 3, 5, 11, 23, 54, 10, 14.
 
@@ -402,7 +403,7 @@ Una **función de hash** transforma una clave en una **posición** de una tabla 
 5. 10 → \[10, 11, 22\].
 6. 14 → split en \[10, 11\] y \[14, 22\]; la raíz tendría 4 hijos, así que también se divide: \[5, 11\] y \[22, 54\], con nueva raíz \[11, 54\].
 
-**Árbol B+:** árbol B con **punteros entre hermanos** en las **hojas** (solo ahí) y con **toda la información en las hojas**. Resuelve las **búsquedas por rango**: llega a la primera clave y recorre las hojas hacia el costado. Además puede **ahorrarle al motor el ORDER BY**, porque devuelve las claves ya ordenadas. Admite claves duplicadas.
+**Árbol B+:** los nodos internos guían la búsqueda y las **hojas enlazadas** contienen las entradas que llevan a los registros. Para un **rango**, se baja hasta la primera clave y se recorren las hojas en orden. El índice puede evitar un ordenamiento adicional si su orden coincide con el `ORDER BY`. En la definición clásica de **árbol B**, una clave con su referencia también puede encontrarse en un nodo interno. El ejemplo anterior usa el esquema de la cursada, con referencias a los registros en las hojas. Si te preguntan cuántos niveles se leen, identificá qué esquema usa el enunciado.
 
 ### Hashing vs árbol B (pregunta de final)
 
@@ -410,7 +411,7 @@ Una **función de hash** transforma una clave en una **posición** de una tabla 
 | --- | --- | --- |
 | Tipo de acceso | Directo: aplicar la función y leer | Recorrido desde la raíz: O(log n) lecturas |
 | Búsqueda por valor puntual (=) | **El más rápido** (1 lectura si no hay colisiones) | Bueno (pocas lecturas por el grado alto) |
-| Búsqueda por rango, BETWEEN, ORDER BY | **No sirve** (peor que full scan) | **Ideal** (B+: hojas enlazadas y ordenadas) |
+| Búsqueda por rango, BETWEEN, ORDER BY | Las posiciones hash carecen de orden por clave | B+: hojas enlazadas y ordenadas |
 | Claves duplicadas | Pensado para claves únicas; rinde mal con duplicadas | Las admite |
 | Mantenimiento | Colisiones, re-hash, bajas lógicas (estático); tamaño de tabla a definir | Split y fusión automáticos; siempre balanceado |
 | Orden de los datos | Los dispersa: no hay orden | Mantiene las claves ordenadas |
@@ -470,10 +471,14 @@ Son las reglas básicas que debe cumplir un motor. Un DBMS que soporta ACID se c
 8. **Optimización del acceso:** el motor elige el **plan de ejecución** más performante (por ejemplo, qué índice usar).
 9. **Concurrencia, logs, auditoría y control de recursos:** se registra en logs todo lo que pasa en la BD.
 
+### Modelo relacional y checksum
+
+- **Modelo relacional:** reúne **estructura**, **manipulación** e **integridad**. Los datos se representan mediante relaciones (tablas) de tuplas (filas) y atributos (columnas con dominio). Las operaciones como selección, proyección y JOIN actúan sobre relaciones y producen relaciones. Las restricciones mantienen la integridad de entidad, referencial y de dominio.
+- **Checksum:** valor calculado a partir de los datos antes de almacenarlos o transmitirlos. Al leerlos o recibirlos se recalcula con el mismo algoritmo y se compara con el valor original. Una diferencia indica una alteración. Dos contenidos distintos pueden producir el mismo valor, así que sirve para **detectar errores** con las limitaciones del algoritmo.
+
 ### Afirmaciones sueltas de parcial
 
 - La PK y la FK son restricciones del modelo lógico.
-- El **checksum** es una técnica para verificar la integridad de los datos.
 - A veces se **desnormalizan** tablas para mejorar la performance.
 - Un motor relacional usa el **álgebra relacional** para resolver las consultas.
 - Para hacer **UNION**, las consultas deben tener la misma cantidad de columnas, en el mismo orden y con tipos compatibles.
@@ -548,14 +553,14 @@ Dos (o más) transacciones **se esperan mutuamente**: A tiene un recurso que B n
 | **Tabla temporal** | Datos de existencia temporal. `#tabla` es **local** (solo la sesión actual); `##tabla` es **global** (visible para todas las sesiones mientras exista la que la creó) | No se registra en el diccionario de datos; no se puede alterar, pero sí borrar y crearle índices temporales. Uso: guardar resultados intermedios de consultas muy grandes o datos que un ciclo debe leer |
 | **Vista** | Tabla **virtual** definida por un SELECT sobre tablas o vistas (incluso de otra BD) | **No ocupa espacio ni guarda datos**; es **dinámica** (la misma vista da resultados distintos en momentos distintos). Usos: ocultar complejidad, **seguridad** (el usuario ve la vista sin tener permiso sobre las tablas; ocultar columnas o filas) y **compatibilidad** (emular una tabla vieja cuyo esquema cambió). Con `WITH CHECK OPTION` impide insertar o modificar filas que no cumplan su WHERE. El apunte afirma que no se le pueden crear índices (SQL Server sí admite vistas indexadas, que en la práctica son materializadas) |
 | **Snapshot o vista materializada** | Guarda el SELECT **y su resultado** (la "foto"); se actualiza con un **refresh** periódico | A diferencia de la vista, muestra los datos de la última foto, no los actuales. Ejemplo: publicaciones de Mercado Libre |
-| **Índice** | Estructura (árbol B+) que acelera las búsquedas | Solo sirve para **velocidad**, no para integridad. **Clustered:** ordena físicamente la tabla, uno solo por tabla (por defecto lo crea la PK). **Non-clustered:** estructura aparte que apunta a las filas; puede haber varios |
+| **Índice** | Estructura que acelera las búsquedas. Si es único, exige unicidad | **Clustered:** sus hojas contienen las filas de la tabla, como máximo uno por tabla. **Non-clustered:** estructura aparte que lleva a las filas; puede haber varios |
 | **IOT** (Index Organized Table) | **Tabla e índice a la vez**: árbol B cuyas hojas guardan el **registro completo** en vez de un puntero | Se accede en orden secuencial o por el índice |
 | **Secuencia / IDENTITY** | **Autonumeración** | Respuesta a "mencione un modo de autonumerar una tabla": columna `IDENTITY(1,1)` o un objeto `SEQUENCE` con `NEXT VALUE FOR` |
 | **Sinónimo** | Alias permanente de un objeto |  |
 | **DBLink** | Conexión de una BD a otra | **Unidireccional**: para ambos sentidos hacen falta dos |
 | **DTS** (Data Transformation Services) | Proceso que genera o lee archivos para cargar o exportar datos | Antecesor de las herramientas ETL |
 | **Package** | Paquete que agrupa objetos (por ejemplo, todos los SP de clientes) | Concepto de Oracle |
-| **Constraint** | Restricción que **solo sirve para dar integridad**: PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT, NOT NULL | **Más eficiente que un trigger** para validar un dominio. Un CHECK **siempre** puede reemplazarse por un trigger. Un CHECK puede validar que una fecha esté en un rango |
+| **Constraint** | Restricción declarativa de integridad: PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, DEFAULT, NOT NULL | Un CHECK puede comparar **dos columnas de la misma fila**, por ejemplo `fechaResolucion >= fechaInicio`. Para exigir que ambas existan, agregá NOT NULL según la regla de negocio |
 | **Función** | Del motor (agregadas: SUM, COUNT; escalares: YEAR, ISNULL) o **de usuario**: **escalar** (devuelve un valor) o **de tabla** (devuelve una tabla) | Se puede usar dentro de un SELECT; **no puede modificar datos** (ni INSERT, UPDATE o DELETE sobre tablas, ni transacciones) |
 | **Stored procedure** | Código guardado en el motor que se ejecuta con `EXEC`; recibe parámetros de entrada y salida (`OUTPUT`) | **No se puede ejecutar dentro de un SELECT**. Puede modificar datos y manejar transacciones |
 | **Trigger** | Código que se dispara **solo** ante un evento (INSERT, UPDATE, DELETE) sobre una tabla | Ver abajo |
@@ -580,6 +585,8 @@ Dos (o más) transacciones **se esperan mutuamente**: A tiene un recurso que B n
 - Para **autonumerar**: IDENTITY o SEQUENCE.
 - Para **resultados intermedios** en un proceso largo: **tabla temporal**.
 - Para **integridad entre dos bases**: **trigger**.
+
+**Dos objetos para brindar seguridad:** una **vista** expone solo las filas y columnas autorizadas. Ejemplo: dar permiso SELECT a una vista de empleados que omite los sueldos. Un **stored procedure** expone una operación controlada con parámetros. Ejemplo: otorgar EXECUTE al procedimiento que registra un pago, con validación del importe, y reservar los permisos directos de escritura sobre la tabla al rol administrador (ver Desarrollo 13).
 
 ## 10. Business Intelligence, OLAP y Data Warehouse
 
@@ -646,6 +653,10 @@ Dos (o más) transacciones **se esperan mutuamente**: A tiene un recurso que B n
 - **Constelación de estrellas:** varias tablas de hechos que comparten dimensiones (el apunte de la cátedra lo define con dudas como un DW cuyas dimensiones tienen una sola tabla).
 - **ETL (Extract, Transform, Load):** proceso que extrae de las fuentes, transforma (filtra, ajusta, integra) y carga el DW.
 
+### Data Mining
+
+**Data Mining** aplica algoritmos a grandes conjuntos de datos, por ejemplo los de un Data Warehouse, para descubrir patrones y apoyar decisiones. Se preparan los datos, se eligen las variables y el método, y se validan los resultados. Puede ser **descriptivo** (encontrar grupos de clientes con hábitos parecidos) o **predictivo** (estimar quién probablemente deje un servicio). Ejemplo de aplicación comercial: detectar productos que suelen comprarse juntos y usar ese patrón para definir promociones.
+
 ## 11. Modelo de la cátedra (guía y parciales)
 
 Los ejercicios de la guía y de los parciales usan siempre este modelo (columnas principales; PK en negrita).
@@ -703,13 +714,13 @@ FROM Empleado e JOIN Empleado j ON e.empl_jefe = j.empl_codigo
 
 - Con GROUP BY, **toda columna del SELECT que no esté agregada debe estar en el GROUP BY**.
 - **Las funciones de agregación ignoran los NULL** (salvo COUNT(\*)). COUNT(columna) cuenta los no nulos; COUNT(DISTINCT columna), los distintos no nulos. AVG divide solo por los no nulos. SUM o MAX de un conjunto vacío devuelven **NULL**; COUNT devuelve **0**.
-- **INNER JOIN** deja solo las filas que tienen pareja. **LEFT JOIN** conserva todas las de la izquierda y completa con NULL. Un filtro sobre la tabla derecha **en el WHERE convierte el LEFT en INNER**: ponelo en el ON.
-- **Un JOIN 1 a N multiplica filas:** si un cliente tiene 3 facturas con 4 ítems cada una, aparece 12 veces y SUM(fact\_total) suma 4 veces cada total. Soluciones: sumar al nivel correcto (SUM de ítems), usar COUNT(DISTINCT) o una subconsulta.
-- `NULL = NULL` no es verdadero: se usa `IS NULL`. Cualquier comparación con NULL da desconocido y la fila se descarta. `NOT IN` con una subconsulta que devuelve algún NULL **no devuelve nada**: conviene `NOT EXISTS`.
+- **INNER JOIN** deja solo las filas con pareja. **LEFT JOIN** conserva todas las de la izquierda y completa con NULL. Un filtro como `WHERE derecha.fecha >= ...` descarta las filas sin pareja. Si querés preservar esas filas y filtrar solo las coincidencias, poné esa condición en el ON.
+- **Un JOIN 1 a N multiplica filas:** si cada factura tiene 4 ítems, SUM(fact\_total) suma cada total 4 veces. Con **dos relaciones 1 a N independientes** desde la misma fila, se multiplican sus cardinalidades (3 materiales × 4 productos = 12 filas). Para contar entidades distintas, usá su clave con COUNT(DISTINCT) cuando corresponda. Para sumar, calculá al nivel correcto (ver 21.3).
+- `NULL = NULL` da desconocido. Para buscar nulos, usá `IS NULL`. Si la subconsulta de `NOT IN` devuelve un NULL, las filas sin coincidencia dan desconocido y se descartan. Para expresar que no hay pareja, usá `NOT EXISTS`.
 - GROUP BY agrupa **todos los NULL en un mismo grupo**.
 - **TOP sin ORDER BY** devuelve N filas cualesquiera. `TOP 1 ... ORDER BY x DESC` con empate devuelve una sola fila arbitraria: agregá un desempate (`, codigo ASC`) o usar `TOP 1 WITH TIES`.
-- **UNION** elimina duplicados (y ordena para hacerlo); **UNION ALL** no. Ambas exigen igual cantidad de columnas y tipos compatibles; el ORDER BY va una sola vez, al final, y toma los nombres de la primera consulta.
-- Una subconsulta escalar (en el SELECT o comparada con `=`, `>`) debe devolver **una sola fila**; si devuelve varias, da error.
+- **UNION** elimina duplicados. **UNION ALL** conserva todas las filas. Ambas exigen igual cantidad de columnas y tipos compatibles. El ORDER BY del resultado combinado va al final y usa los nombres de la primera consulta.
+- Una subconsulta escalar (en el SELECT o comparada con `=`, `>`) devuelve **un valor**. Con cero filas, el valor es NULL. Con más de una fila, se produce un error.
 - División entera: `5 / 2 = 2` en SQL Server si ambos son enteros. Para porcentajes, multiplicá por `1.0` o usá CAST a DECIMAL.
 
 ### Recetario de patrones (con su ejercicio de la guía)
@@ -728,7 +739,7 @@ FROM Empleado e JOIN Empleado j ON e.empl_jefe = j.empl_codigo
 | "Mostrar la **leyenda** X si…" | `CASE WHEN condición THEN 'X' ELSE 'Y' END` |
 | "Productos **compuestos** o no" | `IN` o `NOT IN (SELECT comp_producto FROM Composicion)`; contar compuestos con `COUNT(DISTINCT CASE WHEN … THEN prod_codigo END)` |
 | "Porcentaje del total" | `SUM(x) * 100.0 / (SELECT SUM(x) FROM … mismo período)` |
-| "Sin subselects en el FROM" (restricción típica de parcial) | Subconsultas en SELECT, WHERE o HAVING, nunca tablas derivadas |
+| "Sin subselects en el FROM" | JOIN, agregación en la consulta principal o subconsulta en SELECT, WHERE o HAVING. Si la consigna prohíbe todas las subconsultas, usá JOIN y agregación |
 
 **Filtrar artículos o filtrar grupos:** si la consigna dice "solo tener en cuenta los **artículos** que…", el filtro va en el **WHERE** (antes de agrupar). Si dice "solo mostrar los **rubros** que…", va en el **HAVING** (guía 6).
 
@@ -744,12 +755,12 @@ Modelo: Pais(IDPAIS, DETALLE), Provincia(IDPCIA, IDPAIS, HABITANTES), Ciudad(IDC
 -- Motor: SQL Server
 SELECT IDPAIS, DETALLE
 FROM Pais
-WHERE IDPAIS IN (SELECT TOP 5 IDPAIS FROM Pais ORDER BY DETALLE ASC)
-   OR IDPAIS IN (SELECT TOP 5 IDPAIS FROM Pais ORDER BY DETALLE DESC)
-ORDER BY DETALLE;
+WHERE IDPAIS IN (SELECT TOP (5) IDPAIS FROM Pais ORDER BY DETALLE, IDPAIS)
+   OR IDPAIS IN (SELECT TOP (5) IDPAIS FROM Pais ORDER BY DETALLE DESC, IDPAIS DESC)
+ORDER BY DETALLE, IDPAIS;
 ```
 
-Alternativa con UNION: cada TOP necesita su propio ORDER BY, así que va dentro de una tabla derivada: `SELECT * FROM (SELECT TOP 5 IDPAIS, DETALLE FROM Pais ORDER BY DETALLE) a UNION ALL SELECT * FROM (SELECT TOP 5 IDPAIS, DETALLE FROM Pais ORDER BY DETALLE DESC) b`. **Trampa:** un `ORDER BY` suelto antes del UNION da error. Si la consigna prohíbe subselects en el FROM, usá la versión con IN.
+**Trampa:** cada TOP necesita su propio orden para elegir las filas. El ORDER BY del SELECT principal solo ordena la salida. Los dos IN cumplen la restricción de la cátedra y el segundo criterio (IDPAIS) resuelve empates de nombre. La variante con claves positivas aparece en 21.4.
 
 ### 13.2 Guía 2: artículos vendidos en 2012, ordenados por cantidad vendida
 
@@ -1463,7 +1474,7 @@ Salen de los dos finales, de las preguntas de parcial de los resúmenes y de las
 | 11 | Si se usa Pfaltz para implementar un árbol, el puntero link (siguiente entrante) es siempre nulo. | **V.** Cada nodo de un árbol tiene un solo arco entrante |
 | 12 | La representación dinámica de un grafo siempre ocupa menos espacio que la estática. | **F.** Depende de la densidad: en grafos densos, los punteros ocupan más que la matriz |
 | 13 | La búsqueda en anchura siempre encuentra el camino de menor distancia. | **F.** Encuentra el de menos aristas; con distancias (pesos) eso no está garantizado. La búsqueda en profundidad tampoco lo garantiza |
-| 14 | La longitud del código de Huffman no puede superar los 8 dígitos. | **F.** Con Unicode (hasta 4 bytes por caracter) puede superarlos |
+| 14 | La longitud del código de Huffman no puede superar los 8 bits. | **F.** La longitud del código es la profundidad de su hoja y depende de las frecuencias. Una hoja puede estar a más de 8 niveles de la raíz |
 | 15 | Huffman es un algoritmo de compresión con pérdida. | **F.** Es sin pérdida: se reconstruye el archivo original exacto |
 | 16 | En el archivo comprimido con Huffman se guardan los códigos y el árbol. | **F.** Se guardan la cantidad de caracteres y la tabla caracter-frecuencia; el árbol se reconstruye |
 | 17 | La tabla de Huffman tiene 2n − 1 filas (n = caracteres distintos). | **V.** n hojas más n − 1 nodos internos |
@@ -1506,7 +1517,7 @@ Salen de los dos finales, de las preguntas de parcial de los resúmenes y de las
 
 ## 18. Preguntas a desarrollar: respuestas modelo
 
-Cada respuesta entra en menos de 20 renglones. Están escritas como se entregarían en el examen.
+Las respuestas sirven como modelo para desarrollar el tema dentro del límite que indique el examen. Los desarrollos 13 a 18 cubren preguntas de las mesas de 2025–2026.
 
 **1. Compare hashing y árbol B como métodos de acceso a datos.** *(final julio 2022)* Ambos son estructuras independientes de la tabla que guardan claves y punteros a los registros. Hashing aplica una función a la clave y obtiene directamente la posición: es acceso directo y, sin colisiones, resuelve una búsqueda por igualdad con una sola lectura. Sus problemas son las colisiones (que obligan a re-hash, listas o cubos), el tamaño de la tabla, que hay que dimensionar (un primo mayor a la cantidad de claves), las bajas lógicas en el hashing estático y que no conserva orden: no sirve para rangos ni para ORDER BY y rinde mal con claves duplicadas. El árbol B es un árbol m-ario balanceado (todas las hojas en el mismo nivel) que minimiza las E/S a disco: búsqueda, alta y baja son O(log n), con pocas lecturas por su grado alto. Se reorganiza solo (split y fusión), admite claves duplicadas y mantiene las claves ordenadas; su variante B+ enlaza las hojas y resuelve rangos y ORDER BY. Conclusión: hashing es mejor para accesos puntuales por clave única; el árbol B o B+ es el más general y el que usan los motores por defecto.
 
@@ -1519,7 +1530,7 @@ Son las reglas que debe cumplir un motor para ser transaccional. Atomicidad: una
 
 **5. Representación computacional de grafos: estática vs dinámica.** La estática reserva un espacio fijo con todas las relaciones posibles: matriz de adyacencia (nodo origen × destino, con la cantidad de aristas) o de incidencia (nodo × arista). Es más rápida (acceso directo) pero desperdicia espacio en grafos dispersos y no guarda atributos de las relaciones; conviene en grafos pequeños o densos. La dinámica usa punteros y crece con el grafo: lista de adyacencia (cada vértice con su sublista de arcos salientes), dinámica de grado fijo (n punteros por nodo, sin atributos de arista) o Pfaltz (arcos salientes y entrantes en el mismo nodo arco, sin duplicarlos). Es más lenta pero conviene en grafos grandes, dispersos o que cambian mucho.
 
-**6. Detalle las estructuras del algoritmo de Huffman.** Tabla de Huffman, con 2n − 1 filas y las columnas status, caracter, frecuencia, código y puntero al árbol. Árbol binario construido de las hojas a la raíz, uniendo los dos nodos de menor frecuencia en un nodo ficticio cuya frecuencia es la suma; todas las hojas son caracteres; cada nodo apunta a su padre; izquierda = 0 y derecha = 1. Pila: al subir de una hoja a la raíz se apilan los 0 y 1 y, al desapilar, se obtiene el código. El archivo comprimido lleva una cabecera con la cantidad de caracteres y la tabla caracter-frecuencia, y el cuerpo codificado.
+**6. Detalle las estructuras del algoritmo de Huffman.** Tabla de Huffman, con 2n − 1 filas para n símbolos distintos y las columnas status, caracter, frecuencia, código y puntero al árbol. Árbol binario construido de las hojas a la raíz, uniendo los dos nodos de menor frecuencia en un nodo ficticio cuya frecuencia es la suma. Cada hoja representa un símbolo. Cada nodo apunta a su padre. Izquierda = 0 y derecha = 1. Pila: al subir de una hoja a la raíz se apilan los bits y, al desapilar, se obtiene el código. El archivo comprimido lleva una cabecera con la cantidad de caracteres y la tabla caracter-frecuencia, y el cuerpo codificado.
 
 **7. Explique estabilidad e in situ en los métodos de ordenamiento.** Un método es estable si mantiene el orden relativo original de los registros con igual clave; permite ordenar por claves múltiples (primero por nombre y después, estable, por apellido). Son estables burbuja, inserción y merge; no lo son quick, heap y shell. Un método es in situ si ordena sobre la misma estructura, con memoria extra pequeña y constante (la salida pisa la entrada); lo son burbuja, selección, inserción, shell, quick (solo una pila auxiliar) y heap; merge no, porque necesita memoria proporcional a n.
 
@@ -1534,25 +1545,34 @@ Son las reglas que debe cumplir un motor para ser transaccional. Atomicidad: una
 **12. Arquitectura ANSI/SPARC.**\
 Separa la base en tres niveles. El externo contiene las múltiples vistas de los usuarios, adaptadas a cada necesidad. El conceptual tiene la estructura lógica global (entidades, relaciones, tipos, restricciones e integridad), es único y se define en DDL. El interno describe el almacenamiento y el acceso físico. Objetivos: vistas independientes y personalizadas, ocultar los detalles físicos y permitir que el DBA cambie estructuras sin afectar a los usuarios. De ahí salen la independencia lógica (cambiar el nivel conceptual sin tocar las vistas) y la física (cambiar el almacenamiento sin tocar el nivel conceptual).
 
+**13. Mencione dos objetos de base de datos que pueden brindar seguridad y explique cómo los usaría.** *(02/12/2025, 28/07/2026 y mesa compartida el 03/12/2026)* Una **vista** permite exponer un subconjunto de filas y columnas. Por ejemplo, se otorga SELECT sobre una vista con nombre y sector de los empleados que omite su sueldo. Los permisos directos sobre la tabla quedan reservados a los roles autorizados. Un **stored procedure** permite habilitar una operación concreta con EXECUTE y aplicar sus validaciones en la base. Por ejemplo, el rol de caja ejecuta el procedimiento de registro de pagos, que controla el importe y deja un registro de auditoría. El rol trabaja a través del procedimiento y los permisos directos sobre las tablas se administran por separado.
+
+**14. Explique el árbol B como acceso a datos, con split y fusión.** *(15/07/2025, 24/02/2026 y mesa compartida el 03/12/2026)* El árbol B es un índice de múltiples ramas con hojas al mismo nivel. Cada nodo agrupa claves ordenadas en una página. La búsqueda compara en esa página y elige el hijo que cubre el intervalo de la clave. El alto grado reduce la altura y, por lo tanto, las lecturas de disco. Una inserción que desborda un nodo provoca un **split**: se divide el contenido y se actualiza el padre. Al borrar, si falta ocupación se puede redistribuir con un hermano o **fusionar** los nodos si el hermano no puede ceder una clave. Ambos ajustes pueden propagarse hacia la raíz. En B+, las hojas enlazadas permiten recorrer rangos en orden.
+
+**15. Explique la funcionalidad de checksum.** *(09/12/2025)* Se calcula un valor de control a partir de los datos y se lo almacena o transmite junto a ellos. Al recuperarlos se vuelve a calcular con el mismo algoritmo. Si los valores difieren, se detectó una alteración. Por ejemplo, una página de disco puede llevar un valor de control para detectar corrupción al leerla. Los valores coincidentes ofrecen una verificación con las limitaciones del algoritmo, ya que puede haber colisiones.
+
+**16. Explique Data Mining en cuanto a ejecución, aplicación, tipo y funcionalidad.** *(02/12/2025)* Es el uso de técnicas algorítmicas para descubrir patrones útiles en grandes volúmenes de datos. Se seleccionan y limpian los datos, se aplica un método y se evalúa el resultado. Puede ser descriptivo (por ejemplo, segmentar clientes) o predictivo (estimar demanda). En comercio, permite descubrir productos que se compran juntos y decidir cómo armar promociones. El Data Warehouse puede aportar los datos históricos integrados sobre los que se ejecuta el análisis.
+
+**17. ¿Cuándo conviene crear un índice y para qué sirve el plan de ejecución?** *(24/02/2026 y 03/03/2026)* Conviene cuando una consulta frecuente filtra por una clave selectiva, une tablas por esa columna o aprovecha su orden. Ejemplo: un índice por código de cliente ayuda a buscar unas pocas facturas en una tabla grande. En una tabla pequeña o con muchas escrituras, el costo de mantener el índice puede superar su beneficio. El plan muestra cómo ejecuta el motor la consulta, por ejemplo si hace un seek o scan, cómo une las tablas y dónde ordena. Sirve para evaluar si el índice o una reescritura realmente mejora el acceso.
+
+**18. ¿Qué hace que una base de datos sea relacional?** *(03/03/2026)* La estructura lógica se basa en relaciones: cada tabla representa una relación, sus filas son tuplas y sus columnas son atributos con dominios definidos. Las operaciones relacionales, como selección, proyección y unión mediante JOIN, producen relaciones que pueden combinarse en otras consultas. Las claves y las restricciones preservan la identificación de cada fila, la consistencia de las referencias y los dominios de los atributos.
+
 ## 19. Machete de una página
 
 | Tema | Lo que hay que saber sí o sí |
 | --- | --- |
-| Árbol | Dirigido + acíclico + camino único + #V = #A + 1; con raíz única es computacional. Máx. elementos = grado^niveles − 1 |
+| Árbol | Dirigido + acíclico + camino único + #V = #A + 1. Binario de h niveles: máximo 2ʰ − 1 nodos |
 | Barridos | Pre RID (todos) · In IRD (solo binarios; en un ABB da los datos ordenados) · Post IDR · Niveles (no recursivo) |
-| Balanceo | Balanceado: nodos, solo en la raíz · Perfectamente balanceado: nodos, en cada nodo · AVL: niveles, en cada nodo (diferencia de 1 como máximo) |
-| Baja en ABB | Hoja: puntero a NULL · Un hijo: el padre apunta al hijo · Dos hijos: el menor de la rama derecha pisa al nodo |
 | Grafos | Estática (matrices): rápida; pequeños o densos · Dinámica (lista, grado fijo, Pfaltz): grandes, dispersos o cambiantes · Profundidad: un camino cualquiera · Anchura: el de menos aristas · Floyd: todos contra todos |
-| Huffman | Sin pérdida · Tabla de 2n − 1 filas (status, char, frec, código, puntero) + árbol (puntero al padre; izq 0, der 1) + pila · Cabecera: #chars + tabla char-frec |
+| Huffman | Sin pérdida · 2n − 1 nodos para n símbolos distintos · Tabla, árbol y pila · Cabecera: cantidad de caracteres y tabla de frecuencias |
 | Hashing | Funciones: dobles (XOR), cuadrado medio, módulo · Tabla de tamaño primo · Estático: re-hash = mod(pos + primo grande), bajas lógicas · Dinámico (chaining): listas, bajas físicas · Sin rangos |
 | Árbol B / B+ | m-ario, hojas al mismo nivel, O(log n), min E/S, split y fusión · B+: hojas enlazadas: rangos y ORDER BY |
 | ACID | Atomicidad (todo o nada) · Consistencia (estado válido a válido) · Aislamiento (niveles) · Durabilidad (persistencia, backup) |
 | ANSI/SPARC | Externo (vistas) · Conceptual (DDL, uno solo) · Interno (físico) · Independencia lógica y física |
 | Integridad | Entidad: PK · Referencial: FK · Semántica: CHECK, DEFAULT, UNIQUE, NOT NULL · Orden: constraints, triggers o SP, vistas WITH CHECK OPTION |
-| Backup | Full (frío o caliente) · Acumulativo: desde el último full · Incremental: desde el anterior |
-| Objetos | Vista: virtual, dinámica, seguridad · Snapshot: guarda datos, refresh · IOT: tabla + índice · DBLink: unidireccional · #temporal: solo la sesión · SP: no va en un SELECT · Función: no modifica datos |
+| Objetos | Seguridad: vista con SELECT limitado y SP con EXECUTE para una operación controlada · Snapshot: guarda resultados y se refresca · Función: utilizable en SELECT |
 | Trigger | AFTER o INSTEAD OF (no hay BEFORE) · inserted y deleted · Uno por sentencia (aun con 0 filas) · Misma transacción que el evento |
-| OLAP | 1 %, desnormalizado, dimensiones, no volátil, pocos usuarios de alto rango · OLTP: 99 %, normalizado, transaccional |
+| OLAP | Análisis por dimensiones, datos históricos, desnormalización · OLTP: operaciones cotidianas, datos normalizados y transacciones |
 | DW | Orientado a sujetos, integrado, temático, variante en el tiempo, simple, no volátil · Hechos (métricas, PK = FK de dimensiones) · Estrella vs copo de nieve |
 
 | Nivel de aislamiento | Sucia | No repetible | Fantasma | Bloqueo de lectura |
@@ -1572,7 +1592,9 @@ Separa la base en tres niveles. El externo contiene las múltiples vistas de los
 | Quick | n log n | n log n | n² | No | Sí |
 | Heap | n log n | n log n | n log n | No | Sí |
 
-**SQL en pocas líneas:** WHERE filtra filas y HAVING filtra grupos · Un filtro sobre la tabla derecha de un LEFT va en el ON · COUNT(columna) ignora NULL; SUM o MAX vacíos dan NULL: usar ISNULL · Un JOIN 1 a N multiplica las sumas · "El que más": TOP 1 … ORDER BY SUM DESC en una subconsulta; "en todos": COUNT(DISTINCT) = (SELECT COUNT(\*)) · Aclarar el motor.
+**SQL en pocas líneas:** WHERE filtra filas y HAVING filtra grupos. Para conservar todas las filas de un LEFT JOIN, aplicá los filtros de coincidencia en el ON. MAX sin valores devuelve NULL, que podés sustituir con COALESCE. Dos relaciones 1 a N pueden multiplicar ambos COUNT. Para TOP en los dos extremos, ordená por separado en dos IN.
+
+**Prácticos recientes:** último acceso con LEFT JOIN y MAX · Borrado padre/hijos con INSTEAD OF DELETE en el padre · Restricción por grupo con AFTER, inserted y deleted · Dos SELECT con S retenido y dos UPDATE en espera → deadlock.
 
 ## 20. Anexo: temas frecuentes de los finales 2023–2024
 
@@ -1612,10 +1634,10 @@ GROUP BY pa.id, pa.nombre, pa.apellido;
 ### 20.3 Multiple choice de 2024 sobre cantidad de filas
 
 - **Numeros, con N filas distintas (05/03/2024):** `SELECT 1 FROM Numeros t1, Numeros t2 WHERE t1.numero < t2.numero GROUP BY t1.numero, t2.numero` devuelve una fila por par, es decir N(N − 1)/2 = **Σ i de 1 a N − 1** filas. `SELECT MIN(t1.numero), MAX(t2.numero) … WHERE t1.numero > t2.numero` devuelve el **segundo más chico** y el **segundo más grande**.
-- **Alojamientos y Feriados, con N feriados de 2012 (20/02/2024):**
+- **Alojamientos y Feriados, con N feriados de 2012 (20/02/2024, práctico repetido en julio de 2026):**
   - `Alojamientos RIGHT JOIN Feriados ON FechaCheckOut = Fecha AND anio = 2012 GROUP BY FechaCheckOut`: conserva todos los feriados (aunque sean de otros años, porque el filtro de año está en el ON). Da un grupo por cada fecha de feriado de 2012 con alojamientos, más un grupo NULL para los que no tienen pareja. Resultado: **como máximo N + 1 filas**.
   - La versión `Alojamientos LEFT JOIN Feriados … GROUP BY Fecha` da un grupo por cada feriado de 2012 con check-out ese día, más el grupo NULL de los alojamientos que no coinciden. Resultado: también **como máximo N + 1**.
-  - **Regla:** COUNT(\*) con GROUP BY por una columna de la tabla "opcional" siempre puede sumar un grupo NULL.
+  - **Cómo distinguir «N filas» de «como máximo N + 1»:** si los N feriados de 2012 tienen check-out y existe otro feriado de 2013, el RIGHT JOIN deja N grupos de fechas (si son distintas) y un grupo NULL por el feriado de 2013. Si falta una coincidencia de 2012, puede haber menos grupos. El grupo NULL aparece cuando alguna fila conservada queda sin pareja. [Foto del enunciado de 2024](../03-finales/recopilatorio/2024/20-02-24.jpg)
 
 ### 20.4 Triggers que se piden en la práctica
 
@@ -1626,7 +1648,7 @@ GROUP BY pa.id, pa.nombre, pa.apellido;
 | 10/12/2024 | No puede haber ciclos padre-hijo | `AFTER INSERT, UPDATE` en Persona y una función que sube por `su_padre_es` desde el padre nuevo. Si llega a la persona, hay ciclo: ROLLBACK |
 | 23/07/2024 | Bloquear al usuario tras 3 logins fallidos en el día | Trigger en Login que cuenta los fallidos del día del usuario y actualiza su estado. Hay que considerar accesos concurrentes |
 
-El código completo está en `03-finales/resueltos`. **Esquema mental:** "la restricción tiene que valer para cualquier aplicación o para un DELETE común" significa que hay que usar un trigger; "sin alterar la estructura" significa que no se puede usar un constraint nuevo; y siempre hay que pensar el trigger para **varias filas** (JOIN con inserted o deleted).
+El código completo está en `03-finales/resueltos`. **Esquema mental:** elegí una restricción declarativa si alcanza para la regla y la consigna lo permite. Si piden interceptar un DELETE común y borrar primero sus dependencias con un trigger, usá INSTEAD OF en la tabla padre. Diseñá el trigger para **varias filas** (JOIN con inserted o deleted).
 
 ### 20.5 Concurrencia con INSERT y PK duplicada (30/07/2024)
 
@@ -1651,9 +1673,182 @@ A inserta el país 1000 sin confirmar. B, en READ UNCOMMITTED, intenta insertar 
 | El tiempo de ejecución de cualquier algoritmo de clasificación es directamente proporcional a la cantidad de elementos (20/02/2024) | **F.** La mayoría son O(n log n) u O(n²), no lineales; y además depende de cómo vienen ordenados los datos |
 | En una tabla no se puede definir más de un trigger por evento (20/02/2024) | **F.** Puede haber varios AFTER por evento. Solo hay un **INSTEAD OF** por evento (22/12/2022) |
 | Las funciones de usuario no permiten INSERT, DELETE ni UPDATE en su cuerpo (23/07/2024) | **V.** No pueden modificar tablas de la base, salvo variables de tabla locales |
-| Un árbol binario completo es un árbol n-ario con N = 2 en el que todos los niveles están llenos (23/07/2024) | **F.** Eso es un árbol **lleno**; en el completo, el último nivel puede estar incompleto |
+| Un árbol binario completo tiene todos los niveles llenos (23/07/2024) | **F.** En un completo, cada nodo interno tiene dos hijos y las hojas pueden estar a distinta profundidad. En un lleno, todas están al mismo nivel |
 | ABB: si el postorden es 9, 12, 16, 15, 10, el preorden es 10, 9, 12, 15, 16 (03/12/2024) | **F.** La raíz es 10 (el último del postorden). A su izquierda va 9; a su derecha, 15, con 12 y 16 como hijos. El preorden es **10, 9, 15, 12, 16** |
 | El árbol de Huffman es un árbol binario completo (03/12/2024) | **V** (según la cursada): todo nodo interno tiene exactamente 2 hijos |
 | Si en Huffman el símbolo más largo tiene 15 bits, el árbol tiene 16 niveles (27/02/2024) | **V.** Un código de 15 bits es una hoja a profundidad 15; contando la raíz como nivel 0, hay 16 niveles |
 | SERIALIZABLE es el único nivel que evita las lecturas fantasma (27/02/2024) | **V** entre los cuatro niveles estándar (SNAPSHOT, propio de SQL Server, también las evita) |
 | UNIQUE y PRIMARY KEY son lo mismo (2022–2023) | **F.** UNIQUE admite un NULL (en SQL Server) y puede haber varios por tabla; la PK es una sola y no admite NULL |
+
+## 21. Anexo: finales 2025–2026
+
+Resolvé 21.1 y 21.2 como simulacros: tapá las soluciones, escribí los prácticos completos y corregí con el puntaje de la sección 0. Después hacé 21.3 y 21.4 para repasar dos patrones que se repiten.
+
+### 21.1 Usuarios e Ingresos: último acceso y borrado en cascada (diciembre de 2026)
+
+**V/F:** 1.a) La complejidad computacional mide el espacio que ocupan las estructuras del algoritmo. 1.b) Un árbol de Huffman tiene 2N − 1 nodos, con N igual a la cantidad de caracteres a comprimir.
+
+**Desarrollo:** 2.a) Explicá árbol B como método de acceso a datos (Desarrollo 14). 2.b) Mencioná dos objetos de seguridad y explicá cómo los usarías (Desarrollo 13). La mesa daba hasta 30 renglones por respuesta.
+
+**Modelo:** `Usuarios(idUsuario PK, nombre, apellido, FechaAlta NOT NULL)` e `Ingresos(idUsuario FK, Fecha NOT NULL)`. El primer acceso se registra como fecha de alta. En Ingresos se registran los siguientes. En marzo de 2018 y septiembre de 2025 se tomó una variante con el mismo modelo (ver 21.6).
+
+**3.a.** Mostrar el ID y el último ingreso de cada usuario, sin funciones de usuario ni subconsultas en el FROM.
+
+```sql
+-- Motor: SQL Server
+SELECT u.idUsuario, COALESCE(MAX(i.Fecha), u.FechaAlta) AS UltimoIngreso
+FROM dbo.Usuarios AS u
+LEFT JOIN dbo.Ingresos AS i ON i.idUsuario = u.idUsuario
+GROUP BY u.idUsuario, u.FechaAlta;
+```
+
+**Trampa:** el LEFT JOIN conserva al usuario sin accesos posteriores. MAX agrupa sus coincidencias en una fila y COALESCE usa FechaAlta cuando MAX devuelve NULL. Agrupá por el ID para que dos usuarios con el mismo nombre queden separados.
+
+**3.b.** Crear un trigger que borre los ingresos al eliminar un usuario mediante un DELETE.
+
+```sql
+-- Motor: SQL Server. Ejecutar CREATE TRIGGER en su propio lote.
+CREATE TRIGGER dbo.TR_Usuarios_BorrarEnCascada
+ON dbo.Usuarios
+INSTEAD OF DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DELETE i
+    FROM dbo.Ingresos AS i
+    JOIN deleted AS d ON d.idUsuario = i.idUsuario;
+
+    DELETE u
+    FROM dbo.Usuarios AS u
+    JOIN deleted AS d ON d.idUsuario = u.idUsuario;
+END;
+```
+
+**Trampa:** el trigger se dispara en Usuarios, donde se ejecuta el DELETE original. Borra primero las filas hijas para que la FK permita el borrado de los usuarios. El JOIN con deleted procesa todos los usuarios de la sentencia.
+
+**Corrección de V/F:** 1.a) **F.** En la terminología de la materia, la complejidad computacional mide el trabajo en función del tamaño de la entrada. El espacio se analiza con la complejidad espacial. 1.b) **F** si N es la cantidad total de caracteres del mensaje. La fórmula usa la cantidad de **símbolos distintos**. Por ejemplo, ABBA tiene cuatro caracteres y dos símbolos distintos, por lo que el árbol tiene tres nodos.
+
+[Enunciado compartido en Telegram](../03-finales/recopilatorio/2026/final-2026-12-compartido-03.jpg) · [Sintaxis y ejecución de triggers en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql)
+
+### 21.2 Carreras y Caballos: autojoin y regla por carrera (28/07/2026)
+
+**V/F:** 1.a) Las funciones de hash provocan colisiones. 1.b) Las funciones de complejidad computacional pueden ser descendentes a medida que aumenta la entrada.
+
+**Desarrollo:** 2.a) Compará B+ y hashing para acceso a datos (Desarrollo 1). 2.b) Mencioná dos objetos para brindar seguridad y cómo los emplearías (Desarrollo 13).
+
+**3.a.** Identificar las filas y los agregados del siguiente SELECT. Para el análisis, cada fila de Carreras representa una participación y hay como máximo un ganador por carrera.
+
+```sql
+SELECT r2.idCarrera, COUNT(*) AS Cantidad,
+       SUM(r1.totalApostado) AS Total1, SUM(r2.totalApostado) AS Total2
+FROM Carreras AS r1
+JOIN Carreras AS r2 ON r1.idCarrera = r2.idCarrera
+JOIN Caballos AS h ON r1.idCaballo = h.idCaballo
+WHERE r1.posicion = 1
+GROUP BY r2.idCarrera;
+```
+
+**Resultado:** una fila por carrera con ganador que coincide en Caballos. El ganador se combina con cada participante de su carrera. Cantidad cuenta los participantes, Total1 suma la apuesta del ganador **una vez por participante** y Total2 suma las apuestas de todos. Los totales pueden diferir. Por ejemplo, con apuestas 10, 20 y 30 y ganador con 10, Cantidad = 3, Total1 = 30 y Total2 = 60.
+
+**3.b.** Implementar la regla: la posición de un caballo nunca puede superar la cantidad de participantes de su carrera.
+
+```sql
+-- Motor: SQL Server. Ejecutar CREATE TRIGGER en su propio lote.
+CREATE TRIGGER dbo.TR_Carreras_ValidarPosicion
+ON dbo.Carreras
+AFTER INSERT, UPDATE, DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (
+        SELECT 1
+        FROM dbo.Carreras AS r
+        WHERE r.idCarrera IN (
+            SELECT idCarrera FROM inserted
+            UNION
+            SELECT idCarrera FROM deleted
+        )
+        GROUP BY r.idCarrera
+        HAVING MAX(r.posicion) > COUNT(*)
+    )
+    BEGIN
+        ROLLBACK TRANSACTION;
+        THROW 50001, 'La posicion supera la cantidad de participantes.', 1;
+    END;
+END;
+```
+
+**Trampa:** validá con todas las filas de cada carrera afectada. Al borrar un participante, o moverlo a otra carrera, puede quedar una posición mayor al nuevo total en la carrera de origen. Por eso hacen falta deleted y el evento DELETE si la operación está permitida. COUNT(*) incluye a los participantes cuya posición todavía es NULL.
+
+**Corrección de V/F:** 1.a) **V.** Claves distintas pueden caer en la misma posición. 1.b) **F** para los órdenes de crecimiento estudiados. En una ejecución particular, el tiempo medido también puede depender de la distribución de los datos.
+
+[Enunciado del 28/07/2026](../03-finales/recopilatorio/2026/final-2026-07-28.jpg)
+
+### 21.3 Envíos y transacciones: multiplicación de filas e interbloqueo (03/03/2026)
+
+- **3.a. Dos relaciones 1 a N.** Envio se une con MaterialesEnviados y con ProductosEnviados por ID_Envio, con JOIN internos. Si un envío tiene M materiales y P productos, genera **M × P filas** antes de agrupar. Para cada envío con al menos un material y un producto, ambos COUNT de las claves devuelven M × P. Con 2 materiales y 3 productos, da **(6, 6)**. Si falta uno de los dos conjuntos, el envío desaparece. En esa mesa la respuesta era agregar una opción que explicara el resultado.
+- **3.b. REPEATABLE READ.** A y B leen el producto 1 y conservan sus bloqueos compartidos (S). B intenta UPDATE y espera a que A libere su S. Luego A intenta UPDATE del mismo producto y espera a B. Hay **interbloqueo** y el motor revierte una transacción víctima. La misma secuencia con SERIALIZABLE conserva los bloqueos de lectura y también puede provocar el ciclo. Si una transacción ya liberó su bloqueo, volvé a dibujar la secuencia antes de responder.
+
+[Enunciado del 03/03/2026](../03-finales/recopilatorio/2026/final-2026-03-03.jpg) · [Guía de interbloqueos de SQL Server](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide)
+
+### 21.4 Primeras y últimas cinco claves positivas (19/05/2026)
+
+Modelo: `Numeros(clave int PRIMARY KEY, valor int)`. Aplicá el filtro **dentro de ambos TOP** para elegir solo claves positivas.
+
+```sql
+-- Motor: SQL Server
+SELECT clave
+FROM dbo.Numeros
+WHERE clave IN (
+    SELECT TOP (5) clave FROM dbo.Numeros
+    WHERE clave > 0 ORDER BY clave ASC
+)
+OR clave IN (
+    SELECT TOP (5) clave FROM dbo.Numeros
+    WHERE clave > 0 ORDER BY clave DESC
+)
+ORDER BY clave;
+```
+
+**Trampas:** cada TOP elige su conjunto con su propio orden. El ORDER BY exterior presenta la salida. Si hay menos de diez claves positivas, los extremos pueden solaparse: cada clave se devuelve una vez. La versión con los IN evita el subselect en el FROM que se objetó en la corrección.
+
+**Otro punto de la misma mesa:** leer un saldo que otra transacción modificó **antes de su COMMIT** es una lectura sucia. Si después hace ROLLBACK, lo leído queda descartado. Si finalmente confirma, el dato seguía sin confirmar en el momento de la lectura.
+
+[Enunciado del 19/05/2026](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) · [Corrección de mayo](../06-fuentes-actualizacion/telegram-extractos.md#19-de-mayo-de-2026--subconsultas-en-el-from) · [TOP y ORDER BY en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql)
+
+### 21.5 Preguntas cortas que vale la pena practicar
+
+| Mesa | Pregunta o trampa | Qué repasar |
+| --- | --- | --- |
+| 02/12/2025 | Seguridad, Data Mining, creación de una vista con ORDER BY y conversión a entero | Desarrollos 13 y 16. Si falla el CREATE VIEW, las sentencias que dependen de esa vista fallan (si todavía no existía). En SQL Server, para contar valores convertibles a int usá `COUNT(TRY_CONVERT(int, campo1))` junto con `COUNT(*)` |
+| 09/12/2025 | Checksum, ETL y staging, y un ejercicio de agregación sin subconsultas | Desarrollo 15, sección 20.7 y recetario de la sección 12. Si un JOIN multiplica filas, calculá la cardinalidad antes de elegir el COUNT |
+| 24/02/2026 | Plan de ejecución, split y fusión, y reescritura en ANSI SQL sin LEFT JOIN | Desarrollos 14 y 17. Para un único dato de la tabla derecha, una subconsulta escalar correlacionada por su PK y COALESCE pueden reemplazar la búsqueda y el valor por defecto. Adaptá también las funciones de fecha al dialecto pedido |
+| 14/07/2026 | Volvió el práctico de Alojamientos y Feriados de febrero de 2024. En teoría pidieron aislamiento, anomalías y grafos | Secciones 8 y 20.3, y Desarrollo 5. Ensayá la diferencia entre filtrar en el ON y en el WHERE |
+
+[Índice de fuentes y copias en el repo](../06-fuentes-actualizacion/README.md) · [Compilado de finales 2018–2026](https://docs.google.com/document/d/1lKQK4juA_BwxedK2KfHkfJBmoNYngXcvw4gftO6P-JY/edit?tab=t.b4vzpjglpm59) · [Diapositivas de SQL](../06-fuentes-actualizacion/cursada/sql.pptx)
+
+### 21.6 Corrección de prácticos de repaso
+
+**Usuarios e Ingresos (12/03/2018 y 25/09/2025).** La vista original usa UNION para combinar el último ingreso de quienes ingresaron con **la fecha de alta de todos**. La opción correcta es **II**: la vista se puede crear, pero un usuario con una fecha de ingreso distinta de su fecha de alta puede salir en dos filas. UNION solo elimina filas idénticas. Para corregirla, usá el SELECT de §21.1 dentro de la vista. En el SELECT reemplazá el ID por `u.nombre, u.apellido`, mantené el `LEFT JOIN` y agrupá por `u.idUsuario, u.nombre, u.apellido, u.FechaAlta`. El ID en el GROUP BY permite conservar separados a los usuarios con el mismo nombre. Para 3.b, el trigger de §21.1 resuelve el borrado desde Usuarios. [Enunciado de septiembre de 2025](../03-finales/recopilatorio/2025/final-2025-09-25.jpg) · [Material de marzo de 2018](../03-finales/recopilatorio/2018/2018-Final_12_de_Marzo.pdf)
+
+**Alumnos, materias y carreras (09/12/2025).** En **3.a**, la opción es **2**: el SELECT exterior devuelve una fila por alumno. La subconsulta correlacionada usa COUNT, que devuelve 0 si el alumno no aprobó materias en 2024. Para **3.b**, conservá a todos los alumnos y contá materias y carreras distintas de 2025, sin subconsultas.
+
+```sql
+-- Motor: SQL Server
+SELECT a.alu_legajo,
+       CONCAT(a.alu_apellido, ', ', a.alu_nombre) AS Alumno,
+       COUNT(DISTINCT am.am_materia) AS MateriasRendidas,
+       COUNT(DISTINCT m.mate_carrera) AS CarrerasEvaluadas
+FROM Alumno AS a
+LEFT JOIN Alumno_Materia AS am ON am.am_legajo = a.alu_legajo
+    AND am.am_fecha_eval >= '20250101'
+    AND am.am_fecha_eval <  '20260101'
+LEFT JOIN Materias AS m ON m.mate_id = am.am_materia
+GROUP BY a.alu_legajo, a.alu_apellido, a.alu_nombre;
+```
+
+**Trampa:** el filtro por fecha va en el ON para conservar a los alumnos sin evaluaciones de 2025. DISTINCT permite contar materias aunque haya varios intentos y carreras aunque se hayan rendido varias materias de la misma carrera. Si la consigna pidiera cantidad de **rendiciones**, se contaría cada fila de evaluación con `COUNT(am.am_materia)`. [Enunciado del 09/12/2025](../03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg)
+
+**Carreras y Caballos (25/09/2019 y 10/02/2026).** En esta variante, el 3.b pide que las posiciones asignadas empiecen en 1 y sean consecutivas. Adaptá el trigger de §21.2 a **Caballos** y agrupá por `IdCarrera` en las carreras afectadas de inserted y deleted. Filtrá `Puesto IS NOT NULL` antes de agrupar. Rechazá la sentencia si algún grupo cumple `MIN(Puesto) <> 1 OR MAX(Puesto) <> COUNT(*) OR COUNT(DISTINCT Puesto) <> COUNT(*)`. Con esto detectás mínimos inválidos, huecos y puestos repetidos. Si todos los puestos son NULL, la carrera todavía no tiene posiciones asignadas. En el 3.a, para devolver todos los ganadores del día empatados en la menor apuesta, compará la apuesta de cada ganador con el MIN calculado sobre los ganadores de ese mismo día. [Enunciado de 2019](../03-finales/recopilatorio/2019/2019-Final_25_de_Septiembre.pdf) · [Relato y compilado de febrero de 2026](../06-fuentes-actualizacion/telegram-extractos.md#10-de-febrero-de-2026--hashing-aislamiento-y-carreras)
