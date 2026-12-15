@@ -1573,3 +1573,87 @@ Separa la base en tres niveles. El externo contiene las múltiples vistas de los
 | Heap | n log n | n log n | n log n | No | Sí |
 
 **SQL en pocas líneas:** WHERE filtra filas y HAVING filtra grupos · Un filtro sobre la tabla derecha de un LEFT va en el ON · COUNT(columna) ignora NULL; SUM o MAX vacíos dan NULL: usar ISNULL · Un JOIN 1 a N multiplica las sumas · "El que más": TOP 1 … ORDER BY SUM DESC en una subconsulta; "en todos": COUNT(DISTINCT) = (SELECT COUNT(\*)) · Aclarar el motor.
+
+## 20. Anexo: temas frecuentes de los finales 2023–2024
+
+Este anexo cubre lo que sale seguido en los finales recientes y en las secciones anteriores estaba flojo. Los finales completos resueltos están en `03-finales/resueltos` del repo.
+
+### 20.1 Autorreferencia: Persona y su padre (abril y 18/10/2024)
+
+Modelo: `Persona(id, nombre, apellido, fecha_nacimiento, su_padre_es → Persona.id)`. La tabla se usa varias veces, con alias distintos.
+
+```sql
+-- Abuelo paterno de cada persona (el padre del padre)
+SELECT p.nombre, p.apellido, a.nombre AS nombre_abuelo, a.apellido AS apellido_abuelo
+FROM Persona p
+JOIN Persona pa ON p.su_padre_es  = pa.id
+JOIN Persona a  ON pa.su_padre_es = a.id;
+
+-- Padres y cantidad de hijos
+SELECT pa.nombre, pa.apellido, COUNT(*) AS hijos
+FROM Persona pa
+JOIN Persona h ON h.su_padre_es = pa.id
+GROUP BY pa.id, pa.nombre, pa.apellido;
+```
+
+**Multiple choice del 10/12/2024:** `FROM persona c LEFT JOIN persona b ON c.su_padre_es = b.id LEFT JOIN persona a ON b.su_padre_es = a.id` devuelve **una fila por persona** con (abuelo, padre, persona), y NULL donde falte algún dato.
+
+### 20.2 Tipos de JOIN (desarrollo de abril 2024)
+
+| Tipo | Devuelve |
+| --- | --- |
+| INNER | Solo las filas con pareja en ambas tablas |
+| LEFT | Todas las de la izquierda; NULL donde no hay pareja |
+| RIGHT | Todas las de la derecha; NULL donde no hay pareja |
+| FULL | Todas las de ambas tablas |
+| CROSS (o `FROM t1, t2` sin condición) | Producto cartesiano: n × m filas. **Si una tabla está vacía, el resultado es vacío** (finales de 2019) |
+| SELF | Una tabla unida consigo misma (20.1) |
+
+### 20.3 Multiple choice de 2024 sobre cantidad de filas
+
+- **Numeros, con N filas distintas (05/03/2024):** `SELECT 1 FROM Numeros t1, Numeros t2 WHERE t1.numero < t2.numero GROUP BY t1.numero, t2.numero` devuelve una fila por par, es decir N(N − 1)/2 = **Σ i de 1 a N − 1** filas. `SELECT MIN(t1.numero), MAX(t2.numero) … WHERE t1.numero > t2.numero` devuelve el **segundo más chico** y el **segundo más grande**.
+- **Alojamientos y Feriados, con N feriados de 2012 (20/02/2024):**
+  - `Alojamientos RIGHT JOIN Feriados ON FechaCheckOut = Fecha AND anio = 2012 GROUP BY FechaCheckOut`: conserva todos los feriados (aunque sean de otros años, porque el filtro de año está en el ON). Da un grupo por cada fecha de feriado de 2012 con alojamientos, más un grupo NULL para los que no tienen pareja. Resultado: **como máximo N + 1 filas**.
+  - La versión `Alojamientos LEFT JOIN Feriados … GROUP BY Fecha` da un grupo por cada feriado de 2012 con check-out ese día, más el grupo NULL de los alojamientos que no coinciden. Resultado: también **como máximo N + 1**.
+  - **Regla:** COUNT(\*) con GROUP BY por una columna de la tabla "opcional" siempre puede sumar un grupo NULL.
+
+### 20.4 Triggers que se piden en la práctica
+
+| Final | Consigna | Solución |
+| --- | --- | --- |
+| 30/07/2024 | Poder borrar una Provincia con un DELETE | `INSTEAD OF DELETE` en Provincia: `DELETE FROM Ciudad WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)` y después `DELETE FROM Provincia WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)`. Debe soportar el borrado de varias filas |
+| 17/12/2024 | Una materia no puede estar el mismo día en laboratorios distintos (sin cambiar la estructura) | `AFTER INSERT, UPDATE` en Horario: si existe `Horario h JOIN inserted i ON h.materia_id = i.materia_id AND h.dia_id = i.dia_id AND h.labo_id <> i.labo_id`, entonces RAISERROR y ROLLBACK |
+| 10/12/2024 | No puede haber ciclos padre-hijo | `AFTER INSERT, UPDATE` en Persona y una función que sube por `su_padre_es` desde el padre nuevo. Si llega a la persona, hay ciclo: ROLLBACK |
+| 23/07/2024 | Bloquear al usuario tras 3 logins fallidos en el día | Trigger en Login que cuenta los fallidos del día del usuario y actualiza su estado. Hay que considerar accesos concurrentes |
+
+El código completo está en `03-finales/resueltos`. **Esquema mental:** "la restricción tiene que valer para cualquier aplicación o para un DELETE común" significa que hay que usar un trigger; "sin alterar la estructura" significa que no se puede usar un constraint nuevo; y siempre hay que pensar el trigger para **varias filas** (JOIN con inserted o deleted).
+
+### 20.5 Concurrencia con INSERT y PK duplicada (30/07/2024)
+
+A inserta el país 1000 sin confirmar. B, en READ UNCOMMITTED, intenta insertar también el país 1000. **B espera**, porque READ UNCOMMITTED solo afecta las lecturas y las escrituras siempre respetan los bloqueos exclusivos. Cuando A confirma, **B falla por PK duplicada**. No hay deadlock (respuesta de la cátedra: "ninguna de las anteriores").
+
+### 20.6 Índices y performance (17/12/2024)
+
+- **Una clave numérica corta es más rápida que una compuesta o un string largo:** la comparación es más barata, entran más claves por página (el árbol tiene mayor grado y menos niveles, y hay menos E/S) y el índice ocupa menos y queda en caché.
+- **Un índice perjudica cuando** la tabla tiene muchas escrituras y pocas lecturas por esa columna, cuando hay demasiados índices, cuando la columna tiene baja selectividad (pocos valores distintos), cuando la tabla es chica o cuando las consultas no lo pueden usar (`LIKE '%x'`, funciones sobre la columna).
+- **Qué columnas indexar (05/12/2023):** las del WHERE y las de los JOIN que tengan buena selectividad. No conviene indexar columnas con pocos valores distintos ni las que se filtran con `LIKE '%…'`.
+- **Plan de ejecución:** muestra cómo resuelve la consulta el optimizador (seek o scan, tipo de join, costos). Sirve para detectar y corregir problemas de performance.
+
+### 20.7 ETL y staging area (2023)
+
+- **ETL (Extract, Transform, Load):** extraer los datos de las fuentes (OLTP, archivos), transformarlos (limpiar, estandarizar, integrar codificaciones, calcular) y cargarlos en el Data Warehouse.
+- **Staging area:** zona intermedia donde quedan los datos extraídos antes de cargarlos. Ahí se hacen la depuración (formatos estándar, valores faltantes) y la conversión a la estructura del DW, sin afectar a los sistemas de origen ni al DW.
+
+### 20.8 V/F recientes que no estaban en el banco
+
+| Afirmación | Respuesta |
+| --- | --- |
+| El tiempo de ejecución de cualquier algoritmo de clasificación es directamente proporcional a la cantidad de elementos (20/02/2024) | **F.** La mayoría son O(n log n) u O(n²), no lineales; y además depende de cómo vienen ordenados los datos |
+| En una tabla no se puede definir más de un trigger por evento (20/02/2024) | **F.** Puede haber varios AFTER por evento. Solo hay un **INSTEAD OF** por evento (22/12/2022) |
+| Las funciones de usuario no permiten INSERT, DELETE ni UPDATE en su cuerpo (23/07/2024) | **V.** No pueden modificar tablas de la base, salvo variables de tabla locales |
+| Un árbol binario completo es un árbol n-ario con N = 2 en el que todos los niveles están llenos (23/07/2024) | **F.** Eso es un árbol **lleno**; en el completo, el último nivel puede estar incompleto |
+| ABB: si el postorden es 9, 12, 16, 15, 10, el preorden es 10, 9, 12, 15, 16 (03/12/2024) | **F.** La raíz es 10 (el último del postorden). A su izquierda va 9; a su derecha, 15, con 12 y 16 como hijos. El preorden es **10, 9, 15, 12, 16** |
+| El árbol de Huffman es un árbol binario completo (03/12/2024) | **V** (según la cursada): todo nodo interno tiene exactamente 2 hijos |
+| Si en Huffman el símbolo más largo tiene 15 bits, el árbol tiene 16 niveles (27/02/2024) | **V.** Un código de 15 bits es una hoja a profundidad 15; contando la raíz como nivel 0, hay 16 niveles |
+| SERIALIZABLE es el único nivel que evita las lecturas fantasma (27/02/2024) | **V** entre los cuatro niveles estándar (SNAPSHOT, propio de SQL Server, también las evita) |
+| UNIQUE y PRIMARY KEY son lo mismo (2022–2023) | **F.** UNIQUE admite un NULL (en SQL Server) y puede haber varios por tabla; la PK es una sola y no admite NULL |

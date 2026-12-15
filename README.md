@@ -2,6 +2,8 @@
 
 Material completo para preparar el **final de Gestión de Datos (UTN-FRBA, Ingeniería en Sistemas de Información)**: un resumen unificado con toda la teoría y la práctica, los resúmenes de la cursada, finales anteriores resueltos, la guía de ejercicios resuelta y ejercicios de parciales de SQL y T-SQL.
 
+> **Plan de estudio:** [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md) arma los 8 días antes del final, día por día. Dice qué secciones leer, qué ejercicios hacer y qué finales usar como simulacro, ordenado por los temas que más se toman.
+>
 > **Por dónde empezar:** el archivo [`01-resumen-unificado/Resumen-final-GDD.pdf`](01-resumen-unificado/Resumen-final-GDD.pdf) (o su versión [Markdown](01-resumen-unificado/Resumen-final-GDD.md)) reúne todo el material en un solo lugar. El resto del repo son las fuentes originales y la práctica completa.
 
 ---
@@ -26,8 +28,9 @@ Material completo para preparar el **final de Gestión de Datos (UTN-FRBA, Ingen
 ```
 GDD-Final/
 ├── README.md
+├── PLAN-DE-ESTUDIO.md             ← plan de 8 días basado en ~33 finales
 ├── 01-resumen-unificado/          ← fuente única de estudio
-│   ├── Resumen-final-GDD.pdf      (A4, 65 págs.)
+│   ├── Resumen-final-GDD.pdf      (A4, 69 págs.; sección 20: anexo de temas frecuentes)
 │   └── Resumen-final-GDD.md       (misma versión en Markdown, se lee en GitHub)
 ├── 02-resumenes-teoria/           ← resúmenes originales de la cursada
 │   ├── GDD-Teoria.pdf             (el más completo: 56 págs., con preguntas de parcial)
@@ -47,7 +50,12 @@ GDD-Final/
 │   │   └── Final-2022-03-Marzo-pag1.jpg
 │   ├── resueltos/                 ← resolución completa y justificada
 │   │   ├── Final-2022-07-Julio-resuelto.md
-│   │   └── Final-2022-03-Marzo-resuelto.md
+│   │   ├── Final-2022-03-Marzo-resuelto.md
+│   │   ├── Final-2024-03-05-resuelto.md
+│   │   ├── Final-2024-04-especial-y-2024-10-18-resuelto.md
+│   │   ├── Final-2024-07-30-resuelto.md
+│   │   ├── Final-2024-12-10-resuelto.md
+│   │   └── Final-2024-12-17-resuelto.md
 │   └── recopilatorio/             ← finales de 2017 a 2024, por año
 │       ├── 2017/ 2018/ 2019/ 2020/ 2021/
 │       ├── 2023-y-anteriores/
@@ -102,6 +110,7 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 | 17 | Banco de V/F | 53 afirmaciones con su justificación |
 | 18 | Preguntas para desarrollar | 12 respuestas modelo de menos de 20 renglones |
 | 19 | Machete | Una página con lo imprescindible |
+| 20 | **Anexo: temas frecuentes 2023–2024** | Autorreferencia (Persona), tipos de JOIN, multiple choice de cantidad de filas, triggers de la práctica, INSERT concurrente con PK duplicada, índices y performance, ETL y staging, V/F recientes |
 
 ---
 
@@ -110,6 +119,11 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 | Final | Temas | Resolución |
 |---|---|---|
 | [Julio 2022](03-finales/enunciados/Final-2022-07-Julio.jpg) | V/F: barrido simétrico en un ABB, complejidad de quicksort · Desarrollo: hashing vs árbol B, propiedades ACID · Práctica: TOP 5 primeros y últimos, multiple choice con GROUP BY | [Resuelto](03-finales/resueltos/Final-2022-07-Julio-resuelto.md) |
+| [05/03/2024](03-finales/recopilatorio/2024/05-03-24.jpg) | V/F: CHECK vs trigger, aislamiento y deadlocks · Desarrollo: OLTP vs OLAP, ACID · Práctica: tabla Numeros (Σ i) y reescritura con una sola tabla | [Resuelto](03-finales/resueltos/Final-2024-03-05-resuelto.md) |
+| [30/07/2024](<03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) | V/F: hash vs B+, REPEATABLE READ · Desarrollo: objetos de integridad, OLTP vs OLAP · Práctica: trigger para borrar provincias, INSERT concurrente | [Resuelto](03-finales/resueltos/Final-2024-07-30-resuelto.md) (con las respuestas de la cátedra) |
+| [Abril 2024](03-finales/recopilatorio/2024/final-especial-abri-24l.jpg) y [18/10/2024](03-finales/recopilatorio/2024/final-18-10-24.jpg) | V/F: GROUP BY, Huffman, hashing, CHECK · Desarrollo: JOIN, ordenamiento, transaccionalidad, modelo estrella · Práctica: Persona (abuelos e hijos) | [Resuelto](03-finales/resueltos/Final-2024-04-especial-y-2024-10-18-resuelto.md) |
+| [10/12/2024](<03-finales/recopilatorio/2024/final 10-12-24.txt>) | V/F: complejidad · Desarrollo: transacciones, grafos · Práctica: LEFT JOIN de Persona, trigger contra ciclos | [Resuelto](03-finales/resueltos/Final-2024-12-10-resuelto.md) |
+| [17/12/2024](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) | V/F: plan de ejecución, aislamiento · Desarrollo: índices · Práctica: laboratorios (multiple choice) y trigger de restricción | [Resuelto](03-finales/resueltos/Final-2024-12-17-resuelto.md) |
 | [Marzo 2022](03-finales/enunciados/Final-2022-03-Marzo-pag1.jpg) | V/F: cambiar el aislamiento dentro de un SP, Heapsort vs burbuja · Desarrollo: cuándo conviene hashing, grafo irrestricto · Práctica: deadlock con SERIALIZABLE | [Resuelto](03-finales/resueltos/Final-2022-03-Marzo-resuelto.md) |
 
 ### Recopilatorio de finales (2017–2024)
@@ -259,6 +273,8 @@ También se marcan las diferencias entre los resúmenes y la teoría estándar. 
 ---
 
 ## Plan de estudio sugerido
+
+> El plan detallado de 8 días está en [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md). Lo que sigue es el orden general.
 
 1. **Teoría (secciones 1 a 10 del resumen):** leer cada unidad y practicar con el banco de V/F (sección 17) tapando la columna de respuestas.
 2. **Desarrollo:** escribir de memoria 3 o 4 respuestas de la sección 18 en menos de 20 renglones y compararlas con el modelo.
