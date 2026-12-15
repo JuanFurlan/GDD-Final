@@ -1,0 +1,18 @@
+perdón me olvidé de sacarle foto pero me acuerdo todo que preguntaron, salvo un Vof
+
+Vof:
+1. La complejidad computacional de los métodos de ordenamiento depende del espacio ocupado por las estructuras que se usan.
+
+Las teóricas:
+1. Describir transaccionalidad, aislamiento y bloqueos.
+2. Definir grafos, clasificación y representación computacional.q
+
+La práctica:
+1. Una query donde tenías que explicar que devolvía 
+
+SELECT a.nombre, b.nombre, c.nombre
+FROM persona c 
+LEFT JOIN persona b ON c.su_padre_es = b.id
+LEFT JOIN persona a ON b.su_padre_es = a.id
+
+2. Codificar la restricción de que no puede haber una relación cíclica entre padre e hijo o sea que A sea padre de B, B sea padre de C y a su vez A sea padre de C

@@ -1,0 +1,8 @@
+Dejo por acá el final de hoy.
+Respuestas dadas por la catedra en la revisión:
+1.A) Falso.
+1.B) Verdadero.
+2.A) Se podía desarrollar Constrains (cuenta como 1), Triggers, Stored Procedures o Vistas con WITH OUT CHECK.
+2.B) No hay margen, es lo que pide.
+3.A) Habia que hacerlo con un Trigger de INSTEAD OF porque dice que tiene que poderse con un DELETE. Esto anula el hacerlo con un Stored Procedure. Y también tenia que soportar que se puedan eliminar más de una provincia en el DELETE. Primero eliminas las Ciudades y despues las Provincias.
+3.B) E.

@@ -34,14 +34,24 @@ GDD-Final/
 │   ├── Resumen-Teoria-BD.pdf      (31 págs., preguntas de parcial resueltas)
 │   ├── Resumen-Definitivo-GDD.pdf (21 págs., versión condensada)
 │   ├── Resumen-Base-de-Datos.pdf  (16 págs., casi idéntico al anterior)
-│   └── Mi-Resumen.docx            (incluye anomalías de concurrencia)
+│   ├── Mi-Resumen.docx            (incluye anomalías de concurrencia)
+│   └── recopilatorio/             ← resúmenes y bancos de preguntas de finales
+│       ├── Resumen GGDD.pdf
+│       ├── Resumen Aislamientos.pdf
+│       ├── Teóricas GDD.pdf
+│       ├── VF y desarrollables reinosa para ctrl_f (1).pdf
+│       └── [teoria]-respuestas-vof-desarrollo.py   (banco de V/F con respuestas)
 ├── 03-finales/
-│   ├── enunciados/                ← fotos de finales anteriores
+│   ├── enunciados/                ← finales de 2022 (fotos)
 │   │   ├── Final-2022-07-Julio.jpg
 │   │   └── Final-2022-03-Marzo-pag1.jpg
-│   └── resueltos/                 ← resolución completa y justificada
-│       ├── Final-2022-07-Julio-resuelto.md
-│       └── Final-2022-03-Marzo-resuelto.md
+│   ├── resueltos/                 ← resolución completa y justificada
+│   │   ├── Final-2022-07-Julio-resuelto.md
+│   │   └── Final-2022-03-Marzo-resuelto.md
+│   └── recopilatorio/             ← finales de 2017 a 2024, por año
+│       ├── 2017/ 2018/ 2019/ 2020/ 2021/
+│       ├── 2023-y-anteriores/
+│       └── 2024/
 ├── 04-guia-ejercicios/
 │   └── Guia-resuelta-SQL-y-TSQL.sql   (18 ejercicios de SQL + 13 de T-SQL)
 └── 05-parciales/
@@ -101,6 +111,28 @@ Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Re
 |---|---|---|
 | [Julio 2022](03-finales/enunciados/Final-2022-07-Julio.jpg) | V/F: barrido simétrico en un ABB, complejidad de quicksort · Desarrollo: hashing vs árbol B, propiedades ACID · Práctica: TOP 5 primeros y últimos, multiple choice con GROUP BY | [Resuelto](03-finales/resueltos/Final-2022-07-Julio-resuelto.md) |
 | [Marzo 2022](03-finales/enunciados/Final-2022-03-Marzo-pag1.jpg) | V/F: cambiar el aislamiento dentro de un SP, Heapsort vs burbuja · Desarrollo: cuándo conviene hashing, grafo irrestricto · Práctica: deadlock con SERIALIZABLE | [Resuelto](03-finales/resueltos/Final-2022-03-Marzo-resuelto.md) |
+
+### Recopilatorio de finales (2017–2024)
+
+Enunciados de finales anteriores, ordenados por año en [`03-finales/recopilatorio/`](03-finales/recopilatorio/). Los archivos `.url` son accesos directos de Windows a hilos del foro UTNianos, donde están el enunciado y las resoluciones que aportaron otros estudiantes.
+
+| Año | Finales |
+|---|---|
+| 2017 | 25/07 ([UTNianos](https://www.utnianos.com.ar/foro/tema-aporte-final-gestion-de-datos-25-07-2017)) |
+| 2018 | [12/03](03-finales/recopilatorio/2018/2018-Final_12_de_Marzo.pdf) · [17/07](03-finales/recopilatorio/2018/2018-Final_17_de_Julio.pdf) |
+| 2019 | [12/02](03-finales/recopilatorio/2019/2019-Final_12_de_Febrero.pdf) · [26/02](03-finales/recopilatorio/2019/2019-Final_26_de_Febrero.pdf) · [25/09](03-finales/recopilatorio/2019/2019-Final_25_de_Septiembre.pdf) · [04/12](03-finales/recopilatorio/2019/2019-Final_4_de_Diciembre.pdf) |
+| 2020 | [26/02](<03-finales/recopilatorio/2020/Final GDD 26-02-2020.jpeg>) · 13/10 ([UTNianos](https://www.utnianos.com.ar/foro/tema-aporte-final-gdd-13-10-2020)) · 21/12, dos temas ([UTNianos](https://www.utnianos.com.ar/foro/tema-aporte-final-gdd-21-12-2020)) |
+| 2021 | [10/03](03-finales/recopilatorio/2021/final-GDD-10-3-2021.pdf) · [22/06](<03-finales/recopilatorio/2021/Final GDD 22 6 2021 Enunciado.pdf>) · [02/08](03-finales/recopilatorio/2021/final-GDD-2-8-2021.pdf) · [23/09](03-finales/recopilatorio/2021/final-GDD-23-9-2021.pdf) |
+| 2023 y anteriores | [Finales GDD.docx](<03-finales/recopilatorio/2023-y-anteriores/Finales GDD.docx>) (recopilación de enunciados) · [Finales Teoria.docx](<03-finales/recopilatorio/2023-y-anteriores/Finales Teoria.docx>) · [QUERYS PRACTICAS.sql](<03-finales/recopilatorio/2023-y-anteriores/QUERYS PRACTICAS.sql>) · [algunos practicos resueltos.txt](<03-finales/recopilatorio/2023-y-anteriores/algunos practicos resueltos.txt>) · [hilo de finales resueltos en UTNianos](https://www.utnianos.com.ar/foro/tema-gdd-finales-resueltos) |
+| 2024 | [20/02](03-finales/recopilatorio/2024/20-02-24.jpg) · [27/02](<03-finales/recopilatorio/2024/final 27-02-24.txt>) (de memoria) · [05/03](03-finales/recopilatorio/2024/05-03-24.jpg) · [especial de abril](03-finales/recopilatorio/2024/final-especial-abri-24l.jpg) · [23/07](03-finales/recopilatorio/2024/final-23-07-24.jpg) · [30/07](<03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) ([respuestas de la cátedra](<03-finales/recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>)) · [18/10](03-finales/recopilatorio/2024/final-18-10-24.jpg) · [03/12](<03-finales/recopilatorio/2024/final 03-12-24.jpg>) · [10/12](<03-finales/recopilatorio/2024/final 10-12-24.txt>) (de memoria) · [17/12](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) |
+
+**Material de teoría del recopilatorio** ([`02-resumenes-teoria/recopilatorio/`](02-resumenes-teoria/recopilatorio/)):
+
+- [Resumen GGDD.pdf](<02-resumenes-teoria/recopilatorio/Resumen GGDD.pdf>): resumen completo de la materia (86 págs.), desde la información de la cátedra.
+- [Resumen Aislamientos.pdf](<02-resumenes-teoria/recopilatorio/Resumen Aislamientos.pdf>): tipos de bloqueo y niveles de aislamiento (3 págs.).
+- [Teóricas GDD.pdf](<02-resumenes-teoria/recopilatorio/Teóricas GDD.pdf>): preguntas teóricas de finales con su respuesta desarrollada (19 págs.).
+- [VF y desarrollables reinosa para ctrl_f (1).pdf](<02-resumenes-teoria/recopilatorio/VF y desarrollables reinosa para ctrl_f (1).pdf>): V/F y preguntas para desarrollar, ya verificados, pensados para buscar con Ctrl+F (33 págs.).
+- [[teoria]-respuestas-vof-desarrollo.py](<02-resumenes-teoria/recopilatorio/[teoria]-respuestas-vof-desarrollo.py>): banco de V/F y preguntas para desarrollar de parciales y finales, con la respuesta de cada una (texto plano con extensión `.py`).
 
 ---
 
@@ -233,7 +265,7 @@ También se marcan las diferencias entre los resúmenes y la teoría estándar. 
 3. **SQL:** estudiar las reglas y patrones (sección 12), hacer la guía SQL 1 a 18 sin mirar la solución y revisar las consultas resueltas y sus trampas (sección 13).
 4. **Multiple choice y concurrencia:** resolver las secciones 14 y 15 justificando cada opción.
 5. **T-SQL:** repasar las plantillas y los ejercicios de la sección 16, más los de los parciales.
-6. **Simulacro:** resolver los dos finales de `03-finales/enunciados` en el tiempo del examen y corregirlos con `03-finales/resueltos`.
+6. **Simulacro:** resolver los dos finales de `03-finales/enunciados` en el tiempo del examen y corregirlos con `03-finales/resueltos`. Después, practicar con los finales de 2024 y 2021 del recopilatorio, que son los más parecidos al formato actual.
 7. **El día anterior:** solo el machete (sección 19).
 
 ---

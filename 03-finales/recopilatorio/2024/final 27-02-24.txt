@@ -1,0 +1,21 @@
+Bien! No le saque foto pero mas o menos lo que me acuerdo del   final:
+
+1.a Si el nivel de aislamiento serializable era el unico que evitaba lecturas fantasmas.
+1.b Si en Huffman el valor del simbolo mas grande era de 15 bits entonces el arbol tiene 16 niveles. 
+
+
+
+2.a Explicar Hashing como metodo de acceso a datos. 
+
+2.b Explicar las diferencias entre vista y snapshot
+
+
+
+3a. Te daban la siguiente consulta. 
+SELECT 1 FROM PAIS P 
+INNER JOIN PROVINCIA PR ON P.idpais = PR.idpais
+INNER JOIN CIUDAD C ON C.idpcia = PR.idpcia
+GROUP BY p.idpcia 
+Te aclaraban todos los joins eran entre PKs y FKs. Que ninguna tabla tenia una FK nula y ninguna tabla estaba vacia. Tenias que elegir entre distintas opciones que devolvio esa consulta y explicar poruqe. (No recuerdo bien las opciones, tenias que te devolvia una fila, una fila por provincia, que rompia en ejecucion, en compilacion)
+
+3b Te pidan hacer una consulta que te traiga para cada pais, el total de sus provincias y ciudades
