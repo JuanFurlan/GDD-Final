@@ -1,6 +1,6 @@
 # Fuentes del resumen y del plan de diciembre de 2026
 
-Las fotos se copiaron del export del grupo de Telegram de GDD UTN-FRBA. Los nombres indican la fecha de la mesa cuando se conoce y, en el caso de diciembre de 2026, la fecha en que se compartió la foto. Para practicar están los [enunciados transcritos de los dos simulacros](../03-finales/enunciados/Simulacros-2026.md). El [resumen §21](../01-resumen-unificado/Resumen-final-GDD.md#21-anexo-finales-20252026) contiene las resoluciones de estudio.
+Las fotos se copiaron del export del grupo de Telegram de GDD UTN-FRBA. Los nombres indican la fecha de la mesa cuando se conoce y, en el caso de diciembre de 2026, la fecha en que se compartió la foto. Para practicar están los [enunciados transcritos de los dos simulacros](../03-finales/enunciados/Simulacros-2026.md). El [índice de corrección del resumen](../01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) enlaza a las resoluciones de los dos simulacros.
 
 El [recuento de 15 finales de 2025–2026](recuento-2025-2026.md) muestra qué consignas respaldan las prioridades del plan.
 
@@ -27,8 +27,8 @@ Las marcas sobre las fotos son las que venían en el export. Las correcciones re
 | Copia | Archivo original y uso |
 | --- | --- |
 | [Modelo de datos de la cátedra](cursada/modelo-de-datos.pdf) | `Cursada/Modelo de Datos.pdf`. Diagrama completo para la guía de SQL y los parciales |
-| [Guía de ejercicios SQL](cursada/guia-sql.pdf) | `Cursada/Practica/Guia de Ejercicios SQL.pdf`. Enunciados de §13 |
-| [Guía de ejercicios T-SQL](cursada/guia-tsql.pdf) | `Cursada/Practica/Práctica de T-SQL.pdf`. Enunciados de §16 |
+| [Guía de ejercicios SQL](cursada/guia-sql.pdf) | `Cursada/Practica/Guia de Ejercicios SQL.pdf`. Enunciados de las consultas de guía del capítulo de SQL |
+| [Guía de ejercicios T-SQL](cursada/guia-tsql.pdf) | `Cursada/Practica/Práctica de T-SQL.pdf`. Enunciados de T-SQL del capítulo de objetos |
 | [Estructuras de datos](cursada/estructuras-de-datos.pdf) | Tema 1, `Capitulo 2 - Estructuras de Datos.pdf`. Definición de árbol completo según la cátedra |
 | [Acceso a datos 1C 2024](cursada/acceso-a-datos-1c-2024.pdf) | Tema 3, `Acceso a datos 1C 2024.pdf`. Diagramas de árbol B, split y fusión |
 | [Índices, árboles B y hashing](cursada/indices-arboles-b-y-hashing.pdf) | Tema 3, `Creación de ïndices - Arboles B y Tablas de Hashing.pdf`. Búsqueda, mantenimiento de índices y variantes B/B+ |
@@ -38,7 +38,7 @@ Las marcas sobre las fotos son las que venían en el export. Las correcciones re
 
 ## Recopilatorios del grupo
 
-- **Acumulado hasta julio de 2026** (mensaje 4434). Copias de [consultas](telegram/acumulado-jul-2026-consultas.pdf), [multiple choice](telegram/acumulado-jul-2026-multiple-choice.pdf), [transacciones](telegram/acumulado-jul-2026-transacciones.pdf), [triggers](telegram/acumulado-jul-2026-triggers.pdf) y [vistas](telegram/acumulado-jul-2026-vistas.pdf). Contienen resoluciones aportadas por estudiantes. Para el ejercicio Usuarios/Ingresos, usar la resolución del resumen §21.1 al corregir.
+- **Acumulado hasta julio de 2026** (mensaje 4434). Copias de [consultas](telegram/acumulado-jul-2026-consultas.pdf), [multiple choice](telegram/acumulado-jul-2026-multiple-choice.pdf), [transacciones](telegram/acumulado-jul-2026-transacciones.pdf), [triggers](telegram/acumulado-jul-2026-triggers.pdf) y [vistas](telegram/acumulado-jul-2026-vistas.pdf). Contienen resoluciones aportadas por estudiantes. Para el ejercicio Usuarios/Ingresos, usar la [resolución de último acceso](../01-resumen-unificado/Resumen-final-GDD.md#usuarios-e-ingresos-último-acceso-diciembre-de-2026) al corregir.
 - **Aportes de julio de 2026** (mensajes 4228–4229 y 4442). Copias del [resumen teórico de Pablit](telegram/resumen-teorico-pablit.pdf), su [banco de V/F](telegram/banco-vof-pablit.pdf) y los [finales compilados por Yanel](telegram/finales-compilados-yanel.pdf), extraídos de `Para Rendir.zip`.
 - **Compilado en línea** (mensaje 4436). La [pestaña Finales](https://docs.google.com/document/d/1lKQK4juA_BwxedK2KfHkfJBmoNYngXcvw4gftO6P-JY/edit?tab=t.b4vzpjglpm59) contiene el índice de 44 mesas hasta el 28/07/2026. La [pestaña Práctica Finales](https://docs.google.com/document/d/1lKQK4juA_BwxedK2KfHkfJBmoNYngXcvw4gftO6P-JY/edit?tab=t.wvm3qosedbes) reúne resoluciones aportadas por estudiantes. Las mesas usadas por el plan tienen sus copias locales arriba.
 

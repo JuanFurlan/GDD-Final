@@ -1,6 +1,6 @@
 # Final de Gestión de Datos — 05/03/2024 (resuelto)
 
-**Enunciado:** [`../recopilatorio/2024/05-03-24.jpg`](../recopilatorio/2024/05-03-24.jpg) · Es el **simulacro 1** del [plan de estudio](../../PLAN-DE-ESTUDIO.md).
+**Enunciado:** [`../recopilatorio/2024/05-03-24.jpg`](../recopilatorio/2024/05-03-24.jpg).
 
 **Condiciones:** para aprobar hacen falta 6 puntos y al menos un ejercicio práctico correcto.
 **Puntaje:** 1.a y 1.b valen 1 punto (si está mal, resta 1); 2.a, 2.b, 3.a y 3.b valen 2 puntos cada uno.
@@ -36,7 +36,7 @@ OLAP duplica los datos de los sistemas OLTP para no afectar su performance, inte
 
 ### 2.b) ¿Qué representa la sigla ACID? Desarrolle cada componente.
 
-Ver la [respuesta modelo 3 del resumen](../../01-resumen-unificado/Resumen-final-GDD.md) (sección 18):
+Ver la [desarrollo de ACID](../../01-resumen-unificado/Resumen-final-GDD.md#desarrollo-3-explique-las-propiedades-acid):
 
 - **Atomicidad:** todo o nada.
 - **Consistencia:** se pasa de un estado válido a otro, respetando las reglas de integridad.

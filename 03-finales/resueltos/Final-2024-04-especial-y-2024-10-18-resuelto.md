@@ -56,7 +56,7 @@ Se agrupa también por `pa.id`, para no mezclar dos padres con el mismo nombre y
 | CROSS JOIN (o FROM t1, t2 sin condición) | Producto cartesiano: todas las combinaciones (n × m filas). Con una tabla vacía, da vacío | Todos los talles × todos los colores |
 | SELF JOIN | Una tabla unida consigo misma, con alias | Persona con su padre (3.a) |
 
-**2.b) Tres algoritmos de ordenamiento.** Ver el resumen, sección 5.
+**2.b) Tres algoritmos de ordenamiento.** Ver [métodos de ordenamiento](../../01-resumen-unificado/Resumen-final-GDD.md#métodos-de-ordenamiento) en el resumen.
 
 - **Burbuja:** compara adyacentes e intercambia. O(n²), O(n) si ya está ordenado; estable e in situ.
 - **Quick sort:** pivot y recursión. O(n log n) en promedio y O(n²) en el peor caso; no estable, in situ.
@@ -77,7 +77,7 @@ Se agrupa también por `pa.id`, para no mezclar dos padres con el mismo nombre y
 - **Bloqueos:** compartidos (S) para leer, compatibles entre sí; exclusivos (X) para escribir, incompatibles con todo y mantenidos hasta el fin de la transacción; de actualización (U). Su granularidad puede ser fila, página o tabla.
 - **Deadlock:** dos transacciones se esperan mutuamente; el motor elige una víctima y le hace rollback.
 
-Ver el resumen, sección 8.
+Ver [transacciones y concurrencia](../../01-resumen-unificado/Resumen-final-GDD.md#2-transacciones-y-concurrencia) en el resumen.
 
 **2.b) Modelo estrella para un Data Warehouse.**
 

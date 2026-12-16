@@ -42,7 +42,7 @@ En el mensaje **4008** del 03/03/2026 se reportó: «3a- ninguna de las anterior
 - **4064–4067**, del 20/05/2026: se compartió una foto con dos tablas derivadas, cada una con TOP y ORDER BY, combinadas con UNION ALL. La anotación en la corrección objeta el SELECT en el FROM. En los mensajes siguientes se sugiere usar la subconsulta en el WHERE.
 - **4168**, del 21/05/2026: otro mensaje de la misma conversación menciona que el ORDER BY del UNION se aplica al resultado completo. La diapositiva de cursada sobre UNION explica esa regla. [Diapositivas de SQL](cursada/sql.pptx)
 
-La [foto del enunciado](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) contiene la consigna de las cinco primeras y cinco últimas claves positivas. La resolución que quedó en el resumen (§21.4) aplica cada TOP en una subconsulta del WHERE.
+La [foto del enunciado](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) contiene la consigna de las cinco primeras y cinco últimas claves positivas. La [resolución en el capítulo de SQL](../01-resumen-unificado/Resumen-final-GDD.md#numeros-primeras-y-últimas-cinco-claves-positivas-19052026) aplica cada TOP en una subconsulta del WHERE.
 
 ## 14 de julio de 2026 — Ejercicio repetido
 

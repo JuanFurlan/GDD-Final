@@ -89,4 +89,4 @@ Otros ejemplos válidos: una red de computadoras, las rutas aéreas entre aeropu
 
 ### 3.b)
 
-No figura en la foto (está en la página 2). Para practicar este tipo de ejercicio, ver las secciones 13 a 15 de [`../../01-resumen-unificado/Resumen-final-GDD.md`](../../01-resumen-unificado/Resumen-final-GDD.md).
+No figura en la foto (está en la página 2). Para practicar este tipo de ejercicio, ver los capítulos de [SQL](../../01-resumen-unificado/Resumen-final-GDD.md#1-sql-y-consultas) y [concurrencia](../../01-resumen-unificado/Resumen-final-GDD.md#2-transacciones-y-concurrencia).

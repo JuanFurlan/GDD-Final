@@ -10,9 +10,9 @@
 
 ## 2. Desarrollo
 
-**2.a) Describir transaccionalidad, aislamiento y bloqueos.** Ver la [respuesta del 18/10/2024](Final-2024-04-especial-y-2024-10-18-resuelto.md) y el resumen, sección 8.
+**2.a) Describir transaccionalidad, aislamiento y bloqueos.** Ver la [respuesta del 18/10/2024](Final-2024-04-especial-y-2024-10-18-resuelto.md) y el [capítulo de concurrencia](../../01-resumen-unificado/Resumen-final-GDD.md#2-transacciones-y-concurrencia).
 
-**2.b) Definir grafos, su clasificación y su representación computacional.** Ver el resumen, sección 1, y las respuestas modelo 4 y 5 de la sección 18:
+**2.b) Definir grafos, su clasificación y su representación computacional.** Ver el [capítulo de grafos](../../01-resumen-unificado/Resumen-final-GDD.md#5-grafos) y sus [desarrollos 4 y 5](../../01-resumen-unificado/Resumen-final-GDD.md#desarrollos-de-grafos):
 
 - **Definición:** G = (V, A), un modelo abstracto en el que los vértices son los elementos y las aristas, sus relaciones.
 - **Clasificación:** dirigidos o no dirigidos; restrictos, equivalentes o irrestrictos.

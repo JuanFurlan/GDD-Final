@@ -1,6 +1,6 @@
 # Final de Gestión de Datos — 30/07/2024 (resuelto)
 
-**Enunciado:** [`../recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg`](<../recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · Respuestas de la cátedra en la revisión: [`resolucionCatedra.txt`](<../recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>) · Es el **simulacro 2** del [plan de estudio](../../PLAN-DE-ESTUDIO.md).
+**Enunciado:** [`../recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg`](<../recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · Respuestas de la cátedra en la revisión: [`resolucionCatedra.txt`](<../recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>).
 
 **Puntaje:** 1.a y 1.b: +1 si está bien, −1 si está mal · 2.a, 2.b, 3.a y 3.b: 2 puntos cada uno. Los desarrollos piden "no más de una carilla".
 

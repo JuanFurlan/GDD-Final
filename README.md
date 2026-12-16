@@ -6,7 +6,7 @@ Material completo para preparar el **final de Gestión de Datos (UTN-FRBA, Ingen
 >
 > **Por dónde empezar:** el [resumen unificado en PDF](01-resumen-unificado/Resumen-final-GDD.pdf) (o su versión [Markdown](01-resumen-unificado/Resumen-final-GDD.md)) reúne todo el material en un solo lugar. El resto del repo son las fuentes originales y la práctica completa.
 >
-> **Material de 2025–2026:** [fotos de los finales, extractos del chat y apuntes de cursada](06-fuentes-actualizacion/README.md). Las resoluciones de los dos simulacros están en la sección 21 del resumen.
+> **Material de 2025–2026:** [fotos de los finales, extractos del chat y apuntes de cursada](06-fuentes-actualizacion/README.md). El [índice de simulacros](01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) lleva a sus resoluciones.
 
 ---
 
@@ -32,7 +32,7 @@ GDD-Final/
 ├── README.md
 ├── PLAN-DE-ESTUDIO.md             ← plan de 8 días con simulacros de 2026
 ├── 01-resumen-unificado/          ← fuente única de estudio
-│   ├── Resumen-final-GDD.pdf (A4; sección 21: finales de 2025–2026)
+│   ├── Resumen-final-GDD.pdf (A4; organizado por tema, con índice de simulacros)
 │   └── Resumen-final-GDD.md       (misma versión en Markdown, se lee en GitHub)
 ├── 02-resumenes-teoria/           ← resúmenes originales de la cursada
 │   ├── GDD-Teoria.pdf             (el más completo: 56 págs., con preguntas de parcial)
@@ -88,32 +88,21 @@ GDD-Final/
 
 ## Temas de la materia
 
-Cada tema remite a su sección en el [resumen unificado](01-resumen-unificado/Resumen-final-GDD.md).
+Cada capítulo del resumen reúne la teoría, la práctica y las respuestas del tema.
 
 | # | Tema | Contenido |
-|---|---|---|
-| 0 | Cómo es el final | Puntaje, estrategia para V/F, desarrollo y práctica |
-| 1 | **Grafos** | Definiciones, clasificación (restricto, irrestricto, equivalente), caracterización, representación estática y dinámica (matrices, lista de adyacencia, grado fijo, Pfaltz), Dijkstra, búsqueda en profundidad y en anchura, Floyd-Warshall |
-| 2 | **Estructuras y árboles** | Pilas, colas y listas; definición de árbol (#V = #A + 1); árbol completo, lleno y balanceado; implementación en vector y transformada de Knuth; barridos pre, in, post y por niveles |
-| 3 | **Complejidad, ABB y AVL** | Complejidad computacional y espacial, órdenes O(), ABB, criterios de balanceo, rotaciones, altas y bajas |
-| 4 | **Compresión y Huffman** | Compresión con y sin pérdida; tabla, árbol y pila; ejercicio de compresión y descompresión resuelto |
-| 5 | **Métodos de ordenamiento** | Bubble, Selection, Insertion, Shell, Merge, Quick y Heap: cuadro de complejidad, estabilidad e in situ |
-| 6 | **Acceso a datos** | Índices, hashing (funciones de dobles y de cuadrado medio, colisiones, estático vs dinámico), árbol B y B+, comparación entre hashing y árbol B |
-| 7 | **Teoría de bases de datos** | DBMS, ACID, arquitectura ANSI/SPARC, funcionalidades (seguridad, integridad, backup, recovery, tablespaces) |
-| 8 | **Transacciones y concurrencia** | COMMIT y ROLLBACK, anomalías, niveles de aislamiento, bloqueos S, U y X, deadlock |
-| 9 | **Objetos de base de datos** | Vistas, snapshots, índices, IOT, tablas temporales, secuencias, DBLink, constraints, funciones, SP, triggers y cursores |
-| 10 | **BI, OLAP y Data Warehouse** | Dato, información y conocimiento; OLTP vs OLAP; bases multidimensionales; Data Warehouse; modelo estrella y copo de nieve |
-| 11 | Modelo de la cátedra | Tablas y uniones que se repiten en la guía y los parciales |
-| 12 | **SQL: reglas y patrones** | Orden de ejecución, NULL, JOIN, GROUP BY y HAVING; recetario de patrones de parcial |
-| 13 | Consultas resueltas | 13 consultas de finales, de la guía y de parciales, con la trampa de cada una |
-| 14 | Multiple choice | 7 ejercicios con opciones y respuestas justificadas al final de la sección |
-| 15 | Concurrencia resuelta | Líneas de tiempo con SERIALIZABLE, READ COMMITTED y READ UNCOMMITTED, y lecturas fantasma |
-| 16 | **T-SQL** | Plantillas (funciones, SP, triggers, cursores, TRY/CATCH) y 8 ejercicios resueltos |
-| 17 | Banco de V/F | 53 afirmaciones con su justificación |
-| 18 | Preguntas para desarrollar | 18 respuestas modelo con temas de las mesas recientes |
-| 19 | Machete | Una página con lo imprescindible |
-| 20 | **Anexo: temas frecuentes 2023–2024** | Autorreferencia (Persona), tipos de JOIN, multiple choice de cantidad de filas, triggers de la práctica, INSERT concurrente con PK duplicada, índices y performance, ETL y staging, V/F recientes |
-| 21 | **Anexo: finales 2025–2026** | Simulacros de Usuarios/Ingresos y Carreras/Caballos, multiplicación de filas, interbloqueo, TOP de ambos extremos y preguntas breves |
+| --- | --- | --- |
+| 0 | [Cómo es el final y cómo encararlo](01-resumen-unificado/Resumen-final-GDD.md#0-cómo-es-el-final-y-cómo-encararlo) | Aprobación, puntaje y estrategia |
+| 1 | [SQL y consultas](01-resumen-unificado/Resumen-final-GDD.md#1-sql-y-consultas) | Reglas, modelo de la cátedra, multiple choice y consultas resueltas de finales, guía y parciales |
+| 2 | [Transacciones y concurrencia](01-resumen-unificado/Resumen-final-GDD.md#2-transacciones-y-concurrencia) | ACID, anomalías, aislamiento, bloqueos y ejercicios con líneas de tiempo |
+| 3 | [Objetos, integridad y seguridad](01-resumen-unificado/Resumen-final-GDD.md#3-objetos-integridad-y-seguridad) | Permisos, vistas, restricciones y plantillas de T-SQL. Ejercicios de borrado, validación y actualización |
+| 4 | [Índices, hashing y árboles B](01-resumen-unificado/Resumen-final-GDD.md#4-índices-hashing-y-árboles-b) | Igualdad y rango, índices, B/B+, split, fusión y plan de ejecución |
+| 5 | [Grafos](01-resumen-unificado/Resumen-final-GDD.md#5-grafos) | Clasificación, representación, recorridos y preguntas de desarrollo |
+| 6 | [Árboles, complejidad y ordenamiento](01-resumen-unificado/Resumen-final-GDD.md#6-árboles-complejidad-y-ordenamiento) | Estructuras, ABB, AVL, barridos, complejidad y métodos de clasificación |
+| 7 | [Compresión y Huffman](01-resumen-unificado/Resumen-final-GDD.md#7-compresión-y-huffman) | Construcción del árbol, codificación, ejemplo resuelto y V/F |
+| 8 | [Modelo relacional y DBMS](01-resumen-unificado/Resumen-final-GDD.md#8-modelo-relacional-y-dbms) | Arquitectura ANSI/SPARC, administración, backup, recovery y checksum |
+| 9 | [Business Intelligence, OLAP y Data Warehouse](01-resumen-unificado/Resumen-final-GDD.md#9-business-intelligence-olap-y-data-warehouse) | OLTP, OLAP, modelo estrella, ETL, staging y Data Mining |
+| 10 | [Simulacros, repaso y fuentes](01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) | Índice de corrección de las dos mesas de 2026, fuentes y machete de una página |
 
 ---
 
@@ -279,13 +268,10 @@ También se marcan las diferencias entre los resúmenes y la teoría estándar. 
 
 > El plan detallado de 8 días está en [`PLAN-DE-ESTUDIO.md`](PLAN-DE-ESTUDIO.md). Lo que sigue es el orden general.
 
-1. **Teoría (secciones 1 a 10 del resumen):** leer cada unidad y practicar con el banco de V/F (sección 17) tapando la columna de respuestas.
-2. **Desarrollo:** escribir de memoria 3 o 4 respuestas de la sección 18 en menos de 20 renglones y compararlas con el modelo.
-3. **SQL:** estudiar las reglas y patrones (sección 12), hacer la guía SQL 1 a 18 sin mirar la solución y revisar las consultas resueltas y sus trampas (sección 13).
-4. **Multiple choice y concurrencia:** resolver las secciones 14 y 15 justificando cada opción.
-5. **T-SQL:** repasar las plantillas y los ejercicios de la sección 16, más los de los parciales.
-6. **Simulacro:** resolver los finales de diciembre y julio de 2026 con las fotos y los tiempos del [plan de estudio](PLAN-DE-ESTUDIO.md). Corregirlos con la sección 21 del resumen.
-7. **El día anterior:** solo el machete (sección 19).
+1. **Por tema:** leé la teoría en su capítulo y practicá con los V/F y los desarrollos que le siguen. Tapá las respuestas antes de resolver.
+2. **Prácticos:** empezá por [SQL](01-resumen-unificado/Resumen-final-GDD.md#1-sql-y-consultas), [concurrencia](01-resumen-unificado/Resumen-final-GDD.md#2-transacciones-y-concurrencia) y [objetos](01-resumen-unificado/Resumen-final-GDD.md#3-objetos-integridad-y-seguridad). Compará tus consultas, líneas de tiempo y triggers con las resoluciones.
+3. **Simulacros y repaso:** seguí el plan y usá el [índice de corrección](01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) al terminar cada mesa. Para el repaso final, abrí el [machete](01-resumen-unificado/Resumen-final-GDD.md#machete-de-una-página).
+
 
 ---
 
