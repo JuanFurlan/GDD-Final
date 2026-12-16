@@ -7,17 +7,17 @@ Material de estudio para el final de Gestión de Datos (UTN-FRBA) · Diciembre 2
 | Tema | Qué incluye | Pág. |
 | --- | --- | ---: |
 | [0. Cómo es el final y cómo encararlo](#0-cómo-es-el-final-y-cómo-encararlo) | Puntaje, formato y estrategia | 2 |
-| [1. SQL y consultas](#1-sql-y-consultas) | JOIN, agregación, multiple choice, consultas de finales y guía | 3 |
-| [2. Transacciones y concurrencia](#2-transacciones-y-concurrencia) | ACID, anomalías, niveles de aislamiento, bloqueos e interbloqueos | 29 |
-| [3. Objetos, integridad y seguridad](#3-objetos-integridad-y-seguridad) | Permisos, vistas, constraints, procedimientos, triggers y T-SQL | 37 |
-| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 54 |
-| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 60 |
-| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 64 |
-| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 73 |
-| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 76 |
-| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 79 |
-| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 83 |
-| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 85 |
+| [1. SQL y consultas](#1-sql-y-consultas) | JOIN, agregación, equivalencias ANSI/T-SQL, consultas de finales y guía | 3 |
+| [2. Transacciones y concurrencia](#2-transacciones-y-concurrencia) | ACID, anomalías, niveles de aislamiento, bloqueos e interbloqueos | 31 |
+| [3. Objetos, integridad y seguridad](#3-objetos-integridad-y-seguridad) | Permisos, vistas, constraints, procedimientos, triggers y T-SQL | 39 |
+| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 56 |
+| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 62 |
+| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 66 |
+| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 75 |
+| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 78 |
+| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 81 |
+| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 85 |
+| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 87 |
 
 ## 0. Cómo es el final y cómo encararlo
 
@@ -62,6 +62,45 @@ Para aprobar hacen falta **6 puntos y al menos un ejercicio práctico correcto**
 - **UNION** elimina duplicados. **UNION ALL** conserva todas las filas. Ambas exigen igual cantidad de columnas y tipos compatibles. El ORDER BY del resultado combinado va al final y usa los nombres de la primera consulta.
 - Una subconsulta escalar (en el SELECT o comparada con `=`, `>`) devuelve **un valor**. Con cero filas, el valor es NULL. Con más de una fila, se produce un error.
 - División entera: `5 / 2 = 2` en SQL Server si ambos son enteros. Para porcentajes, multiplicá por `1.0` o usá CAST a DECIMAL.
+
+### Equivalencias entre ANSI SQL y SQL Server
+
+**ANSI SQL** es el estándar. **T-SQL** es el dialecto de SQL Server: comparte el núcleo que ya usaste y tiene sus propias extensiones. `SELECT`, `LEFT JOIN`, `GROUP BY`, `CASE`, `COUNT`, `EXISTS` y `CAST` se pueden usar en una consulta ANSI. La columna de SQL Server está pensada para la versión 2019 del TP. [Funciones de fecha de SQL Server 2019](https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql?view=sql-server-ver15)
+
+| Qué querés hacer | ANSI SQL | SQL Server (T-SQL) |
+| --- | --- | --- |
+| Usar un valor si falta un dato | `COALESCE(nombre, 'Sin Cliente')` | `ISNULL(nombre, 'Sin Cliente')` o `COALESCE(nombre, 'Sin Cliente')` |
+| Obtener la fecha de hoy | `CURRENT_DATE` | `CAST(GETDATE() AS date)` |
+| Obtener fecha y hora | `CURRENT_TIMESTAMP` | `GETDATE()` o `CURRENT_TIMESTAMP` |
+| Escribir una fecha fija | `DATE '2026-12-15'` | `CAST('2026-12-15' AS date)` |
+| Extraer año o mes | `EXTRACT(YEAR FROM fecha)` o `EXTRACT(MONTH FROM fecha)` | `YEAR(fecha)` o `MONTH(fecha)` |
+| Sumar o restar días | `fecha + INTERVAL '7' DAY` o `fecha - INTERVAL '7' DAY` | `DATEADD(DAY, 7, fecha)` o `DATEADD(DAY, -7, fecha)` |
+| Obtener las 5 primeras filas | `SELECT clave FROM Numeros ORDER BY clave FETCH FIRST 5 ROWS ONLY` | `SELECT TOP (5) clave FROM Numeros ORDER BY clave` |
+| Convertir un dato | `CAST(x AS DECIMAL(10,2))` | `CAST(x AS DECIMAL(10,2))` o `CONVERT(DECIMAL(10,2), x)` |
+| Tomar 3 caracteres desde el primero | `SUBSTRING(codigo FROM 1 FOR 3)` | `SUBSTRING(codigo, 1, 3)` |
+| Unir dos textos, tomando NULL como vacío | `COALESCE(a, '') \|\| COALESCE(b, '')` | `CONCAT(a, b)` |
+| Numerar filas de un resultado | `ROW_NUMBER() OVER (ORDER BY nombre, id)` | `ROW_NUMBER() OVER (ORDER BY nombre, id)` |
+
+- **Fechas.** Para reemplazar un filtro con `DATEDIFF(DAY, fecha, GETDATE())`, compará contra una fecha de corte como en el ejemplo de abajo. `DATEDIFF(DAY, ...)` cuenta cruces de medianoche. Si comparás un timestamp directamente, podés cambiar qué filas pasan cerca del límite. [DATEDIFF en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql) · [Fecha e intervalos en SQL](https://www.postgresql.org/docs/18/functions-datetime.html)
+- **Valores NULL.** Usá argumentos de tipos compatibles al pasar de `ISNULL` a `COALESCE`. En SQL Server difieren en cómo determinan el tipo de retorno. [COALESCE e ISNULL en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/coalesce-transact-sql)
+- **Restricciones del final.** El [15/12/2026](#países-numeración-alfabética-sin-row_number-15122026) prohibió `ROW_NUMBER()` explícitamente. Contá cuántas filas vienen antes y sumá 1. El [24/02/2026](../03-finales/recopilatorio/2026/final-2026-02-24.jpg) prohibió `LEFT JOIN` en su 3.a. Aplicá esas restricciones al punto que las pide. [Sintaxis estándar de FETCH](https://www.postgresql.org/docs/18/sql-select.html#SQL-LIMIT) · [Funciones de ventana del estándar](https://wiki.postgresql.org/wiki/SQL2008_windowing_queries) · [Operaciones con texto](https://www.postgresql.org/docs/18/functions-string.html)
+
+#### Ejemplo de conversión a ANSI SQL (24/02/2026)
+
+**3.a. Consigna.** Reescribí la consulta de facturas en ANSI SQL, sin `LEFT JOIN`. Debe conservar las facturas de hace más de 365 días, mostrar su número e importe y usar «Sin Cliente» cuando falta el nombre. La consulta original usaba `ISNULL`, `DATEDIFF` y `GETDATE()`. [Foto del final](../03-finales/recopilatorio/2026/final-2026-02-24.jpg)
+
+**Resolución.** Si `Clientes.codcli` identifica un solo cliente, una subconsulta correlacionada puede traer su nombre. Si no encuentra una fila, `COALESCE` usa el texto alternativo.
+
+```sql
+SELECT f.nrofactura, f.importe,
+       COALESCE((SELECT c.nombre
+                 FROM Clientes c
+                 WHERE c.codcli = f.codcli), 'Sin Cliente') AS cliente
+FROM Facturas f
+WHERE CAST(f.fecha AS DATE) < CURRENT_DATE - INTERVAL '365' DAY;
+```
+
+El `FROM Facturas` conserva las facturas sin cliente. Al convertir la columna a `DATE` y comparar con `<`, quedan las de **más de** 365 días y se excluyen las de exactamente 365 días.
 
 ### Recetario de patrones (con su ejercicio de la guía)
 
@@ -519,6 +558,27 @@ ORDER BY clave;
 **Trampas:** cada TOP elige su conjunto con su propio orden. El ORDER BY exterior presenta la salida. Si hay menos de diez claves positivas, los extremos pueden solaparse: cada clave se devuelve una vez. La versión con los IN evita el subselect en el FROM que se objetó en la corrección.
 
 [Enunciado del 19/05/2026](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) · [Corrección de mayo](../06-fuentes-actualizacion/telegram-extractos.md#19-de-mayo-de-2026--subconsultas-en-el-from) · [TOP y ORDER BY en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql)
+
+#### Países: numeración alfabética sin ROW_NUMBER (15/12/2026)
+
+**3.b. Consigna.** Con la tabla `Paises(idPais int PRIMARY KEY, Nombre varchar(50))`, escribí una consulta ANSI SQL que devuelva los países ordenados alfabéticamente con su número de fila. El enunciado prohíbe `ROW_NUMBER()` y las funciones específicas de un motor. [Foto del final del 15/12/2026](../03-finales/recopilatorio/2026/final-2026-12-15.jpg)
+
+**Resolución.** La fila actual ocupa la posición **1 + la cantidad de filas que la preceden**. Usá el mismo orden al contar y al mostrar: nombre, ID para desempatar y nombres NULL al final.
+
+```sql
+-- Dialecto: ANSI SQL
+SELECT p.idPais, p.Nombre,
+       1 + (SELECT COUNT(*)
+            FROM Paises q
+            WHERE q.Nombre < p.Nombre
+               OR (q.Nombre = p.Nombre AND q.idPais < p.idPais)
+               OR (p.Nombre IS NULL AND
+                   (q.Nombre IS NOT NULL OR q.idPais < p.idPais))) AS numero_fila
+FROM Paises p
+ORDER BY CASE WHEN p.Nombre IS NULL THEN 1 ELSE 0 END, p.Nombre, p.idPais;
+```
+
+**Para escribirlo en el final.** Si aclarás que `Nombre` está informado en todas las filas, alcanza con las dos primeras condiciones del `WHERE` y `ORDER BY p.Nombre, p.idPais`. El `ORDER BY` ordena la salida, y el `COUNT` correlacionado calcula cada número. Con Argentina y dos filas de Brasil, las posiciones son 1, 2 y 3. Contar únicamente nombres menores daría 2 para ambos Brasil.
 
 ### Verdadero o falso de SQL
 
@@ -1233,6 +1293,18 @@ END CATCH
 
 ### Práctica de objetos con finales
 
+#### Tipos de triggers: opciones múltiples (15/12/2026)
+
+**3.a. Consigna.** Marcá **todas** las afirmaciones correctas para los triggers de SQL Server. [Foto del final del 15/12/2026](../03-finales/recopilatorio/2026/final-2026-12-15.jpg)
+
+- **I.** Se puede definir más de un `INSTEAD OF` y más de un `AFTER` para la misma tabla y el mismo evento.
+- **II.** Un `INSTEAD OF` puede definirse sobre una vista.
+- **III.** Un `INSTEAD OF` se puede definir únicamente sobre vistas.
+- **IV.** Un trigger `AFTER UPDATE` y uno `INSTEAD OF UPDATE` pueden acceder a `inserted` y `deleted`.
+- **V.** Hace falta un trigger distinto para `INSERT` y para `UPDATE`.
+
+**Resolución.** Las correctas son **II y IV**. Para un mismo evento, la tabla puede tener varios `AFTER` y como máximo un `INSTEAD OF` (I es falsa). `INSTEAD OF` se admite en tablas y vistas (III es falsa). Un solo trigger puede declarar `AFTER INSERT, UPDATE` o `INSTEAD OF INSERT, UPDATE` (V es falsa). En un `UPDATE`, `deleted` contiene las filas anteriores e `inserted` las nuevas. [CREATE TRIGGER en SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-trigger-transact-sql)
+
 #### Usuarios e Ingresos: borrado en cascada (diciembre de 2026)
 
 ![Usuarios e Ingresos relacionados por idUsuario](diagramas/usuarios-ingresos.svg)
@@ -1354,6 +1426,7 @@ Tapá la última columna, decidí y justificá cada respuesta en una frase.
 | 41 | Un DBLink es bidireccional. | **F.** Es unidireccional; para ambos sentidos se necesitan dos |
 | 43 | Consistencia e integridad son lo mismo. | **F.** Integridad son reglas que deben cumplir los datos; consistencia es pasar de datos válidos a datos válidos, vistos igual por todos |
 | 46 | Una columna UNIQUE puede tener muchas filas con NULL (SQL Server). | **F.** En SQL Server admite un solo NULL |
+| — | Un esquema no puede tener un propietario distinto del de la base de datos (15/12/2026) | **F.** SQL Server permite asignar otro usuario o rol de la base como propietario del esquema con `CREATE SCHEMA ... AUTHORIZATION`. [CREATE SCHEMA](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-schema-transact-sql) |
 | — | En una tabla no se puede definir más de un trigger por evento (20/02/2024) | **F.** Puede haber varios AFTER por evento. Solo hay un **INSTEAD OF** por evento (22/12/2022) |
 | — | Las funciones de usuario no permiten INSERT, DELETE ni UPDATE en su cuerpo (23/07/2024) | **V.** No pueden modificar tablas de la base, salvo variables de tabla locales |
 | — | UNIQUE y PRIMARY KEY son lo mismo (2022–2023) | **F.** UNIQUE admite un NULL (en SQL Server) y puede haber varios por tabla; la PK es una sola y no admite NULL |
@@ -2059,7 +2132,7 @@ Tapá la última columna, decidí y justificá cada respuesta en una frase.
 
 | # | Afirmación | Respuesta y justificación |
 | --- | --- | --- |
-| 1 | Un barrido simétrico sobre un ABB devuelve un conjunto ordenado de datos. *(final)* | **V.** Inorden (izquierda, raíz, derecha) visita primero los menores, después la raíz y después los mayores, en cada nodo: sale ordenado ascendente |
+| 1 | Un barrido simétrico sobre un ABB devuelve un conjunto ordenado de datos. *(Julio de 2022 y 15/12/2026)* | **V.** Inorden (izquierda, raíz, derecha) visita primero los menores, después la raíz y después los mayores, en cada nodo: sale ordenado ascendente |
 | 2 | Quick sort tiene siempre el mismo orden de complejidad (constante). *(final)* | **F.** Promedio O(n log n) con el pivot en el medio; peor caso O(n²) con el pivot en un extremo (datos ordenados o inversos) |
 | 4 | Heapsort siempre es más rápido que burbuja para ordenar datos desordenados. *(final)* | **F.** "Siempre" lo hace falso: con datos ya ordenados (o casi), burbuja es O(n) y heapsort O(n log n). En el caso promedio sí gana heapsort |
 | 5 | El barrido simétrico solo puede hacerse en árboles binarios. | **V.** Requiere un hijo izquierdo y uno derecho para poner la raíz en el medio |
@@ -2083,6 +2156,14 @@ Escribí tu respuesta dentro del límite de la mesa. Comparala con el modelo.
 #### Desarrollo 7. Explique estabilidad e in situ en los métodos de ordenamiento
 
 Un método es estable si mantiene el orden relativo original de los registros con igual clave; permite ordenar por claves múltiples (primero por nombre y después, estable, por apellido). Son estables burbuja, inserción y merge; no lo son quick, heap y shell. Un método es in situ si ordena sobre la misma estructura, con memoria extra pequeña y constante (la salida pisa la entrada); lo son burbuja, selección, inserción, shell, quick (solo una pila auxiliar) y heap; merge no, porque necesita memoria proporcional a n.
+
+#### Tres algoritmos de ordenamiento (15/12/2026)
+
+**2.b. Consigna.** Enumerá y explicá al menos tres métodos de ordenamiento en no más de 30 renglones. [Foto del final del 15/12/2026](../03-finales/recopilatorio/2026/final-2026-12-15.jpg)
+
+- **Burbuja:** recorre el vector comparando vecinos e intercambia los que están invertidos. Cada pasada mueve un extremo a su lugar. Su costo promedio y peor es O(n²).
+- **Quick Sort:** elige un pivote, particiona el vector alrededor de su valor y ordena recursivamente las particiones. Promedio O(n log n), peor caso O(n²).
+- **Merge Sort:** divide el vector en mitades hasta que cada parte tiene un elemento y después mezcla las partes ordenadas. Su costo es O(n log n) y, para arreglos, usa memoria auxiliar.
 
 ## 7. Compresión y Huffman
 
@@ -2229,7 +2310,7 @@ Separa la base en tres niveles. El externo contiene las múltiples vistas de los
 
 #### Desarrollo 15. Explique la funcionalidad de checksum
 
-*(09/12/2025)* Se calcula un valor de control a partir de los datos y se lo almacena o transmite junto a ellos. Al recuperarlos se vuelve a calcular con el mismo algoritmo. Si los valores difieren, se detectó una alteración. Por ejemplo, una página de disco puede llevar un valor de control para detectar corrupción al leerla. Los valores coincidentes ofrecen una verificación con las limitaciones del algoritmo, ya que puede haber colisiones.
+*(09/12/2025 y 15/12/2026)* Se calcula un valor de control a partir de los datos y se lo almacena o transmite junto a ellos. Al recuperarlos se vuelve a calcular con el mismo algoritmo. Si los valores difieren, se detectó una alteración. Por ejemplo, una página de disco puede llevar un valor de control para detectar corrupción al leerla. Los valores coincidentes ofrecen una verificación con las limitaciones del algoritmo, ya que puede haber colisiones.
 
 #### Desarrollo 18. ¿Qué hace que una base de datos sea relacional?
 
@@ -2358,6 +2439,14 @@ Resolvé el enunciado completo con el tiempo del [plan de estudio](../PLAN-DE-ES
 | 1.a y 1.b | [V/F de acceso a datos](#verdadero-o-falso-de-acceso-a-datos) y [V/F de árboles y ordenamiento](#verdadero-o-falso-de-árboles-y-ordenamiento) |
 | 2.a y 2.b | [Hashing y árbol B/B+](#desarrollo-1-compare-hashing-y-árbol-b-como-métodos-de-acceso-a-datos) y [objetos de seguridad](#desarrollo-13-mencione-dos-objetos-de-base-de-datos-que-pueden-brindar-seguridad-y-explique-cómo-los-usaría) |
 | 3.a y 3.b | [Autojoin de Carreras](#carreras-y-caballos-autojoin-28072026) y [regla de posición y cantidad](#carreras-y-caballos-posición-y-cantidad-de-participantes-28072026) |
+
+### Mesa del 15/12/2026
+
+- **V/F:** [propietario de un esquema](#verdadero-o-falso-de-objetos-e-integridad) y [barrido simétrico de un ABB](#verdadero-o-falso-de-árboles-y-ordenamiento).
+- **Desarrollo:** [checksum](#desarrollo-15-explique-la-funcionalidad-de-checksum) y [tres algoritmos de ordenamiento](#tres-algoritmos-de-ordenamiento-15122026).
+- **Práctica:** [tipos de triggers, varias respuestas](#tipos-de-triggers-opciones-múltiples-15122026) y [numerar países en ANSI SQL](#países-numeración-alfabética-sin-row_number-15122026).
+
+[Foto del final del 15/12/2026](../03-finales/recopilatorio/2026/final-2026-12-15.jpg)
 
 ### Otras consignas de finales
 

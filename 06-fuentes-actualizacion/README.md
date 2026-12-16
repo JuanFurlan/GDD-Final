@@ -1,13 +1,14 @@
 # Fuentes del resumen y del plan de diciembre de 2026
 
-Las fotos se copiaron del export del grupo de Telegram de GDD UTN-FRBA. Los nombres indican la fecha de la mesa cuando se conoce y, en el caso de diciembre de 2026, la fecha en que se compartió la foto. Para practicar están los [enunciados transcritos de los dos simulacros](../03-finales/enunciados/Simulacros-2026.md). El [índice de corrección del resumen](../01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) enlaza a las resoluciones de los dos simulacros.
+Las fotos se copiaron del export del grupo de Telegram de GDD UTN-FRBA. Los nombres indican la fecha de la mesa cuando se conoce. La foto de Usuarios e Ingresos se identifica por la fecha en que se compartió. Para practicar están los [enunciados transcritos de los dos simulacros](../03-finales/enunciados/Simulacros-2026.md). El [índice de corrección del resumen](../01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) enlaza a las resoluciones de los dos simulacros.
 
-El [recuento de 15 finales de 2025–2026](recuento-2025-2026.md) muestra qué consignas respaldan las prioridades del plan.
+El [recuento de 16 finales de 2025–2026](recuento-2025-2026.md) muestra qué consignas respaldan las prioridades del plan.
 
 ## Enunciados de finales
 
 | Mesa | Copia en el repo | Origen en el export y uso |
 | --- | --- | --- |
+| **15/12/2026** | [Enunciado completo](../03-finales/recopilatorio/2026/final-2026-12-15.jpg) | Foto añadida a `Chat Grupo Telegram/photos/photo_2026-12-16_19-37-54.jpg`. Fecha de la mesa informada al compartirla. Triggers, numeración ANSI SQL, checksum y ordenamiento |
 | **Diciembre de 2026** | [Enunciado completo](../03-finales/recopilatorio/2026/final-2026-12-compartido-03.jpg) | `photo_212@03-12-2026_12-02-04.jpg`, mensaje 4523. Simulacro 1, Usuarios e Ingresos |
 | **28/07/2026** | [Enunciado completo](../03-finales/recopilatorio/2026/final-2026-07-28.jpg) | `photo_211@29-07-2026_01-09-26.jpg`, mensaje 4440. Simulacro 2, Carreras y Caballos |
 | 19/05/2026 | [Enunciado](../03-finales/recopilatorio/2026/final-2026-05-19.jpg) · [Corrección compartida](telegram-extractos.md#19-de-mayo-de-2026--subconsultas-en-el-from) | `photo_180@20-05-2026_14-31-06.jpg`, mensaje 4060. Claves positivas y lectura sucia |
