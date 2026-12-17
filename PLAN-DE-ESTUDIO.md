@@ -2,7 +2,8 @@
 
 ## Contexto
 
-- **Examen:** martes 22 de diciembre de 2026 a las 19 h. Tenemos **1,5 h por día de semana**, **3 h el sábado y el domingo** y **5 h de estudio el martes 22**, dentro de la franja de 9 a 16. En total, unas **18,5 h**.
+- **Examen:** martes 22 de diciembre de 2026 a las 19 h.
+- **Replanificado el jueves 17 a la noche:** quedaron pendientes los dos últimos bloques del miércoles 16 y todo el jueves 17 (1 h 50 min en total). Para recuperarlos sin perder temas, se sumaron horas: **viernes 18: 2,5 h**, **sábado 19: 4 h**, **domingo 20: 3,5 h**, **lunes 21: 1,5 h** y **martes 22: 5 h** (de 9 a 16). Desde el viernes quedan unas **16,5 h**.
 - **Aprobación:** mínimo **6 puntos y al menos un práctico correcto**. Hay dos V/F (+1 o −1 cada uno), dos desarrollos y dos prácticos (2 puntos cada uno). Seguir la hoja para saber qué justificar, cuántos renglones usar y qué dialecto pide el ejercicio. Cuando se escribe código, indicar el motor.
 - **Material de trabajo:** [resumen unificado en PDF](01-resumen-unificado/Resumen-final-GDD.pdf) o [Markdown](01-resumen-unificado/Resumen-final-GDD.md). Cada capítulo reúne teoría, enunciados y correcciones del tema. El **machete está en la pág. 87** y el [índice de corrección de simulacros](01-resumen-unificado/Resumen-final-GDD.md#10-simulacros-repaso-y-fuentes) en la **pág. 85**.
 
@@ -37,7 +38,7 @@ El plan combina el **recuento aproximado original de 2018–2024** con un **recu
 
 Seguí las filas de tu día de arriba abajo. Las páginas corresponden a la edición del PDF organizada por tema. En los bloques de práctica, resolvé primero y abrí la página de corrección al terminar.
 
-### Martes 15 — SQL base (1,5 h)
+### Martes 15 — SQL base (1,5 h) · hecho
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
@@ -46,51 +47,50 @@ Seguí las filas de tu día de arriba abajo. Las páginas corresponden a la edic
 | 30 min | Final | Resolvé el 3.a del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg) en **pág. 15**. Probá con 2 materiales y 3 productos antes de leer la resolución. Repetí el patrón con el MC 3 de **pág. 8** y corregí en **pág. 10** |
 | 15 min | Final | Resolvé el 3.b del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg) en **pág. 19**. Probá qué pasa con menos de diez claves positivas y corregí debajo de la consigna |
 
-### Miércoles 16 — Transacciones y concurrencia (1,5 h)
+### Miércoles 16 — Transacciones y concurrencia · hecho en parte
+
+Se hicieron la lectura del capítulo 2 (págs. 31–33) y los ejercicios 1 a 4 de págs. 34–35. **Los dos bloques que quedaron (3.b del 03/03/2026 y V/F 51 a 53) pasan al viernes 18.**
+
+### Jueves 17 — Integridad y objetos de BD · pendiente
+
+No se llegó a estudiar. **Todo el bloque (capítulo 3, plantillas de trigger, 3.a del 15/12/2026 y desarrollos 13 y 10) pasa al viernes 18.**
+
+### Viernes 18 — Cierre de concurrencia, integridad y objetos, y comienzo de acceso a datos (2,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 40 min | Leer | Leé **págs. 31–33 (capítulo 2)** de corrido: ACID, anomalías, aislamiento, bloqueos S/U/X e interbloqueo. Usá el ejemplo del desarrollo 3 en **pág. 38** |
-| 30 min | Hacer | **págs. 34–35, ejercicios 1 a 4.** Marcá cuándo cada sesión toma y libera S, y cuándo necesita X. Corregí en **pág. 35** |
-| 10 min | Final | Para el 3.b del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg), usá **pág. 36**. Antes de corregir, compará REPEATABLE READ con el caso SERIALIZABLE del ejercicio 1 |
-| 10 min | V/F | Hacé los V/F 51 a 53 en **pág. 37**. Dibujá de memoria el cuadro de aislamiento y resolvé el 3.a del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg) en **pág. 37** |
+| 10 min | Final (pendiente del 16) | Para el 3.b del [03/03/2026](03-finales/recopilatorio/2026/final-2026-03-03.jpg), usá **pág. 36**. Antes de corregir, compará REPEATABLE READ con el caso SERIALIZABLE del ejercicio 1 |
+| 10 min | V/F (pendiente del 16) | Hacé los V/F 51 a 53 en **pág. 37**. Dibujá de memoria el cuadro de aislamiento y resolvé el 3.a del [19/05/2026](03-finales/recopilatorio/2026/final-2026-05-19.jpg) en **pág. 37** |
+| 35 min | Leer (del 17) | Leé **págs. 39–41 (capítulo 3)** de corrido: permisos e integridad, vistas, procedimientos, CHECK y triggers. Anotá qué problema resuelve cada objeto, con un ejemplo |
+| 20 min | Escribir (del 17) | **pág. 43**. Mirá las plantillas de AFTER e INSTEAD OF y escribilas de memoria. Para INSERT, UPDATE y DELETE, anotá qué contienen inserted y deleted. Comprobalo en **pág. 41** |
+| 10 min | Pausa | |
+| 15 min | Práctica (del 17) | Resolvé el **3.a del 15/12/2026** (varias opciones de triggers, **pág. 44**). Si te queda tiempo, seguí con los V/F 32 a 39 en **págs. 47–49** |
+| 20 min | Desarrollo (del 17) | Explicá dos objetos que sirven para dar seguridad y cómo se preserva la integridad con constraints y triggers. Corregí con los desarrollos 13 y 10 en **pág. 49** |
+| 30 min | Leer y dibujar (acceso a datos, 1.ª parte) | Leé **págs. 56–59 (capítulo 4)**: árbol B/B+, hashing, igualdad y rango. Dibujá un split y una fusión con el [apunte de acceso a datos](06-fuentes-actualizacion/cursada/acceso-a-datos-1c-2024.pdf). Si no llegás a dibujar, el dibujo pasa al primer bloque del sábado |
 
-### Jueves 17 — Integridad y objetos de BD (1,5 h)
-
-| Tiempo | Qué | Detalle |
-| --- | --- | --- |
-| 35 min | Leer | Leé **págs. 39–41 (capítulo 3)** de corrido: permisos e integridad, vistas, procedimientos, CHECK y triggers. Anotá qué problema resuelve cada objeto, con un ejemplo |
-| 20 min | Escribir | **pág. 43**. Mirá las plantillas de AFTER e INSTEAD OF y escribilas de memoria. Para INSERT, UPDATE y DELETE, anotá qué contienen inserted y deleted. Comprobalo en **pág. 41** |
-| 15 min | V/F | Resolvé el **3.a del 15/12/2026** (varias opciones de triggers, **pág. 44**). Si te queda tiempo, seguí con los V/F 32 a 39 en **págs. 47–49** |
-| 20 min | Desarrollo | Explicá dos objetos que sirven para dar seguridad y cómo se preserva la integridad con constraints y triggers. Corregí con los desarrollos 13 y 10 en **pág. 49** |
-
-### Viernes 18 — Acceso a datos (1,5 h)
+### Sábado 19 — Cierre de acceso a datos, SQL a fondo y triggers (4 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
-| 45 min | Leer y dibujar | Leé **págs. 56–59 (capítulo 4)**: árbol B/B+, hashing, igualdad y rango. Dibujá un split y una fusión con el [apunte de acceso a datos](06-fuentes-actualizacion/cursada/acceso-a-datos-1c-2024.pdf) |
-| 15 min | V/F | Hacé los **V/F 22 a 31** en **pág. 60**. Explicá en una línea qué es una colisión y por qué B+ permite recorrer un rango |
-| 30 min | Desarrollo | Compará hashing y árbol B/B+, explicá split y fusión y describí cuándo conviene un índice y qué buscar en el plan de ejecución. Para los últimos dos usá el 2.a y el 2.b del [24/02/2026](03-finales/recopilatorio/2026/final-2026-02-24.jpg). Corregí con los desarrollos 1, 14 y 17 en **pág. 61** |
-
-### Sábado 19 — SQL a fondo y triggers (3 h)
-
-| Tiempo | Qué | Detalle |
-| --- | --- | --- |
+| 15 min | V/F (acceso a datos, 2.ª parte) | Hacé los **V/F 22 a 31** en **pág. 60**. Explicá en una línea qué es una colisión y por qué B+ permite recorrer un rango |
+| 30 min | Desarrollo (acceso a datos) | Compará hashing y árbol B/B+, explicá split y fusión y describí cuándo conviene un índice y qué buscar en el plan de ejecución. Para los últimos dos usá el 2.a y el 2.b del [24/02/2026](03-finales/recopilatorio/2026/final-2026-02-24.jpg). Corregí con los desarrollos 1, 14 y 17 en **pág. 61** |
+| 10 min | Pausa | |
 | 20 min | Leer | Consultá la **tabla ANSI SQL/T-SQL de pág. 4** y hacé el **3.b del 15/12/2026** en **pág. 20**. Probá con dos nombres iguales. Para repasar LEFT JOIN y COUNT, usá los MC 2 a 4 en **págs. 7–8** |
 | 50 min | Hacer | Resolvé la vista de último ingreso del [final de septiembre de 2025](03-finales/recopilatorio/2025/final-2025-09-25.jpg) y la consulta sin subselects del [09/12/2025, práctica](03-finales/recopilatorio/2025/final-2025-12-09-practica.jpg). En **págs. 11–13** están las consignas, sus modelos y las resoluciones. Probá con usuarios y alumnos sin coincidencias |
 | 20 min | Final | Hacé los puntos 3.a y 3.b de Persona en **págs. 14–15**. Usá la consulta del 10/12/2024 para comparar JOIN interno y LEFT JOIN |
-| 10 min | Pausa |  |
+| 10 min | Pausa | |
 | 20 min | Leer | Repasá las plantillas de trigger en **pág. 43** y el ejercicio T-SQL 4 en **págs. 51–52**. Pensá cómo validar el estado de la tabla después de UPDATE o DELETE |
 | 50 min | Triggers | Escribí el 3.a del [30/07/2024](<03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) (borrado en cascada) y el 3.b del [17/12/2024](<03-finales/recopilatorio/2024/final 17-12-24.JPG>) (restricción de laboratorios). Probá una sentencia que afecte varias filas. Corregí en **pág. 47** |
-| 10 min | Margen | Completar la corrección y anotar los dos errores que más se repitieron |
+| 15 min | Margen | Completar la corrección y anotar los dos errores que más se repitieron. Si el viernes quedaron los V/F 32 a 39 sin hacer, hacelos acá |
 
-### Domingo 20 — Teoría de respaldo y simulacro 1 (3 h)
+### Domingo 20 — Repaso cruzado, teoría de respaldo y simulacro 1 (3,5 h)
 
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
+| 30 min | Repaso cruzado | Como los capítulos 2 a 4 se vieron comprimidos, antes del simulacro: dibujá de memoria el cuadro de aislamiento y la compatibilidad S/X (**págs. 31–33**), escribí una plantilla de trigger AFTER sin mirar (**pág. 43**) y decí en voz alta hashing vs. árbol B/B+ (**pág. 61**). Corregí solo lo que falle |
 | 40 min | Leer | **págs. 82–83 (capítulo 9).** Repasá modelo estrella, hechos y dimensiones, Data Mining y ETL. Anotá una definición y un ejemplo para checksum (**pág. 79**) y snapshot (**págs. 39–41**) |
 | 20 min | Desarrollo | Explicá modelo estrella, qué detecta un checksum y para qué sirve Data Mining, con un ejemplo de cada uno. Corregí con **págs. 82–83** y con los desarrollos 15 y 16 en **pág. 80** y **pág. 84** |
-| 10 min | Pausa |  |
+| 10 min | Pausa | |
 | 1 h 20 min | **Simulacro 1** | Resolver completo el [final de diciembre de 2026](03-finales/enunciados/Simulacros-2026.md#diciembre-de-2026--usuarios-e-ingresos). Tener a mano solo el enunciado durante el simulacro |
 | 30 min | Corrección | Usá la **pág. 85** como índice para corregir los V/F, los desarrollos 13 y 14 y los dos prácticos. Registrá el puntaje y cuántos prácticos están completos |
 
@@ -121,11 +121,11 @@ Si el simulacro dio **menos de 6 o ningún práctico correcto**, usá los mismos
 
 | Final | Cuándo | Qué hacer |
 | --- | --- | --- |
-| 03/03/2026 y 19/05/2026 | Martes 15 y miércoles 16 | Envíos y claves positivas en **pág. 15** y **pág. 19**. Interbloqueo y saldo en **págs. 36–37** |
-| 24/02/2026 | Viernes 18 | Plan de ejecución, split y fusión. Desarrollos 14 y 17 |
+| 03/03/2026 y 19/05/2026 | Martes 15 y viernes 18 | Envíos y claves positivas en **pág. 15** y **pág. 19**. Interbloqueo y saldo en **págs. 36–37** |
+| 24/02/2026 | Sábado 19 | Plan de ejecución, split y fusión. Desarrollos 14 y 17 |
 | Septiembre de 2025 y 09/12/2025 | Sábado 19 | Último ingreso y agregación sin subconsultas |
 | 30/07/2024 y 17/12/2024 | Sábado 19 | Triggers de cascada y de validación como práctica previa |
-| [15/12/2026](03-finales/recopilatorio/2026/final-2026-12-15.jpg) | Jueves 17 y sábado 19 | Opciones múltiples de triggers (**pág. 44**) y numeración de países en ANSI SQL (**pág. 20**) |
+| [15/12/2026](03-finales/recopilatorio/2026/final-2026-12-15.jpg) | Viernes 18 y sábado 19 | Opciones múltiples de triggers (**pág. 44**) y numeración de países en ANSI SQL (**pág. 20**) |
 | **Diciembre de 2026** | **Domingo 20** | **Simulacro 1 completo.** Índice de corrección en **pág. 85** |
 | **28/07/2026** | **Martes 22** | **Simulacro 2 completo.** Índice de corrección en **pág. 85** |
 
