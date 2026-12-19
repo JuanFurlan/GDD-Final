@@ -10,14 +10,14 @@ Material de estudio para el final de Gestión de Datos (UTN-FRBA) · Diciembre 2
 | [1. SQL y consultas](#1-sql-y-consultas) | JOIN, agregación, equivalencias ANSI/T-SQL, consultas de finales y guía | 3 |
 | [2. Transacciones y concurrencia](#2-transacciones-y-concurrencia) | ACID, anomalías, niveles de aislamiento, bloqueos e interbloqueos | 26 |
 | [3. Objetos, integridad y seguridad](#3-objetos-integridad-y-seguridad) | Permisos, vistas, constraints, procedimientos, triggers y T-SQL | 33 |
-| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 48 |
-| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 54 |
-| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 58 |
-| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 66 |
-| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 69 |
-| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 72 |
-| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 76 |
-| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 77 |
+| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 49 |
+| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 55 |
+| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 59 |
+| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 67 |
+| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 70 |
+| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 73 |
+| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 77 |
+| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 78 |
 
 ## 0. Cómo es el final y cómo encararlo
 
@@ -1111,7 +1111,7 @@ En la variante, con READ COMMITTED A lee primero 100 y luego 70 (**lectura no re
 
 #### INSERT y clave primaria duplicada (30/07/2024)
 
-**3.b. Consigna.** Con el modelo País–Provincia de [País: cinco primeros y cinco últimos](#país-cinco-primeros-y-cinco-últimos-julio-de-2022), elegí qué pasa al ejecutar esta secuencia. Suponé que las sentencias son válidas y que esas claves todavía no existen. [Foto del final](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · [Corrección de la cátedra](<../03-finales/recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>)
+**3.b. Consigna.** Con el modelo País–Provincia de [País: cinco primeros y cinco últimos](#país-cinco-primeros-y-cinco-últimos-julio-de-2022), elegí qué pasa al ejecutar esta secuencia. Suponé que las sentencias son válidas y que esas claves todavía no existen. [Foto del final](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · [Corrección de la cátedra](<../03-finales/recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>) · El 3.a de este final está en [Borrado de provincia en cascada](#borrado-de-provincia-en-cascada-30072024).
 
 | Tiempo | Proceso A | Proceso B |
 | --- | --- | --- |
@@ -1395,13 +1395,50 @@ Según el enunciado de 2019, hay como máximo un puesto 1 por carrera. Los parti
 
 **Resolución.** Adaptá el [trigger de posición y cantidad](#carreras-y-caballos-posición-y-cantidad-de-participantes-28072026) a **Caballos** para INSERT y UPDATE. Agrupá por `IdCarrera` en las carreras afectadas de inserted y deleted. Filtrá `Puesto IS NOT NULL` antes de agrupar. Rechazá la sentencia si algún grupo cumple `MIN(Puesto) <> 1 OR MAX(Puesto) <> COUNT(*) OR COUNT(DISTINCT Puesto) <> COUNT(*)`. Así detectás un mínimo inválido, huecos o puestos repetidos. Si todos los puestos son NULL, la carrera todavía no tiene posiciones asignadas.
 
+#### Borrado de provincia en cascada (30/07/2024)
+
+**3.a. Consigna.** Dado el siguiente modelo de datos, cree el/los objetos de base de datos necesarios para implementar la posibilidad de poder borrar una **Provincia** con un comando DELETE. En la hoja del examen decía "Ciudad", tachado y corregido a mano por "Provincia". [Foto del final](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) · [Corrección de la cátedra](<../03-finales/recopilatorio/2024/FINAL 30-07-24/resolucionCatedra.txt>)
+
+![País se relaciona con Provincia por IDPAIS y Provincia con Ciudad por IDPCIA](diagramas/paises-provincias-ciudades.svg)
+
+| Tabla | Columnas | Relación |
+| --- | --- | --- |
+| Pais | IDPAIS integer (PK), DETALLE varchar(20) | Un país tiene 0..N provincias |
+| Provincia | IDPCIA integer (PK), IDPAIS integer (FK a Pais), HABITANTES integer | Una provincia tiene 0..N ciudades |
+| Ciudad | IDCIUDAD integer (PK), IDPCIA integer (FK a Provincia), NOMBRE varchar(20) | Cada ciudad pertenece a una provincia |
+
+**Resolución.** Un DELETE directo sobre una provincia con ciudades falla por la FK de Ciudad. Según la cátedra, había que interceptarlo con un trigger INSTEAD OF DELETE que borre primero las ciudades y después las provincias.
+
+```sql
+-- Motor: SQL Server
+CREATE TRIGGER tr_borrar_provincia ON Provincia
+INSTEAD OF DELETE
+AS
+BEGIN
+    -- 1) las ciudades de TODAS las provincias que se quieren borrar
+    DELETE FROM Ciudad
+    WHERE IDPCIA IN (SELECT IDPCIA FROM deleted);
+
+    -- 2) las provincias (este DELETE no vuelve a disparar el INSTEAD OF)
+    DELETE FROM Provincia
+    WHERE IDPCIA IN (SELECT IDPCIA FROM deleted);
+END
+```
+
+- **Trigger, no stored procedure:** la consigna pide que funcione con un `DELETE` común sobre Provincia. Un SP obligaría a llamar a `EXEC` en lugar de DELETE.
+- **Varias filas:** `IN (SELECT IDPCIA FROM deleted)` cubre un DELETE que borre muchas provincias a la vez. Usar una variable con un solo IDPCIA está mal.
+- **Orden:** primero Ciudad y después Provincia, porque la FK impide borrar la provincia mientras tenga ciudades.
+- **INSTEAD OF y no AFTER:** un AFTER DELETE nunca llega a ejecutarse, porque el DELETE de la provincia falla antes por la FK.
+
+**Alternativa:** definir la FK de Ciudad con `ON DELETE CASCADE`. Es válida, pero cambia la estructura de la tabla; la cátedra pidió el trigger. El 3.b de este final está en [INSERT y clave primaria duplicada](#insert-y-clave-primaria-duplicada-30072024).
+
 #### Borrado de provincia, laboratorios y otras reglas
 
 **Consigna.** Para cada fila, abrí el enunciado para ver el modelo y escribí el trigger completo en SQL Server. Probalo con una sentencia que afecte varias filas y con un caso en el que la operación deba rechazarse.
 
 | Final y modelo | Qué implementar | Resolución |
 | --- | --- | --- |
-| [30/07/2024](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) | Permitir eliminar una provincia con un DELETE. En el modelo, Ciudad referencia a Provincia | `INSTEAD OF DELETE` en Provincia: `DELETE FROM Ciudad WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)` y después `DELETE FROM Provincia WHERE IDPCIA IN (SELECT IDPCIA FROM deleted)`. Debe soportar el borrado de varias filas |
+| [30/07/2024](<../03-finales/recopilatorio/2024/FINAL 30-07-24/Final 30.07.24.jpg>) | Permitir eliminar una provincia con un DELETE. En el modelo, Ciudad referencia a Provincia | Ver [Borrado de provincia en cascada](#borrado-de-provincia-en-cascada-30072024) |
 | [17/12/2024](<../03-finales/recopilatorio/2024/final 17-12-24.JPG>) | Una materia no puede estar el mismo día en laboratorios distintos (sin cambiar la estructura) | `AFTER INSERT, UPDATE` en Horario: si existe `Horario h JOIN inserted i ON h.materia_id = i.materia_id AND h.dia_id = i.dia_id AND h.labo_id <> i.labo_id`, entonces RAISERROR y ROLLBACK |
 | [10/12/2024](<../03-finales/recopilatorio/2024/final 10-12-24.txt>) · [modelo de Persona](#persona-y-su-padre-abril-y-octubre-de-2024) | Impedir ciclos padre-hijo, incluidos los indirectos | `AFTER INSERT, UPDATE` en Persona y una función que sube por `su_padre_es` desde el padre nuevo. Si llega a la persona, hay ciclo: ROLLBACK |
 | [23/07/2024](../03-finales/recopilatorio/2024/final-23-07-24.jpg) | Bloquear al usuario tras 3 logins fallidos en el día | Trigger en Login que cuenta los fallidos del día del usuario y actualiza su estado. Hay que considerar accesos concurrentes |
