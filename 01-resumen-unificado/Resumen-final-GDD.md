@@ -8,16 +8,16 @@ Material de estudio para el final de Gestión de Datos (UTN-FRBA) · Diciembre 2
 | --- | --- | ---: |
 | [0. Cómo es el final y cómo encararlo](#0-cómo-es-el-final-y-cómo-encararlo) | Puntaje, formato y estrategia | 2 |
 | [1. SQL y consultas](#1-sql-y-consultas) | JOIN, agregación, equivalencias ANSI/T-SQL, consultas de finales y guía | 3 |
-| [2. Transacciones y concurrencia](#2-transacciones-y-concurrencia) | ACID, anomalías, niveles de aislamiento, bloqueos e interbloqueos | 31 |
-| [3. Objetos, integridad y seguridad](#3-objetos-integridad-y-seguridad) | Permisos, vistas, constraints, procedimientos, triggers y T-SQL | 39 |
-| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 56 |
-| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 62 |
-| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 66 |
-| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 75 |
-| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 78 |
-| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 81 |
-| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 85 |
-| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 87 |
+| [2. Transacciones y concurrencia](#2-transacciones-y-concurrencia) | ACID, anomalías, niveles de aislamiento, bloqueos e interbloqueos | 26 |
+| [3. Objetos, integridad y seguridad](#3-objetos-integridad-y-seguridad) | Permisos, vistas, constraints, procedimientos, triggers y T-SQL | 33 |
+| [4. Índices, hashing y árboles B](#4-índices-hashing-y-árboles-b) | Árbol B/B+, colisiones, split, fusión y plan de ejecución | 48 |
+| [5. Grafos](#5-grafos) | Clasificación, representación, recorridos y caminos | 54 |
+| [6. Árboles, complejidad y ordenamiento](#6-árboles-complejidad-y-ordenamiento) | ABB, AVL, barridos, complejidad y métodos de ordenamiento | 58 |
+| [7. Compresión y Huffman](#7-compresión-y-huffman) | Tabla de frecuencias, árbol de Huffman y codificación | 66 |
+| [8. Modelo relacional y DBMS](#8-modelo-relacional-y-dbms) | ANSI/SPARC, backup, recuperación y checksum | 69 |
+| [9. Business Intelligence, OLAP y Data Warehouse](#9-business-intelligence-olap-y-data-warehouse) | OLTP, modelo estrella, ETL, staging y Data Mining | 72 |
+| [10. Simulacros, repaso y fuentes](#10-simulacros-repaso-y-fuentes) | Enunciados y guía de corrección de las dos mesas de 2026 | 76 |
+| [Machete de una página](#machete-de-una-página) | Tablas y reglas para el repaso final | 77 |
 
 ## 0. Cómo es el final y cómo encararlo
 
@@ -1521,7 +1521,7 @@ END
 
 #### T-SQL 4. Guía 10: borrar un artículo solo si no tiene stock (INSTEAD OF DELETE)
 
-**Consigna.** Interceptá el DELETE en Producto. Por cada artículo solicitado, conservá el que tenga stock positivo en algún depósito y avisá si hubo alguno. Para los demás, borrá primero sus filas de STOCK y después el producto. El DELETE puede afectar varias filas.
+**Consigna.** Interceptá el DELETE en Producto. Si alguno de los artículos solicitados tiene stock positivo en algún depósito, cancelá la operación completa y emití un mensaje de error. Si ninguno tiene stock, borrá primero sus filas de STOCK y después el producto. El DELETE puede afectar varias filas.
 
 **Resolución.**
 
@@ -1529,20 +1529,22 @@ END
 CREATE TRIGGER tr_borrar_producto ON Producto INSTEAD OF DELETE
 AS
 BEGIN
-    IF EXISTS (SELECT 1 FROM deleted d JOIN STOCK s ON s.stoc_producto = d.prod_codigo
+    IF EXISTS (SELECT 1 FROM deleted d
+               JOIN STOCK s ON s.stoc_producto = d.prod_codigo
                WHERE s.stoc_cantidad > 0)
-        RAISERROR('Hay artículos con stock: esos no se borran', 16, 1);
+    BEGIN
+        RAISERROR('Hay artículos con stock: no se borra ninguno', 16, 1);
+        ROLLBACK TRANSACTION;
+        RETURN;
+    END
 
-    -- Primero las filas de STOCK en cero (la FK impide borrar el producto antes)
-    DELETE s FROM STOCK s JOIN deleted d ON d.prod_codigo = s.stoc_producto
-    WHERE d.prod_codigo NOT IN (SELECT stoc_producto FROM STOCK WHERE stoc_cantidad > 0);
-
-    DELETE p FROM Producto p JOIN deleted d ON d.prod_codigo = p.prod_codigo
-    WHERE d.prod_codigo NOT IN (SELECT stoc_producto FROM STOCK WHERE stoc_cantidad > 0);
+    -- Si llegó acá, ninguno tiene stock positivo
+    DELETE s FROM STOCK s JOIN deleted d ON d.prod_codigo = s.stoc_producto;
+    DELETE p FROM Producto p JOIN deleted d ON d.prod_codigo = p.prod_codigo;
 END
 ```
 
-**Mejora sobre la solución original:** funciona para un DELETE de muchas filas sin cursor y no necesita deshabilitar la FK.
+**Por qué no hace falta filtrar en los DELETE:** el IF corta con ROLLBACK y RETURN, así que después del IF ningún producto de `deleted` tiene stock positivo. Se borran primero las filas de STOCK porque la FK impide borrar antes el producto. Funciona para un DELETE de muchas filas, sin cursor y sin deshabilitar la FK.
 
 #### T-SQL 5. Guía 12: un producto nunca puede estar compuesto por sí mismo (niveles desconocidos)
 
