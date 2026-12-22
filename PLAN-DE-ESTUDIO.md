@@ -88,7 +88,7 @@ No se llegó a estudiar. **Todo el bloque (capítulo 3, plantillas de trigger, 3
 | Tiempo | Qué | Detalle |
 | --- | --- | --- |
 | 30 min | Repaso cruzado | Como los capítulos 2 a 4 se vieron comprimidos, antes del simulacro: dibujá de memoria el cuadro de aislamiento y la compatibilidad S/X (**págs. 26–28**), escribí una plantilla de trigger AFTER sin mirar (**págs. 36–37**) y decí en voz alta hashing vs. árbol B/B+ (**págs. 53–54**). Corregí solo lo que falle |
-| 40 min | Leer | **págs. 74–75 (capítulo 9).** Repasá modelo estrella, hechos y dimensiones, Data Mining y ETL. Anotá una definición y un ejemplo para checksum (**págs. 70–71**) y snapshot (**págs. 33–35**) |
+| 40 min | Leer | **págs. 74–75 (capítulo 9).** Repasá modelo estrella, hechos y dimensiones, Data Mining y ETL. Anotá una definición y un ejemplo para checksum (**págs. 70–72**) y snapshot (**págs. 33–35**) |
 | 20 min | Desarrollo | Explicá modelo estrella, qué detecta un checksum y para qué sirve Data Mining, con un ejemplo de cada uno. Corregí con **págs. 74–75** y con los desarrollos 15 y 16 en **págs. 71–72** y **págs. 75–76** |
 | 10 min | Pausa | |
 | 1 h 20 min | **Simulacro 1** | Resolver completo el [final de diciembre de 2026](03-finales/enunciados/Simulacros-2026.md#diciembre-de-2026--usuarios-e-ingresos). Tener a mano solo el enunciado durante el simulacro |
