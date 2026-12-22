@@ -2360,15 +2360,9 @@ Separa la base en tres niveles. El externo contiene las múltiples vistas de los
 
 *(09/12/2025 y 15/12/2026)* Se calcula un valor de control a partir de los datos y se lo almacena o transmite junto a ellos. Al recuperarlos se vuelve a calcular con el mismo algoritmo. Si los valores difieren, se detectó una alteración. Por ejemplo, una página de disco puede llevar un valor de control para detectar corrupción al leerla. Los valores coincidentes ofrecen una verificación con las limitaciones del algoritmo, ya que puede haber colisiones.
 
-#### Desarrollo 18. ¿Qué condiciones debe cumplir una plataforma para ser una base de datos relacional?
+#### Desarrollo 18. ¿Qué hace que una base de datos sea relacional?
 
-*(03/03/2026, en no más de 15 renglones)* Tiene que implementar los tres componentes del modelo relacional:
-
-1. **Estructura:** los datos se representan en relaciones (tablas) de tuplas (filas) y atributos (columnas con dominio). Valores atómicos, sin filas duplicadas y sin importar el orden de filas y columnas.
-2. **Manipulación:** operaciones del álgebra relacional (selección, proyección, JOIN, unión, diferencia) que producen otras relaciones, expresadas en un lenguaje declarativo (SQL) que opera por conjuntos.
-3. **Integridad:** el motor hace cumplir la integridad de entidad (PK única y no nula), la referencial (la FK apunta a una fila existente o es NULL) y la de dominio (tipos, CHECK, NOT NULL).
-
-Para completar, sumá dos o tres reglas de Codd: acceso garantizado por tabla + PK + columna, tratamiento sistemático de NULL, catálogo guardado en tablas, independencia física y lógica de los datos, y no subversión de la integridad.
+*(03/03/2026)* La estructura lógica se basa en relaciones: cada tabla representa una relación, sus filas son tuplas y sus columnas son atributos con dominios definidos. Las operaciones relacionales, como selección, proyección y unión mediante JOIN, producen relaciones que pueden combinarse en otras consultas. Las claves y las restricciones preservan la identificación de cada fila, la consistencia de las referencias y los dominios de los atributos.
 
 ## 9. Business Intelligence, OLAP y Data Warehouse
 
