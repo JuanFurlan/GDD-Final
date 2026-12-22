@@ -2320,7 +2320,16 @@ Tabla de Huffman, con 2n − 1 filas para n símbolos distintos y las columnas s
 
 ### Modelo relacional y checksum
 
-- **Modelo relacional:** reúne **estructura**, **manipulación** e **integridad**. Los datos se representan mediante relaciones (tablas) de tuplas (filas) y atributos (columnas con dominio). Las operaciones como selección, proyección y JOIN actúan sobre relaciones y producen relaciones. Las restricciones mantienen la integridad de entidad, referencial y de dominio.
+- **Modelo relacional:** una plataforma es una base de datos relacional si implementa los tres componentes del modelo de Codd:
+    1. **Estructura:** toda la información se representa en **relaciones** (tablas). Cada tabla tiene **tuplas** (filas) y **atributos** (columnas) con un **dominio** definido. Los valores son atómicos, no hay filas duplicadas y el orden de filas y columnas no importa.
+    2. **Manipulación:** el acceso se hace con operaciones del **álgebra relacional** (selección, proyección, JOIN, unión, diferencia), cuyo resultado es otra relación. Se expresan en un lenguaje declarativo (SQL) que trabaja **por conjuntos** de filas, no registro por registro.
+    3. **Integridad:** el motor hace cumplir las restricciones. **De entidad:** cada fila se identifica por una clave primaria única y no nula. **Referencial:** una clave foránea referencia una fila existente o es NULL. **De dominio:** tipos de dato, CHECK y NOT NULL.
+- **Reglas de Codd que suman en la respuesta:**
+    - **Acceso garantizado:** todo dato se alcanza con tabla + clave primaria + columna, sin punteros físicos.
+    - **Tratamiento de nulos:** NULL representa un valor faltante, distinto de 0 o de un texto vacío.
+    - **Catálogo relacional:** la metadata (tablas, columnas, restricciones) también se guarda en tablas y se consulta con el mismo lenguaje.
+    - **Independencia física y lógica:** cambiar el almacenamiento o la estructura no obliga a reescribir las aplicaciones.
+    - **No subversión:** ningún acceso de bajo nivel puede saltear las reglas de integridad.
 - **Checksum:** valor calculado a partir de los datos antes de almacenarlos o transmitirlos. Al leerlos o recibirlos se recalcula con el mismo algoritmo y se compara con el valor original. Una diferencia indica una alteración. Dos contenidos distintos pueden producir el mismo valor, así que sirve para **detectar errores** con las limitaciones del algoritmo.
 
 - La PK y la FK son restricciones del modelo lógico.
@@ -2351,9 +2360,15 @@ Separa la base en tres niveles. El externo contiene las múltiples vistas de los
 
 *(09/12/2025 y 15/12/2026)* Se calcula un valor de control a partir de los datos y se lo almacena o transmite junto a ellos. Al recuperarlos se vuelve a calcular con el mismo algoritmo. Si los valores difieren, se detectó una alteración. Por ejemplo, una página de disco puede llevar un valor de control para detectar corrupción al leerla. Los valores coincidentes ofrecen una verificación con las limitaciones del algoritmo, ya que puede haber colisiones.
 
-#### Desarrollo 18. ¿Qué hace que una base de datos sea relacional?
+#### Desarrollo 18. ¿Qué condiciones debe cumplir una plataforma para ser una base de datos relacional?
 
-*(03/03/2026)* La estructura lógica se basa en relaciones: cada tabla representa una relación, sus filas son tuplas y sus columnas son atributos con dominios definidos. Las operaciones relacionales, como selección, proyección y unión mediante JOIN, producen relaciones que pueden combinarse en otras consultas. Las claves y las restricciones preservan la identificación de cada fila, la consistencia de las referencias y los dominios de los atributos.
+*(03/03/2026, en no más de 15 renglones)* Tiene que implementar los tres componentes del modelo relacional:
+
+1. **Estructura:** los datos se representan en relaciones (tablas) de tuplas (filas) y atributos (columnas con dominio). Valores atómicos, sin filas duplicadas y sin importar el orden de filas y columnas.
+2. **Manipulación:** operaciones del álgebra relacional (selección, proyección, JOIN, unión, diferencia) que producen otras relaciones, expresadas en un lenguaje declarativo (SQL) que opera por conjuntos.
+3. **Integridad:** el motor hace cumplir la integridad de entidad (PK única y no nula), la referencial (la FK apunta a una fila existente o es NULL) y la de dominio (tipos, CHECK, NOT NULL).
+
+Para completar, sumá dos o tres reglas de Codd: acceso garantizado por tabla + PK + columna, tratamiento sistemático de NULL, catálogo guardado en tablas, independencia física y lógica de los datos, y no subversión de la integridad.
 
 ## 9. Business Intelligence, OLAP y Data Warehouse
 
